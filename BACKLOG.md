@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-167 — Daily feed audit: bring-with-us Albany mourn FP; Scranton/Bucknell Spa City + KALB ACARS FNs
-- **Status:** in progress
+- **Status:** done ([#149](https://github.com/chriscarrollsmith/capital-region-feed/pull/149))
 - **Why:** 2026-11-29 audit of last-24h AppView feed (~47 posts) found a matcher
   FP among rematch-keeps: Staten Island Stewart-Cousins mourn card kept via
   `albany_with_ny_context` because "mourn" was outside the death-wire pattern
