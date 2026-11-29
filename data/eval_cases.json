@@ -15599,5 +15599,107 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-11-28 counterpart: Cap Region Price Chopper pharmacy keep"
+  },
+  {
+    "id": "fp-bring-with-us-to-albany-stewart-cousins-mourn",
+    "text": "“She made each and every one of us a better senator and ensured she gave space for the unique perspectives we bring with us to Albany.”",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "‘Tough without being coarse’: Staten Island leaders mourn trailblazing N.Y. Senate titan Andrea Stewart-Cousins",
+    "note": "2026-11-29 audit FP: Staten Island Stewart-Cousins mourn + bring with us to Albany metonym"
+  },
+  {
+    "id": "fp-bring-with-us-to-albany-chamber-voice",
+    "text": "Our conference members bring with us to Albany the unique perspectives of our districts.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-11-29 audit FP counterpart: bare bring-with-us chamber-voice metonym"
+  },
+  {
+    "id": "tp-mourners-empire-state-plaza-stewart-cousins",
+    "text": "ALBANY, N.Y. — Mourners gathered at Empire State Plaza after Andrea Stewart-Cousins died.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-11-29 counterpart: Empire State Plaza rescues Stewart-Cousins mourn coverage"
+  },
+  {
+    "id": "tp-bring-with-us-lark-street",
+    "text": "Neighbors bring with us to Albany nightlife friends on Lark Street.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-11-29 counterpart: Lark Street rescues bring-with-us phrasing"
+  },
+  {
+    "id": "tp-scranton-to-saratoga-springs-ev",
+    "text": "did the longest EV road trip yet in the Kona. conditions were pretty bad: winter temps, some rain, somewhat remote route (Scranton to Saratoga Springs). the car also has mediocre range",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-11-29 FN: Scranton to Saratoga Springs EV corridor without , NY"
+  },
+  {
+    "id": "tp-saratoga-springs-to-bucknell-lewisburg",
+    "text": "I've run almost that same route a bunch in my Rivian, Saratoga springs to Bucknell in Lewisburg PA. Plenty of fast charger options even in the remote stretches.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-11-29 FN: Saratoga Springs to Bucknell/Lewisburg PA corridor"
+  },
+  {
+    "id": "tn-boston-saratoga-springs-northfield-ma",
+    "text": "Northfield lies on both sides of the Connecticut River in far northern of Massachusetts, a rural small town surrounded by hiking trails.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Between Boston And Saratoga Springs Is A Charming East Coast Town With River Fun, Craft Brews, And Trails",
+    "note": "2026-11-29 TN: Boston–Spa City travelogue about Massachusetts town stays dropped"
+  },
+  {
+    "id": "tp-kalb-acars-going-up-fl310",
+    "text": "Air to Ground Message:\n\nHi XXXXXX rides going up to kalb have been pretty bad FL 310 and up higher. Can you pls plan us below so that we have the fuel to stay low or climb high thanks\n\nArea: Philadelphia, PA, USA\nType: Airbus A319",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-11-29 FN: ACARS going up to kalb with FL / Airbus cues"
+  },
+  {
+    "id": "tn-kalb-tv-alexandria-after-acars-recall",
+    "text": "KALB News at 6: Alexandria city council approved the budget tonight in Louisiana.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-11-29 TN: KALB-TV Alexandria still drops after ACARS recall"
+  },
+  {
+    "id": "tn-german-kalb-calf-after-acars-recall",
+    "text": "Schönes Kalb!",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-11-29 TN: German Kalb calf still drops after ACARS recall"
   }
 ]

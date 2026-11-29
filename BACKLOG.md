@@ -538,6 +538,30 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-167 — Daily feed audit: bring-with-us Albany mourn FP; Scranton/Bucknell Spa City + KALB ACARS FNs
+- **Status:** in progress
+- **Why:** 2026-11-29 audit of last-24h AppView feed (~47 posts) found a matcher
+  FP among rematch-keeps: Staten Island Stewart-Cousins mourn card kept via
+  `albany_with_ny_context` because "mourn" was outside the death-wire pattern
+  and "bring with us to Albany" was not in the statehouse metonym list. FN
+  AppView slate (8) surfaced Cap Region misses: Scranton / Bucknell–Lewisburg
+  EV corridors naming Saratoga Springs without `, NY`, and ACARS "going up to
+  kalb" turbulence cards with FL / Airbus cues (no Albany token). Hashtags
+  `#518` / `#upstateny` recorded blocked. Not counted: allowlisted Times Union
+  / NEWS10 / officials; NWS Albany CWA / IEM climate bots; soft-prior
+  residuals (no-placename photo cards); Islands magazine Boston–Spa City
+  travelogue about Northfield MA.
+- **Work:**
+  - Statehouse metonym: `bring with us to Albany`; Cap Region Lark Street
+    rescues retained.
+  - Stewart-Cousins wire conflict: mourn / mourners; Empire State Plaza
+    rescues retained.
+  - Strong positives: Scranton / Bucknell / Lewisburg ↔ Saratoga Springs;
+    ACARS `going up to kalb` + FL / Airbus / air-to-ground.
+  - Grow eval + fn_search log (fold unmerged #148 / #147 / #146).
+- **Done when:** Audited FPs drop; FNs keep; eval P/R stay 1.000; unit tests
+  cover the new gates.
+
 ### B-166 — Daily feed audit: Stewart-Cousins capital-venue / Price Chopper KC FPs
 - **Status:** done ([#148](https://github.com/chriscarrollsmith/capital-region-feed/pull/148))
 - **Why:** 2026-11-28 audit of last-24h AppView feed (~61 posts) found matcher
