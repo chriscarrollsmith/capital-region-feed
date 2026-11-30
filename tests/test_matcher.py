@@ -7612,3 +7612,34 @@ def test_saratoga_springs_pa_corridor_and_kalb_acars_recall() -> None:
 
     german = match_post('Schönes Kalb!')
     assert german.matched is False
+
+
+def test_spac_opening_for_and_saratoga_mineral_spa_recall() -> None:
+    """2026-11-30 audit FNs: SPAC opening-for lore; Spa City mineral-water history."""
+    opener = match_post('I was there.\nMy first show was SPAC opening for Santana in 92 though.')
+    assert opener.matched is True
+    assert opener.reason == 'strong_positive'
+
+    bare_opener = match_post('SPAC opening for Santana in 92')
+    assert bare_opener.matched is True
+    assert bare_opener.reason == 'strong_positive'
+
+    # Blank-check / IPO "SPAC opening" without "opening for" still drops.
+    ipo = match_post('SPAC opening IPO roadshow next week')
+    assert ipo.matched is False
+    blank = match_post('The blank-check SPAC merger closed this week after the shareholder vote.')
+    assert blank.matched is False
+
+    spa = match_post(
+        "Yes! There's a second-hand association. Saratoga Springs had a Spa "
+        '(named for the Belgian springs) that also served sparkling and '
+        'mineral water & businesses wanted to be associated with healthful '
+        'soda fountains!'
+    )
+    assert spa.matched is True
+    assert spa.reason == 'strong_positive'
+
+    utah = match_post('Saratoga Springs UT mineral water spa opens near Utah Lake')
+    assert utah.matched is False
+    disney = match_post('We are staying at Saratoga Springs, and going to Epcot')
+    assert disney.matched is False

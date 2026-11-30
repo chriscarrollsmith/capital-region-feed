@@ -397,6 +397,9 @@ _STRONG_POSITIVE = re.compile(
       | saratoga\s+springs[\s\S]{0,100}\bbucknell\b
       | \blewisburg\b[\s\S]{0,100}saratoga\s+springs\b
       | saratoga\s+springs[\s\S]{0,100}\blewisburg\b
+      # Spa-city etymology / mineral-water history is NY Saratoga Springs (not Utah).
+      | saratoga\s+springs[\s\S]{0,120}\b(?:mineral\s+waters?|soda\s+fountains?|belgian\s+springs)\b
+      | \b(?:mineral\s+waters?|soda\s+fountains?|belgian\s+springs)\b[\s\S]{0,120}saratoga\s+springs
       # Tourism / race-week phrasing often omits ", NY".
       | play\s+the\s+ponies[\s\S]{0,80}\bsaratoga\b
       | \bsaratoga\b[\s\S]{0,80}play\s+the\s+ponies
@@ -925,6 +928,10 @@ _STRONG_POSITIVE = re.compile(
       | \bspac\s*['\u2018\u2019]?\s*\d{2}\b
       | \bphish\b[\s\S]{0,100}\bspac\b
       | \bspac\b[\s\S]{0,100}\bphish\b
+      # Concert lore: "SPAC opening for Santana" / "show was SPAC" without Saratoga.
+      # Require "opening for" — bare "SPAC opening" collides with IPO / blank-check copy.
+      | \#?spac\s+opening\s+for\b
+      | \b(?:my\s+)?(?:first\s+)?show\s+was\s+\#?spac\b
       # Phish / TAB / Trey Anastasio / pre-show dinner copy names Albany without ", NY".
       | \bin\s+albany\b[\s\S]{0,160}\b(?:pre-?show|phish|trey\s+anastasio)\b
       | \b(?:pre-?show|phish|trey\s+anastasio)\b[\s\S]{0,160}\bin\s+albany\b
@@ -3654,6 +3661,8 @@ _LOCAL_EVENT_VENUE = re.compile(
       | \bat\s+spac\b
       | \bspac\s+(?:season|lawn|amphitheatre|amphitheater|presents|tickets?|pavilion)
       | \bspac\s*['\u2018\u2019]?\s*\d{2}\b
+      | \#?spac\s+opening\s+for\b
+      | \b(?:my\s+)?(?:first\s+)?show\s+was\s+\#?spac\b
       | national\s+museum\s+of\s+racing
       | mvp\s+arena
       | music\s+haven
