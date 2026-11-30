@@ -514,3 +514,11 @@
 {"used_at": "2026-11-28T09:04:33Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 9, "false_negatives": 0, "false_negative_ids": [], "notes": "German Kalb / De Kalb TN weather / goldenes Kalb noise only"}
 {"used_at": "2026-11-28T09:04:33Z", "query": "#upstateny", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "Hashtag searchPosts disallowed (400); not searched"}
 {"used_at": "2026-11-28T09:04:33Z", "query": "#518", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "Hashtag searchPosts disallowed (400); not searched"}
+{"used_at": "2026-11-29T09:04:30Z", "query": "Saratoga Springs", "family": "bare_place", "status": "ok", "hits": 8, "false_negatives": 2, "false_negative_ids": ["at://did:plc:qngeqgynh6wsguul2shzjbgh/app.bsky.feed.post/3n3fiocdmnc2x", "at://did:plc:p5yoii26kayabauhkym3vtms/app.bsky.feed.post/3n3eqj7tlzs2f"], "notes": ""}
+{"used_at": "2026-11-29T09:04:30Z", "query": "Price Chopper", "family": "institution", "status": "ok", "hits": 2, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-11-29T09:04:30Z", "query": "Home Made Theater", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-11-29T09:04:31Z", "query": "Hangar on the Hudson", "family": "venue", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-11-29T09:04:31Z", "query": "Queensbury", "family": "bare_place", "status": "ok", "hits": 6, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-11-29T09:04:31Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 9, "false_negatives": 2, "false_negative_ids": ["at://did:plc:wjdjculc52eyoqdaik5nmglt/app.bsky.feed.post/3n3fspzjbzs2i", "at://did:plc:h45npzawmwlb4xcqqxk6fiec/app.bsky.feed.post/3n3fspyitfs2o"], "notes": ""}
+{"used_at": "2026-11-29T09:04:31Z", "query": "#518", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-11-29T09:04:31Z", "query": "#upstateny", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}

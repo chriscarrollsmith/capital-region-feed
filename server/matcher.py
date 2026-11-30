@@ -389,6 +389,14 @@ _STRONG_POSITIVE = re.compile(
       | amtrak[\s\S]{0,80}saratoga\s+springs\b
       | saratoga\s+springs[\s\S]{0,80}amtrak
       | saratoga\s+jazz\s+festival
+      # Eastern PA corridor EV / road-trip cards name Cap Region Spa City without ", NY".
+      # Scranton / Bucknell / Lewisburg imply NY Saratoga Springs (not Utah County).
+      | \bscranton\b[\s\S]{0,100}saratoga\s+springs\b
+      | saratoga\s+springs[\s\S]{0,100}\bscranton\b
+      | \bbucknell\b[\s\S]{0,100}saratoga\s+springs\b
+      | saratoga\s+springs[\s\S]{0,100}\bbucknell\b
+      | \blewisburg\b[\s\S]{0,100}saratoga\s+springs\b
+      | saratoga\s+springs[\s\S]{0,100}\blewisburg\b
       # Tourism / race-week phrasing often omits ", NY".
       | play\s+the\s+ponies[\s\S]{0,80}\bsaratoga\b
       | \bsaratoga\b[\s\S]{0,80}play\s+the\s+ponies
@@ -895,6 +903,14 @@ _STRONG_POSITIVE = re.compile(
       # Canadian C*** so English shout-tokens like "NEWS → KALB" stay dropped.
       | (?-i:\bKALB\b)\s*[→\->]+\s*(?-i:\b[KC][A-Z0-9]{3}\b)
       | (?-i:\b[KC][A-Z0-9]{3}\b)\s*[→\->]+\s*(?-i:\bKALB\b)
+      # ACARS turbulence cards say "going up to kalb" with flight level / airframe
+      # cues and no Albany token. German Kalb / KALB-TV lack FL / Airbus / ACARS cues.
+      | (?:going\s+up\s+to|rides?\s+(?:going\s+)?(?:up\s+)?to)\s+kalb\b[\s\S]{0,160}(?:
+            \bfl\s*\d{2,3}\b | airbus | air\s+to\s+ground | \bacars\b
+          )
+      | (?:
+            \bfl\s*\d{2,3}\b | airbus | air\s+to\s+ground | \bacars\b
+          )[\s\S]{0,160}(?:going\s+up\s+to|rides?\s+(?:going\s+)?(?:up\s+)?to)\s+kalb\b
       # I-90 visibility bridges in the City of Rensselaer often omit ", NY".
       | (?:bridge\s+over\s+)?i-?90[\s\S]{0,60}\brensselaer\b
       | \brensselaer\b[\s\S]{0,60}(?:bridge\s+over\s+)?i-?90
@@ -5997,10 +6013,11 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     "Third Department in Albany" / Appellate Division capital-court venue
     copy for remote / upstate ethics wires, out-of-market "broke barriers in
     Albany" career-in-capital obituaries, "legislative conference in Albany"
-    statewide leadership copy, and "Senate chamber in Albany" capital-venue
-    photo captions use the capital as the state actor without Cap Region place
-    news. Local party organs ("join Albany Democrats at … rally") and civic
-    anchors still rescue.
+    statewide leadership copy, "Senate chamber in Albany" capital-venue
+    photo captions, and legislator "bring with us to Albany" chamber-voice
+    copy (Staten Island / remote mourning cards) use the capital as the state
+    actor without Cap Region place news. Local party organs ("join Albany
+    Democrats at … rally") and civic anchors still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
     are Cap Region and do not match. Do not bare-match "comes to Albany" —
     Phish / TAB concert cards keep via venue cues. Do not bare-match
@@ -6110,7 +6127,9 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         # Statewide chamber leadership locale ("legislative conference in Albany").
         r'\blegislative\s+conference\s+in\s+albany\b|'
         # Capital-venue photo captions ("Senate chamber in Albany").
-        r'\bsenate\s+chamber\s+in\s+albany\b',
+        r'\bsenate\s+chamber\s+in\s+albany\b|'
+        # Legislator chamber-voice metonym ("perspectives we bring with us to Albany").
+        r'\bbring\s+with\s+us\s+to\s+albany\b',
         haystack,
         flags=re.IGNORECASE,
     ):
@@ -6132,7 +6151,8 @@ def _albany_wire_stewart_cousins_conflict(haystack: str) -> bool:
     if not re.search(r'\bstewart-?cousins\b', haystack, flags=re.IGNORECASE):
         return False
     if not re.search(
-        r'\b(?:dies?|died|dead|death|obituar|rest\s+in\s+(?:power|peace)|rip)\b',
+        r'\b(?:dies?|died|dead|death|obituar|mourn(?:s|ed|ing|ers)?|'
+        r'rest\s+in\s+(?:power|peace)|rip)\b',
         haystack,
         flags=re.IGNORECASE,
     ):

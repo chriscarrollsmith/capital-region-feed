@@ -7531,3 +7531,84 @@ def test_stewart_cousins_albany_statehouse_and_price_chopper_kc_precision() -> N
     )
     assert local_pc.matched is True
     assert local_pc.reason == 'strong_positive'
+
+
+def test_stewart_cousins_mourn_and_bring_with_us_albany_precision() -> None:
+    """2026-11-29 audit FP: Staten Island mourn cards + bring-with-us metonym."""
+    mourn = match_post(
+        '“She made each and every one of us a better senator and ensured she '
+        'gave space for the unique perspectives we bring with us to Albany.”',
+        alt_text=(
+            '‘Tough without being coarse’: Staten Island leaders mourn '
+            'trailblazing N.Y. Senate titan Andrea Stewart-Cousins'
+        ),
+    )
+    assert mourn.matched is False
+    assert mourn.reason in {
+        'hard_negative:albany_wire_stewart_cousins',
+        'hard_negative:albany_statehouse_metonym',
+    }
+
+    bring = match_post(
+        'Our conference members bring with us to Albany the unique perspectives of our districts.'
+    )
+    assert bring.matched is False
+    assert bring.reason == 'hard_negative:albany_statehouse_metonym'
+
+    plaza = match_post(
+        'ALBANY, N.Y. — Mourners gathered at Empire State Plaza after Andrea Stewart-Cousins died.'
+    )
+    assert plaza.matched is True
+
+    lark = match_post('Neighbors bring with us to Albany nightlife friends on Lark Street.')
+    assert lark.matched is True
+
+
+def test_saratoga_springs_pa_corridor_and_kalb_acars_recall() -> None:
+    """2026-11-29 audit FNs: Scranton/Bucknell Spa City routes; KALB ACARS."""
+    scranton = match_post(
+        'did the longest EV road trip yet in the Kona. conditions were pretty '
+        'bad: winter temps, some rain, somewhat remote route (Scranton to '
+        'Saratoga Springs). the car also has mediocre range'
+    )
+    assert scranton.matched is True
+    assert scranton.reason == 'strong_positive'
+
+    bucknell = match_post(
+        "I've run almost that same route a bunch in my Rivian, Saratoga springs "
+        'to Bucknell in Lewisburg PA. Plenty of fast charger options even in '
+        'the remote stretches.'
+    )
+    assert bucknell.matched is True
+    assert bucknell.reason == 'strong_positive'
+
+    # Boston↔Spa City travelogue about a Massachusetts town stays dropped.
+    islands = match_post(
+        'Northfield lies on both sides of the Connecticut River in far northern '
+        'of Massachusetts, a rural small town surrounded by hiking trails.',
+        alt_text=(
+            'Between Boston And Saratoga Springs Is A Charming East Coast Town '
+            'With River Fun, Craft Brews, And Trails'
+        ),
+    )
+    assert islands.matched is False
+    assert islands.reason == 'ambiguous_no_context:saratoga springs'
+
+    kalb = match_post(
+        'Air to Ground Message:\n\n'
+        'Hi XXXXXX rides going up to kalb have been pretty bad FL 310 and up '
+        'higher. Can you pls plan us below so that we have the fuel to stay '
+        'low or climb high thanks\n\n'
+        'Area: Philadelphia, PA, USA\n'
+        'Type: Airbus A319'
+    )
+    assert kalb.matched is True
+    assert kalb.reason == 'strong_positive'
+
+    kalb_tv = match_post(
+        'KALB News at 6: Alexandria city council approved the budget tonight in Louisiana.'
+    )
+    assert kalb_tv.matched is False
+
+    german = match_post('Schönes Kalb!')
+    assert german.matched is False
