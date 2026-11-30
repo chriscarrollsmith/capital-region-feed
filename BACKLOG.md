@@ -538,6 +538,27 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-168 — Daily feed audit: SPAC opening-for + Spa City mineral-water FNs
+- **Status:** done ([#150](https://github.com/chriscarrollsmith/capital-region-feed/pull/150))
+- **Why:** 2026-11-30 audit of last-24h AppView feed (~34 posts) found no
+  matcher false positives among rematch-keeps (allowlisted Times Union /
+  NEWS10 / officials, NWS Albany CWA / IEM climate bots, and soft-prior
+  no-placename residuals not counted). FN AppView slate (8) plus exploratory
+  `SPAC` / `SPAC opening` surfaced Cap Region misses: concert lore "SPAC
+  opening for Santana" / "show was SPAC" without a Saratoga token, and a
+  Saratoga Springs mineral-water / Belgian springs etymology reply without
+  `, NY`. Hashtags `#518` / `#upstateny` recorded blocked. Disney Saratoga
+  Springs + Epcot stay correctly dropped; blank-check SPAC / IPO "SPAC
+  opening" and Utah mineral-spa copy stay out.
+- **Work:**
+  - Strong / venue cues: `SPAC opening for` and `show was SPAC`.
+  - Strong positives: Saratoga Springs ↔ mineral water / soda fountain /
+    Belgian springs.
+  - Grow eval + fn_search log/strategies (fold unmerged #149 / #148 / #147 /
+    #146).
+- **Done when:** Audited FNs keep; precision counterparts drop; eval P/R stay
+  1.000; unit tests cover the new cues.
+
 ### B-167 — Daily feed audit: bring-with-us Albany mourn FP; Scranton/Bucknell Spa City + KALB ACARS FNs
 - **Status:** done ([#149](https://github.com/chriscarrollsmith/capital-region-feed/pull/149))
 - **Why:** 2026-11-29 audit of last-24h AppView feed (~47 posts) found a matcher
