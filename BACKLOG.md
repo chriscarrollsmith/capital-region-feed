@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-168 — Daily feed audit: SPAC opening-for + Spa City mineral-water FNs
-- **Status:** in progress
+- **Status:** done ([#150](https://github.com/chriscarrollsmith/capital-region-feed/pull/150))
 - **Why:** 2026-11-30 audit of last-24h AppView feed (~34 posts) found no
   matcher false positives among rematch-keeps (allowlisted Times Union /
   NEWS10 / officials, NWS Albany CWA / IEM climate bots, and soft-prior
