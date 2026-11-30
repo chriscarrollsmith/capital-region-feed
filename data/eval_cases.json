@@ -15701,5 +15701,75 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-11-29 TN: German Kalb calf still drops after ACARS recall"
+  },
+  {
+    "id": "tp-spac-opening-for-santana",
+    "text": "I was there.\nMy first show was SPAC opening for Santana in 92 though.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-11-30 audit FN: SPAC opening-for concert lore without Saratoga token"
+  },
+  {
+    "id": "tp-spac-opening-for-santana-bare",
+    "text": "SPAC opening for Santana in 92",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-11-30 audit FN counterpart: bare SPAC opening for still keeps"
+  },
+  {
+    "id": "tn-spac-opening-ipo-roadshow",
+    "text": "SPAC opening IPO roadshow next week",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-11-30 counterpart: blank-check SPAC opening without opening-for still drops"
+  },
+  {
+    "id": "tn-spac-blank-check-merger-20261130",
+    "text": "The blank-check SPAC merger closed this week after the shareholder vote.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-11-30 counterpart: corporate SPAC acronym still drops after opening-for recall"
+  },
+  {
+    "id": "tp-saratoga-springs-mineral-water-etymology",
+    "text": "Yes! There's a second-hand association. Saratoga Springs had a Spa (named for the Belgian springs) that also served sparkling and mineral water & businesses wanted to be associated with healthful soda fountains!",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-11-30 audit FN: Spa City mineral-water / Belgian springs etymology without , NY"
+  },
+  {
+    "id": "tn-saratoga-springs-utah-mineral-water",
+    "text": "Saratoga Springs UT mineral water spa opens near Utah Lake",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-11-30 counterpart: Utah Saratoga Springs mineral spa still drops"
+  },
+  {
+    "id": "tn-saratoga-springs-epcot-disney-stay",
+    "text": "We are staying at Saratoga Springs, and going to Epcot, and MVMCP.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-11-30 counterpart: Disney Saratoga Springs resort stay still drops"
   }
 ]
