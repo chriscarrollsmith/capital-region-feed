@@ -7614,6 +7614,59 @@ def test_saratoga_springs_pa_corridor_and_kalb_acars_recall() -> None:
     assert german.matched is False
 
 
+def test_divided_albany_statehouse_and_a_new_albany_research_precision() -> None:
+    """2026-12-01 audit: divided-Albany Senate cards drop; NY Creates a-new-Albany keeps."""
+    divided = match_post(
+        "After winning full control of the state gov't in 2018, NY Dems were debating "
+        'whether to push forward or to moderate.',
+        alt_text=(
+            'Andrea Stewart-Cousins Remade the Fractious NY State Senate The '
+            'history-making majority leader, first woman and Black woman to lead '
+            'the New York State Senate, united Democrats in a divided Albany.'
+        ),
+    )
+    assert not divided.matched
+    assert divided.reason == 'hard_negative:albany_statehouse_metonym'
+
+    nys_focus = match_post(
+        'The history-making majority leader was “made of love and steel,” '
+        'people who worked with her said.',
+        alt_text=(
+            'Andrea Stewart-Cousins Remade the Fractious New York State Senate '
+            'The history-making majority leader, first woman and Black woman to '
+            'lead the New York State Senate, united Democrats in a divided Albany.'
+        ),
+    )
+    assert not nys_focus.matched
+    assert nys_focus.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    plaza = match_post('Mourners filled a divided Albany crowd at Empire State Plaza.')
+    assert plaza.matched
+    council = match_post('A divided Albany Common Council voted on the tax rate.')
+    assert council.matched
+
+    creates = match_post(
+        'NY Creates Opens Albany High NA EUV Center and Runs First Wafers\n\n'
+        'New York says a new Albany research tool has exposed its first wafers. '
+        'The opening starts research work, not mass production.'
+    )
+    assert creates.matched
+    assert creates.reason == 'albany_with_ny_context'
+
+    # True New Albany IN/MS gates stay closed.
+    assert not match_post('Weekend plans in New Albany, Indiana.').matched
+    assert not match_post(
+        'Starting to think we should imprison all New Albany CEOs until we '
+        'figure out what’s going on.'
+    ).matched
+    bus = match_post(
+        "Could the Empire State Plaza play host to Albany's next bus terminal?",
+        alt_text="State Says 'Not So Fast' On New Albany Bus Station - Streetsblog Empire State",
+    )
+    assert bus.matched
+
+
 def test_spac_opening_for_and_saratoga_mineral_spa_recall() -> None:
     """2026-11-30 audit FNs: SPAC opening-for lore; Spa City mineral-water history."""
     opener = match_post('I was there.\nMy first show was SPAC opening for Santana in 92 though.')
