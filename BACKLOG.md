@@ -538,6 +538,38 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-170 — Daily feed audit: Albany NanoTech / NanoFab Reflection FN (fold #151)
+- **Status:** in progress
+- **Why:** 2026-12-02 audit of last-24h AppView feed (~60 posts) confirmed the
+  still-open 2026-12-01 divided-Albany Stewart-Cousins FP on `main` (folded
+  from #151) and found a Cap Region floor miss: bizjournals Albany NanoTech /
+  NanoFab Reflection first-light card kept only via soft prior / index lag
+  while `match_post` returned `bare_albany`. Planned FN slate (8) had 0 Cap
+  Region FNs; exploratory `Albany NanoTech` / `NanoFab Reflection` surfaced
+  the miss. Not counted: allowlisted NEWS10 / Times Union; NWS/IEM climate;
+  Louisiana Capitol Region already gated; bare Troy office card still
+  ambiguous without NY.
+- **Work:**
+  - Fold #151 divided-Albany / a-new-Albany fixes onto tip.
+  - Strong positives: `albany nanotech`, `albany nanofab`, `nanofab reflection`.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; NanoTech FN keeps; bare Albany counterpart
+  drops; eval P/R stay 1.000; unit tests cover the new cues.
+
+### B-169 — Daily feed audit: divided Albany Senate metonym; a-new-Albany NY Creates
+- **Status:** in progress
+- **Why:** 2026-12-01 audit of last-24h AppView feed (~63 posts) found a
+  matcher FP: NYS Focus Stewart-Cousins remade-Senate card (“united Democrats
+  in a divided Albany”) kept via `albany_with_ny_context`. FN exploratory
+  `NY Creates Albany` / `High NA EUV` surfaced “a new Albany research tool”
+  wrongly gated as New Albany IN/MS. Planned slate had 0 Cap Region FNs.
+- **Work:**
+  - Statehouse metonym `divided Albany` (plaza / Common Council rescues).
+  - `(?<!\ba\s)` lookbehind on New Albany hard-negative + gazetteer surface.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; NY Creates FN keeps; true New Albany drops;
+  eval P/R stay 1.000; unit tests cover the new cues.
+
 ### B-168 — Daily feed audit: SPAC opening-for + Spa City mineral-water FNs
 - **Status:** done ([#150](https://github.com/chriscarrollsmith/capital-region-feed/pull/150))
 - **Why:** 2026-11-30 audit of last-24h AppView feed (~34 posts) found no

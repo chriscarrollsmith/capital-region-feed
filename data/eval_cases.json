@@ -15823,5 +15823,46 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-01 audit: article+new+Albany research tool is Cap Region NY Creates, not New Albany IN/MS"
+  },
+  {
+    "id": "tp-albany-nanotech-first-light",
+    "text": "One of the world's most advanced machines — dedicated to making some of the smallest devices — has been switched on at Albany NanoTech.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "New chipmaking tool hits 'first light' at $614M NanoFab Reflection One of the world's most advanced machines — dedicated to making some of the smallest devices — has been switched on at Albany NanoTech.",
+    "note": "2026-12-02 audit FN: Albany NanoTech / NanoFab Reflection chipmaking card without , NY"
+  },
+  {
+    "id": "tp-albany-nanotech-bare",
+    "text": "Touring Albany NanoTech with the semiconductor research team.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-02 audit: bare Albany NanoTech campus keep"
+  },
+  {
+    "id": "tp-nanofab-reflection-first-light",
+    "text": "First light at NanoFab Reflection starts wafer runs this week.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-02 audit: NanoFab Reflection facility keep without Albany token"
+  },
+  {
+    "id": "tn-bare-albany-still-drops-nanotech-audit",
+    "text": "Big news out of Albany today.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-02 counterpart: bare Albany without NanoTech / NanoFab still drops"
   }
 ]
