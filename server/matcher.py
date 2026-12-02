@@ -251,6 +251,11 @@ _STRONG_POSITIVE = re.compile(
           | fabs?\s+in\s+new\s+york\b
           | semiconductor\s+fabs?\s+in\s+new\s+york\b
           )[\s\S]{0,120}globalfoundries
+      # Albany NanoTech Complex / NanoFab Reflection (NY Creates) chipmaking
+      # cards often omit ", NY" and otherwise fall through as bare Albany.
+      | albany\s+nanotech\b
+      | albany\s+nanofab\b
+      | nanofab\s+reflection\b
       # Town of Bethlehem NY civic / library copy often omits ", NY".
       # Exclude Christmas carol "little town of Bethlehem".
       # Require "planning board" — bare "Bethlehem Planning Commission" is
@@ -1096,11 +1101,13 @@ _HANDLE_MENTION = re.compile(r'(?<![\w.])@[\w.-]+', flags=re.UNICODE)
 # Hard negatives that always win over an otherwise-strong local phrase
 # (e.g. "capital region" inside "capital region of Madrid").
 # "New Albany Bus Station" is Albany NY's proposed terminal, not New Albany IN/MS.
+# "(?<!\ba\s)" keeps "a new Albany research tool" (NY Creates) from the Indiana /
+# Mississippi place-name gate.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
         albany\s+park
-      | new\s+albany(?!\s+bus\s+(?:station|terminal|depot))
+      | (?<!\ba\s)new\s+albany(?!\s+bus\s+(?:station|terminal|depot))
       | albany\s+state\s+university
       # Hyphen form appears in Quebec politics ("National-Capital region").
       | national[\s\-]+capital\s+region
@@ -3391,7 +3398,9 @@ _HARD_NEGATIVE = re.compile(
     (?:
         albany\s+park
       # "New Albany Bus Station" is Albany NY's proposed terminal, not New Albany IN/MS.
-      | new\s+albany(?!\s+bus\s+(?:station|terminal|depot))
+      # "(?<!\ba\s)" keeps "a new Albany research tool" (NY Creates EUV) out of the
+      # Indiana / Mississippi place-name gate.
+      | (?<!\ba\s)new\s+albany(?!\s+bus\s+(?:station|terminal|depot))
       | albany\s*,\s*(?:
             or|oregon|ca|california|ga|georgia|tx|texas|
             mn|minnesota|mo|missouri|ky|kentucky|in|indiana|oh|ohio|
@@ -6023,10 +6032,12 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     copy for remote / upstate ethics wires, out-of-market "broke barriers in
     Albany" career-in-capital obituaries, "legislative conference in Albany"
     statewide leadership copy, "Senate chamber in Albany" capital-venue
-    photo captions, and legislator "bring with us to Albany" chamber-voice
-    copy (Staten Island / remote mourning cards) use the capital as the state
-    actor without Cap Region place news. Local party organs ("join Albany
-    Democrats at … rally") and civic anchors still rescue.
+    photo captions, legislator "bring with us to Albany" chamber-voice
+    copy (Staten Island / remote mourning cards), and "divided Albany"
+    chamber-unity / Senate-remade retrospectives (NYS Focus Stewart-Cousins
+    cards) use the capital as the state actor without Cap Region place news.
+    Local party organs ("join Albany Democrats at … rally") and civic anchors
+    still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
     are Cap Region and do not match. Do not bare-match "comes to Albany" —
     Phish / TAB concert cards keep via venue cues. Do not bare-match
@@ -6138,7 +6149,10 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         # Capital-venue photo captions ("Senate chamber in Albany").
         r'\bsenate\s+chamber\s+in\s+albany\b|'
         # Legislator chamber-voice metonym ("perspectives we bring with us to Albany").
-        r'\bbring\s+with\s+us\s+to\s+albany\b',
+        r'\bbring\s+with\s+us\s+to\s+albany\b|'
+        # Chamber-unity / capital-as-faction shorthand ("united Democrats in a
+        # divided Albany") on statewide Senate retrospectives.
+        r'\bdivided\s+albany\b',
         haystack,
         flags=re.IGNORECASE,
     ):

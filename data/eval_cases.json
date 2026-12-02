@@ -15771,5 +15771,98 @@
     "split": "dev",
     "regression": true,
     "note": "2026-11-30 counterpart: Disney Saratoga Springs resort stay still drops"
+  },
+  {
+    "id": "fp-divided-albany-stewart-cousins-remade",
+    "text": "After winning full control of the state gov't in 2018, NY Dems were debating whether to push forward or to moderate.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Andrea Stewart-Cousins Remade the Fractious NY State Senate The history-making majority leader, first woman and Black woman to lead the New York State Senate, united Democrats in a divided Albany.",
+    "note": "2026-12-01 audit: NYS Focus Stewart-Cousins remade-Senate card uses divided Albany as capital metonym"
+  },
+  {
+    "id": "fp-divided-albany-nys-focus-love-and-steel",
+    "text": "The history-making majority leader was “made of love and steel,” people who worked with her said.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Andrea Stewart-Cousins Remade the Fractious New York State Senate The history-making majority leader, first woman and Black woman to lead the New York State Senate, united Democrats in a divided Albany.",
+    "note": "2026-12-01 audit: NYS Focus Stewart-Cousins retrospective divided Albany capital metonym"
+  },
+  {
+    "id": "tp-divided-albany-empire-state-plaza",
+    "text": "Mourners filled a divided Albany crowd at Empire State Plaza.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-01 audit: divided Albany + Empire State Plaza civic rescue"
+  },
+  {
+    "id": "tp-divided-albany-common-council",
+    "text": "A divided Albany Common Council voted on the tax rate.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-01 audit: divided Albany Common Council civic rescue"
+  },
+  {
+    "id": "tp-ny-creates-a-new-albany-research-tool",
+    "text": "NY Creates Opens Albany High NA EUV Center and Runs First Wafers\n\nNew York says a new Albany research tool has exposed its first wafers. The opening starts research work, not mass production.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-01 audit: article+new+Albany research tool is Cap Region NY Creates, not New Albany IN/MS"
+  },
+  {
+    "id": "tp-albany-nanotech-first-light",
+    "text": "One of the world's most advanced machines — dedicated to making some of the smallest devices — has been switched on at Albany NanoTech.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "New chipmaking tool hits 'first light' at $614M NanoFab Reflection One of the world's most advanced machines — dedicated to making some of the smallest devices — has been switched on at Albany NanoTech.",
+    "note": "2026-12-02 audit FN: Albany NanoTech / NanoFab Reflection chipmaking card without , NY"
+  },
+  {
+    "id": "tp-albany-nanotech-bare",
+    "text": "Touring Albany NanoTech with the semiconductor research team.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-02 audit: bare Albany NanoTech campus keep"
+  },
+  {
+    "id": "tp-nanofab-reflection-first-light",
+    "text": "First light at NanoFab Reflection starts wafer runs this week.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-02 audit: NanoFab Reflection facility keep without Albany token"
+  },
+  {
+    "id": "tn-bare-albany-still-drops-nanotech-audit",
+    "text": "Big news out of Albany today.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-02 counterpart: bare Albany without NanoTech / NanoFab still drops"
   }
 ]
