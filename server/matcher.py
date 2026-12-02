@@ -251,6 +251,11 @@ _STRONG_POSITIVE = re.compile(
           | fabs?\s+in\s+new\s+york\b
           | semiconductor\s+fabs?\s+in\s+new\s+york\b
           )[\s\S]{0,120}globalfoundries
+      # Albany NanoTech Complex / NanoFab Reflection (NY Creates) chipmaking
+      # cards often omit ", NY" and otherwise fall through as bare Albany.
+      | albany\s+nanotech\b
+      | albany\s+nanofab\b
+      | nanofab\s+reflection\b
       # Town of Bethlehem NY civic / library copy often omits ", NY".
       # Exclude Christmas carol "little town of Bethlehem".
       # Require "planning board" — bare "Bethlehem Planning Commission" is

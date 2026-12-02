@@ -7696,3 +7696,32 @@ def test_spac_opening_for_and_saratoga_mineral_spa_recall() -> None:
     assert utah.matched is False
     disney = match_post('We are staying at Saratoga Springs, and going to Epcot')
     assert disney.matched is False
+
+
+def test_albany_nanotech_nanofab_reflection_recall() -> None:
+    """2026-12-02 audit FN: Albany NanoTech / NanoFab Reflection without , NY."""
+    nanotech = match_post(
+        "One of the world's most advanced machines — dedicated to making some "
+        'of the smallest devices — has been switched on at Albany NanoTech.',
+        alt_text=(
+            "New chipmaking tool hits 'first light' at $614M NanoFab Reflection "
+            "One of the world's most advanced machines — dedicated to making "
+            'some of the smallest devices — has been switched on at Albany NanoTech.'
+        ),
+    )
+    assert nanotech.matched
+    assert nanotech.reason == 'strong_positive'
+
+    bare = match_post('switched on at Albany NanoTech.')
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    reflection = match_post(
+        'First light at NanoFab Reflection starts wafer runs this week.',
+    )
+    assert reflection.matched
+    assert reflection.reason == 'strong_positive'
+
+    # Bare Albany without NanoTech / NanoFab still drops.
+    bare_albany = match_post('Big news out of Albany today.')
+    assert not bare_albany.matched
