@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-170 — Daily feed audit: Albany NanoTech / NanoFab Reflection FN (fold #151)
-- **Status:** in progress
+- **Status:** done ([#152](https://github.com/chriscarrollsmith/capital-region-feed/pull/152))
 - **Why:** 2026-12-02 audit of last-24h AppView feed (~60 posts) confirmed the
   still-open 2026-12-01 divided-Albany Stewart-Cousins FP on `main` (folded
   from #151) and found a Cap Region floor miss: bizjournals Albany NanoTech /
@@ -557,7 +557,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   drops; eval P/R stay 1.000; unit tests cover the new cues.
 
 ### B-169 — Daily feed audit: divided Albany Senate metonym; a-new-Albany NY Creates
-- **Status:** in progress
+- **Status:** done ([#152](https://github.com/chriscarrollsmith/capital-region-feed/pull/152))
 - **Why:** 2026-12-01 audit of last-24h AppView feed (~63 posts) found a
   matcher FP: NYS Focus Stewart-Cousins remade-Senate card (“united Democrats
   in a divided Albany”) kept via `albany_with_ny_context`. FN exploratory
