@@ -6677,8 +6677,8 @@ def test_albany_law_review_stratton_va_rowing_center_recall() -> None:
     assert rowing.reason == 'strong_positive'
 
     lawmakers = match_post('Albany lawmakers head to Washington for the hearing.')
-    assert lawmakers.matched is False
-    assert lawmakers.reason == 'bare_albany'
+    assert not lawmakers.matched
+    assert lawmakers.reason == 'hard_negative:albany_statehouse_metonym'
 
 
 def test_yimby_heastie_mid_hudson_precision() -> None:
@@ -7614,6 +7614,59 @@ def test_saratoga_springs_pa_corridor_and_kalb_acars_recall() -> None:
     assert german.matched is False
 
 
+def test_divided_albany_statehouse_and_a_new_albany_research_precision() -> None:
+    """2026-12-01 audit: divided-Albany Senate cards drop; NY Creates a-new-Albany keeps."""
+    divided = match_post(
+        "After winning full control of the state gov't in 2018, NY Dems were debating "
+        'whether to push forward or to moderate.',
+        alt_text=(
+            'Andrea Stewart-Cousins Remade the Fractious NY State Senate The '
+            'history-making majority leader, first woman and Black woman to lead '
+            'the New York State Senate, united Democrats in a divided Albany.'
+        ),
+    )
+    assert not divided.matched
+    assert divided.reason == 'hard_negative:albany_statehouse_metonym'
+
+    nys_focus = match_post(
+        'The history-making majority leader was “made of love and steel,” '
+        'people who worked with her said.',
+        alt_text=(
+            'Andrea Stewart-Cousins Remade the Fractious New York State Senate '
+            'The history-making majority leader, first woman and Black woman to '
+            'lead the New York State Senate, united Democrats in a divided Albany.'
+        ),
+    )
+    assert not nys_focus.matched
+    assert nys_focus.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    plaza = match_post('Mourners filled a divided Albany crowd at Empire State Plaza.')
+    assert plaza.matched
+    council = match_post('A divided Albany Common Council voted on the tax rate.')
+    assert council.matched
+
+    creates = match_post(
+        'NY Creates Opens Albany High NA EUV Center and Runs First Wafers\n\n'
+        'New York says a new Albany research tool has exposed its first wafers. '
+        'The opening starts research work, not mass production.'
+    )
+    assert creates.matched
+    assert creates.reason == 'albany_with_ny_context'
+
+    # True New Albany IN/MS gates stay closed.
+    assert not match_post('Weekend plans in New Albany, Indiana.').matched
+    assert not match_post(
+        'Starting to think we should imprison all New Albany CEOs until we '
+        'figure out what’s going on.'
+    ).matched
+    bus = match_post(
+        "Could the Empire State Plaza play host to Albany's next bus terminal?",
+        alt_text="State Says 'Not So Fast' On New Albany Bus Station - Streetsblog Empire State",
+    )
+    assert bus.matched
+
+
 def test_spac_opening_for_and_saratoga_mineral_spa_recall() -> None:
     """2026-11-30 audit FNs: SPAC opening-for lore; Spa City mineral-water history."""
     opener = match_post('I was there.\nMy first show was SPAC opening for Santana in 92 though.')
@@ -7643,3 +7696,79 @@ def test_spac_opening_for_and_saratoga_mineral_spa_recall() -> None:
     assert utah.matched is False
     disney = match_post('We are staying at Saratoga Springs, and going to Epcot')
     assert disney.matched is False
+
+
+def test_albany_nanotech_nanofab_reflection_recall() -> None:
+    """2026-12-02 audit FN: Albany NanoTech / NanoFab Reflection without , NY."""
+    nanotech = match_post(
+        "One of the world's most advanced machines — dedicated to making some "
+        'of the smallest devices — has been switched on at Albany NanoTech.',
+        alt_text=(
+            "New chipmaking tool hits 'first light' at $614M NanoFab Reflection "
+            "One of the world's most advanced machines — dedicated to making "
+            'some of the smallest devices — has been switched on at Albany NanoTech.'
+        ),
+    )
+    assert nanotech.matched
+    assert nanotech.reason == 'strong_positive'
+
+    bare = match_post('switched on at Albany NanoTech.')
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    reflection = match_post(
+        'First light at NanoFab Reflection starts wafer runs this week.',
+    )
+    assert reflection.matched
+    assert reflection.reason == 'strong_positive'
+
+    # Bare Albany without NanoTech / NanoFab still drops.
+    bare_albany = match_post('Big news out of Albany today.')
+    assert not bare_albany.matched
+
+
+def test_albany_lawmakers_statehouse_and_saratoga_housing_complex_precision() -> None:
+    """2026-12-03 audit: Albany lawmakers metonym drops; Spa City housing CRE keeps."""
+    lawmakers = match_post(
+        'ZOOM TONIGHT, 8pm - to Protect Medical Freedom in New York',
+        alt_text=(
+            'ZOOM TONIGHT, 8pm - to Protect Medical Freedom in New York '
+            'Will Albany Lawmakers Target Adults in 2027?'
+        ),
+    )
+    assert not lawmakers.matched
+    assert lawmakers.reason == 'hard_negative:albany_statehouse_metonym'
+
+    bare = match_post('Will Albany Lawmakers Target Adults in 2027?')
+    assert not bare.matched
+    assert bare.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    lark = match_post('Albany lawmakers fund Lark Street snow clearing tonight.')
+    assert lark.matched
+    council = match_post('Albany lawmakers and the Common Council debated the tax rate.')
+    assert council.matched
+
+    housing = match_post(
+        'A developer of affordable housing expects construction to start soon '
+        'on a 50-unit complex in Saratoga Springs.',
+        alt_text=(
+            'Construction to start on Saratoga apartments A developer of '
+            'affordable housing expects construction to start soon on a '
+            '50-unit complex in Saratoga Springs.'
+        ),
+    )
+    assert housing.matched
+    assert housing.reason == 'strong_positive'
+
+    complex_only = match_post('Construction starts soon on a 50-unit complex in Saratoga Springs.')
+    assert complex_only.matched
+    assert complex_only.reason == 'strong_positive'
+
+    # Utah / Disney Spa City gates stay closed.
+    utah = match_post('New apartments open in Saratoga Springs, Utah near Utah Lake.')
+    assert not utah.matched
+    disney = match_post(
+        "Equestrian-Themed Holiday Decorations Arrive at Disney's Saratoga Springs Resort & Spa"
+    )
+    assert not disney.matched
