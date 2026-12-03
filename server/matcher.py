@@ -850,6 +850,14 @@ _STRONG_POSITIVE = re.compile(
       | south\s+broadway[\s\S]{0,100}\bsaratoga(?:\s+springs)?\b
       | \bsaratoga(?:\s+springs)?\b[\s\S]{0,100}south\s+broadway\b
       | apartment(?:s|\s+building)?\s+in\s+saratoga(?:\s+springs)?\b
+      # Affordable-housing / unit-complex CRE cards often omit ", NY"
+      # ("50-unit complex in Saratoga Springs" / "Saratoga apartments").
+      # Utah / Disney tokens still hard-negative first.
+      | (?:\d+[-\s]?unit\s+)?(?:apartment|housing)\s+complex\s+in\s+saratoga(?:\s+springs)?\b
+      | complex\s+in\s+saratoga\s+springs\b
+      | affordable\s+housing[\s\S]{0,100}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?[\s\S]{0,100}affordable\s+housing\b
+      | saratoga\s+apartments?\b
       # Caroline Street is Spa City nightlife — UK Caroline Street roadworks stay out
       # without Saratoga Springs; Utah tokens still hard-negative first.
       | caroline\s+street[\s\S]{0,100}saratoga\s+springs\b
@@ -6033,9 +6041,11 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     Albany" career-in-capital obituaries, "legislative conference in Albany"
     statewide leadership copy, "Senate chamber in Albany" capital-venue
     photo captions, legislator "bring with us to Albany" chamber-voice
-    copy (Staten Island / remote mourning cards), and "divided Albany"
+    copy (Staten Island / remote mourning cards), "divided Albany"
     chamber-unity / Senate-remade retrospectives (NYS Focus Stewart-Cousins
-    cards) use the capital as the state actor without Cap Region place news.
+    cards), and "Albany lawmakers" statewide legislature-as-actor copy
+    (medical-freedom / adult-mandate advocacy cards) use the capital as the
+    state actor without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6152,7 +6162,10 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r'\bbring\s+with\s+us\s+to\s+albany\b|'
         # Chamber-unity / capital-as-faction shorthand ("united Democrats in a
         # divided Albany") on statewide Senate retrospectives.
-        r'\bdivided\s+albany\b',
+        r'\bdivided\s+albany\b|'
+        # Statewide legislature-as-actor ("Will Albany Lawmakers Target Adults").
+        # Cap Region civic rescues (Lark Street / Common Council / plaza) still keep.
+        r'\balbany\s+lawmakers?\b',
         haystack,
         flags=re.IGNORECASE,
     ):

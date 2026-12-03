@@ -6677,8 +6677,8 @@ def test_albany_law_review_stratton_va_rowing_center_recall() -> None:
     assert rowing.reason == 'strong_positive'
 
     lawmakers = match_post('Albany lawmakers head to Washington for the hearing.')
-    assert lawmakers.matched is False
-    assert lawmakers.reason == 'bare_albany'
+    assert not lawmakers.matched
+    assert lawmakers.reason == 'hard_negative:albany_statehouse_metonym'
 
 
 def test_yimby_heastie_mid_hudson_precision() -> None:
@@ -7725,3 +7725,50 @@ def test_albany_nanotech_nanofab_reflection_recall() -> None:
     # Bare Albany without NanoTech / NanoFab still drops.
     bare_albany = match_post('Big news out of Albany today.')
     assert not bare_albany.matched
+
+
+def test_albany_lawmakers_statehouse_and_saratoga_housing_complex_precision() -> None:
+    """2026-12-03 audit: Albany lawmakers metonym drops; Spa City housing CRE keeps."""
+    lawmakers = match_post(
+        'ZOOM TONIGHT, 8pm - to Protect Medical Freedom in New York',
+        alt_text=(
+            'ZOOM TONIGHT, 8pm - to Protect Medical Freedom in New York '
+            'Will Albany Lawmakers Target Adults in 2027?'
+        ),
+    )
+    assert not lawmakers.matched
+    assert lawmakers.reason == 'hard_negative:albany_statehouse_metonym'
+
+    bare = match_post('Will Albany Lawmakers Target Adults in 2027?')
+    assert not bare.matched
+    assert bare.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    lark = match_post('Albany lawmakers fund Lark Street snow clearing tonight.')
+    assert lark.matched
+    council = match_post('Albany lawmakers and the Common Council debated the tax rate.')
+    assert council.matched
+
+    housing = match_post(
+        'A developer of affordable housing expects construction to start soon '
+        'on a 50-unit complex in Saratoga Springs.',
+        alt_text=(
+            'Construction to start on Saratoga apartments A developer of '
+            'affordable housing expects construction to start soon on a '
+            '50-unit complex in Saratoga Springs.'
+        ),
+    )
+    assert housing.matched
+    assert housing.reason == 'strong_positive'
+
+    complex_only = match_post('Construction starts soon on a 50-unit complex in Saratoga Springs.')
+    assert complex_only.matched
+    assert complex_only.reason == 'strong_positive'
+
+    # Utah / Disney Spa City gates stay closed.
+    utah = match_post('New apartments open in Saratoga Springs, Utah near Utah Lake.')
+    assert not utah.matched
+    disney = match_post(
+        "Equestrian-Themed Holiday Decorations Arrive at Disney's Saratoga Springs Resort & Spa"
+    )
+    assert not disney.matched
