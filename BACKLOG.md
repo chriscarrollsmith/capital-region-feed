@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-171 — Daily feed audit: Albany lawmakers metonym; Spa City housing complex
-- **Status:** in progress
+- **Status:** done ([#153](https://github.com/chriscarrollsmith/capital-region-feed/pull/153))
 - **Why:** 2026-12-03 audit of last-24h AppView feed (~59 posts) found a
   matcher FP: medical-freedom advocacy card “Will Albany Lawmakers Target
   Adults in 2027?” kept via `albany_with_ny_context`. FN AppView slate plus
