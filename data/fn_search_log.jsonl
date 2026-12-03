@@ -552,3 +552,13 @@
 {"used_at": "2026-12-02T09:04:20Z", "query": "Cosplay Night Out", "family": "event_phrase", "status": "ok", "hits": 3, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
 {"used_at": "2026-12-02T09:04:20Z", "query": "Albany NanoTech", "family": "institution", "status": "ok", "hits": 2, "false_negatives": 1, "false_negative_ids": ["at://did:plc:777newmi4lyf3edemasdgcl2/app.bsky.feed.post/3n3marzvkoh2p"], "notes": "bizjournals Albany NanoTech / NanoFab Reflection first-light card"}
 {"used_at": "2026-12-02T09:04:23Z", "query": "NanoFab Reflection", "family": "institution", "status": "ok", "hits": 1, "false_negatives": 1, "false_negative_ids": ["at://did:plc:777newmi4lyf3edemasdgcl2/app.bsky.feed.post/3n3marzvkoh2p"], "notes": "same bizjournals first-light card via card title"}
+{"used_at": "2026-12-03T09:04:52Z", "query": "Fingerpaint", "family": "institution", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "Saratoga Springs", "family": "bare_place", "status": "ok", "hits": 8, "false_negatives": 1, "false_negative_ids": ["at://did:plc:777newmi4lyf3edemasdgcl2/app.bsky.feed.post/3n3qucxv2op2j"], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "live from Saratoga Springs", "family": "event_phrase", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "Ethan Allen Express", "family": "institution", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "upstateny", "family": "hashtag", "status": "ok", "hits": 9, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 12, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "Latham office", "family": "civic", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "Colonie company", "family": "civic", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "Saratoga apartments", "family": "neighborhood", "status": "ok", "hits": 1, "false_negatives": 1, "false_negative_ids": ["at://did:plc:777newmi4lyf3edemasdgcl2/app.bsky.feed.post/3n3qucxv2op2j"], "notes": ""}
+{"used_at": "2026-12-03T09:04:52Z", "query": "affordable housing Saratoga", "family": "civic", "status": "ok", "hits": 1, "false_negatives": 1, "false_negative_ids": ["at://did:plc:777newmi4lyf3edemasdgcl2/app.bsky.feed.post/3n3qucxv2op2j"], "notes": ""}

@@ -538,6 +538,23 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-171 — Daily feed audit: Albany lawmakers metonym; Spa City housing complex
+- **Status:** in progress
+- **Why:** 2026-12-03 audit of last-24h AppView feed (~59 posts) found a
+  matcher FP: medical-freedom advocacy card “Will Albany Lawmakers Target
+  Adults in 2027?” kept via `albany_with_ny_context`. FN AppView slate plus
+  exploratory `Saratoga apartments` / `affordable housing Saratoga` surfaced
+  a Cap Region floor miss: bizjournals 50-unit complex / Saratoga apartments
+  CRE card dropped as `ambiguous_no_context:saratoga springs` (Utah/Disney
+  gates retained). Folded unmerged #152/#151 onto tip.
+- **Work:**
+  - Statehouse metonym `Albany lawmakers` (Lark Street / Common Council rescues).
+  - Strong positives: unit/housing complex in Saratoga Springs; Saratoga apartments;
+    affordable housing × Saratoga.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; Spa City housing FN keeps; Disney/Utah
+  counterparts drop; eval P/R stay 1.000; unit tests cover the new cues.
+
 ### B-170 — Daily feed audit: Albany NanoTech / NanoFab Reflection FN (fold #151)
 - **Status:** done ([#152](https://github.com/chriscarrollsmith/capital-region-feed/pull/152))
 - **Why:** 2026-12-02 audit of last-24h AppView feed (~60 posts) confirmed the
