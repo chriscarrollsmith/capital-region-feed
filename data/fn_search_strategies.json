@@ -105,7 +105,8 @@
         "Hangar on the Hudson",
         "Saratoga National Park",
         "Galleria 7",
-        "Dotty Lou's BBQ"
+        "Dotty Lou's BBQ",
+        "Dove and Hudson"
       ]
     },
     {
@@ -178,7 +179,8 @@
     {
       "id": "nickname",
       "queries": [
-        "KALB"
+        "KALB",
+        "peppermint pig"
       ]
     },
     {
@@ -202,7 +204,8 @@
         "NY Creates Albany",
         "High NA EUV",
         "Albany NanoTech",
-        "NanoFab Reflection"
+        "NanoFab Reflection",
+        "Albany bookshop"
       ]
     }
   ]

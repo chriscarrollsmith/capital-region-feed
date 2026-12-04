@@ -538,6 +538,24 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-172 — Daily feed audit: fight-to-Albany / NYC&Albany launch; Dove & Hudson + peppermint pig
+- **Status:** in progress
+- **Why:** 2026-12-04 audit of last-24h AppView feed (~55 posts) found matcher
+  FPs: Haaretz “takes the fight … to Albany” lobbying card and nychange
+  `#PayOurProviders` “in NYC & Albany” dual-city statewide launch kept via
+  `albany_with_ny_context`. FN AppView slate plus exploratory `peppermint pig`
+  / `Dove and Hudson` / `Albany bookshop` surfaced Cap Region floor misses:
+  Spa City peppermint-pig Christmas tradition cards
+  (`ambiguous_no_context:saratoga springs`) and Dove & Hudson Albany bookstore
+  visit/treasure cards (`bare_albany`). Folded unmerged #153/#152/#151 onto tip.
+- **Work:**
+  - Statehouse metonym: takes/brings the fight to Albany; launched / Act-cue
+    dual-city NYC & Albany (Lark Street / Common Council / Dove & Hudson rescues).
+  - Strong positives: Dove & Hudson; peppermint pig × Saratoga (Utah/Disney retained).
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; bookstore / peppermint-pig FNs keep; Disney/Utah
+  counterparts drop; eval P/R stay 1.000; unit tests cover the new cues.
+
 ### B-171 — Daily feed audit: Albany lawmakers metonym; Spa City housing complex
 - **Status:** done ([#153](https://github.com/chriscarrollsmith/capital-region-feed/pull/153))
 - **Why:** 2026-12-03 audit of last-24h AppView feed (~59 posts) found a

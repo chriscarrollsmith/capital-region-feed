@@ -15936,5 +15936,107 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-03 counterpart: Disney Saratoga Springs resort stays gated"
+  },
+  {
+    "id": "fp-takes-the-fight-to-albany-lobbying",
+    "text": "New York's first Palestinian state senator takes the fight against the occupation to Albany via Haaretz (Translated)",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-04 audit FP: takes the fight … to Albany capital-lobbying metonym kept via albany_with_ny_context"
+  },
+  {
+    "id": "fp-nyc-and-albany-pay-our-providers-launch",
+    "text": "Yesterday child care providers, parents and children launched #PayOurProviders in NYC & Albany on Shirley Chisholm's 102nd birthday. Universal child care can't be built on poverty wages. NY must pass the #ShirleyChisholmAct and pay providers what their work is worth.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-04 audit FP: dual-city NYC & Albany statewide advocacy launch kept via albany_with_ny_context"
+  },
+  {
+    "id": "tp-albany-common-council-fight-lark-street-rescue",
+    "text": "Activists take the fight to Albany Common Council over Lark Street snow routes.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-04 counterpart: fight to Albany with Common Council / Lark Street rescue"
+  },
+  {
+    "id": "tp-dove-hudson-nyc-albany-book-drive-rescue",
+    "text": "Neighbors launched a book drive in NYC & Albany Dove & Hudson shelves.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-04 counterpart: NYC & Albany launch phrasing with Dove & Hudson rescue"
+  },
+  {
+    "id": "tp-dove-and-hudson-albany-bookstore-visit",
+    "text": "I didn't need an excuse to visit Dove and Hudson in Albany this weekend, but now I have one - what a a great bookstore.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-04 audit FN: Dove and Hudson Albany bookstore visit was bare_albany"
+  },
+  {
+    "id": "tp-dove-hudson-albany-treasure",
+    "text": "Dove & Hudson is an Albany treasure",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-04 audit FN: Dove & Hudson Albany treasure card was bare_albany"
+  },
+  {
+    "id": "tp-saratoga-springs-peppermint-pig-tradition",
+    "text": "Am I now buying a peppermint pig bc I love this so much? Maaaayyybe.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "The Christmas Tradition of Smashing a Peppermint Pig In Saratoga Springs, families finish dinner, then get out their hammers.",
+    "note": "2026-12-04 audit FN: Spa City peppermint-pig Christmas tradition card was ambiguous_no_context:saratoga springs"
+  },
+  {
+    "id": "tp-saratoga-springs-peppermint-pig-gastro",
+    "text": "Peppermint Pig - Gastro Obscura",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "The Christmas Tradition of Smashing a Peppermint Pig In Saratoga Springs, families finish dinner, then get out their hammers.",
+    "note": "2026-12-04 audit FN: Gastro Obscura peppermint pig / Saratoga Springs card"
+  },
+  {
+    "id": "tn-utah-saratoga-springs-peppermint-pig",
+    "text": "Saratoga Springs UT peppermint pig sale near Utah Lake",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-04 counterpart: Utah Spa City peppermint pig stays gated"
+  },
+  {
+    "id": "tn-disney-saratoga-springs-peppermint-pig",
+    "text": "Equestrian-Themed Holiday Decorations Arrive at Disney's Saratoga Springs Resort & Spa with peppermint pigs",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-04 counterpart: Disney Spa City peppermint pig stays gated"
   }
 ]
