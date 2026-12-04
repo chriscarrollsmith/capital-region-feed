@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-172 — Daily feed audit: fight-to-Albany / NYC&Albany launch; Dove & Hudson + peppermint pig
-- **Status:** in progress
+- **Status:** done ([#154](https://github.com/chriscarrollsmith/capital-region-feed/pull/154))
 - **Why:** 2026-12-04 audit of last-24h AppView feed (~55 posts) found matcher
   FPs: Haaretz “takes the fight … to Albany” lobbying card and nychange
   `#PayOurProviders` “in NYC & Albany” dual-city statewide launch kept via
