@@ -256,6 +256,9 @@ _STRONG_POSITIVE = re.compile(
       | albany\s+nanotech\b
       | albany\s+nanofab\b
       | nanofab\s+reflection\b
+      # Dove & Hudson (Albany secondhand bookstore) visit / treasure cards often
+      # omit ", NY" and otherwise fall through as bare Albany.
+      | dove\s*(?:&|and)\s*hudson\b
       # Town of Bethlehem NY civic / library copy often omits ", NY".
       # Exclude Christmas carol "little town of Bethlehem".
       # Require "planning board" — bare "Bethlehem Planning Commission" is
@@ -869,6 +872,10 @@ _STRONG_POSITIVE = re.compile(
       | potato\s+chips?[\s\S]{0,80}saratoga\s+springs\b
       | saratoga\s+springs[\s\S]{0,80}potato\s+chips?\b
       | \bgeorge\s+crum\b
+      # Spa City peppermint-pig Christmas tradition cards often omit ", NY".
+      # Utah / Disney Spa City tokens still hard-negative first.
+      | peppermint\s+pigs?[\s\S]{0,120}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?[\s\S]{0,120}peppermint\s+pigs?\b
       | saratoga\s+springs\s+(?:
             store|location|parade|clubhouse|freezes|hires|library|city\s+council|
             homes|healthcare|staffing|finance|budget|layoffs
@@ -5978,6 +5985,7 @@ _ALBANY_LOCAL_RESCUE = re.compile(
       | \#albany_ny\b
       | new\s+york\s+state\s+capitol
       | state\s+capitol\s+in\s+albany
+      | dove\s*(?:&|and)\s*hudson\b
       )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -6043,9 +6051,12 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     photo captions, legislator "bring with us to Albany" chamber-voice
     copy (Staten Island / remote mourning cards), "divided Albany"
     chamber-unity / Senate-remade retrospectives (NYS Focus Stewart-Cousins
-    cards), and "Albany lawmakers" statewide legislature-as-actor copy
-    (medical-freedom / adult-mandate advocacy cards) use the capital as the
-    state actor without Cap Region place news.
+    cards), "Albany lawmakers" statewide legislature-as-actor copy
+    (medical-freedom / adult-mandate advocacy cards), "takes the fight …
+    to Albany" capital-lobbying destination copy, and dual-city "in NYC &
+    Albany" / "in NYC and Albany" statewide campaign-launch copy (child-care
+    / legislative Act cards) use the capital as the state actor without Cap
+    Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6165,7 +6176,17 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r'\bdivided\s+albany\b|'
         # Statewide legislature-as-actor ("Will Albany Lawmakers Target Adults").
         # Cap Region civic rescues (Lark Street / Common Council / plaza) still keep.
-        r'\balbany\s+lawmakers?\b',
+        r'\balbany\s+lawmakers?\b|'
+        # Capital-lobbying destination ("takes the fight against … to Albany").
+        r'\btakes?\s+the\s+fight\b[\s\S]{0,120}\bto\s+albany\b|'
+        r'\bbring(?:s|ing)?\s+the\s+fight\s+to\s+albany\b|'
+        r'\bthe\s+fight\s+against\b[\s\S]{0,140}\bto\s+albany\b|'
+        # Dual-city statewide campaign launches ("launched … in NYC & Albany" /
+        # "in NYC and Albany" + Act / bill / providers advocacy).
+        r'\blaunched\b[\s\S]{0,140}\bin\s+nyc\s*(?:&|and)\s*albany\b|'
+        r'\bin\s+nyc\s*(?:&|and)\s*albany\b[\s\S]{0,180}\b(?:'
+        r'act\b|bill\b|legislation|providers?|lobby|statewide|must\s+pass'
+        r')\b',
         haystack,
         flags=re.IGNORECASE,
     ):

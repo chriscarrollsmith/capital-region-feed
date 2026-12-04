@@ -7772,3 +7772,74 @@ def test_albany_lawmakers_statehouse_and_saratoga_housing_complex_precision() ->
         "Equestrian-Themed Holiday Decorations Arrive at Disney's Saratoga Springs Resort & Spa"
     )
     assert not disney.matched
+
+
+def test_fight_to_albany_and_nyc_albany_launch_precision() -> None:
+    """2026-12-04 audit: capital-lobbying / dual-city launch metonyms drop."""
+    fight = match_post(
+        "New York's first Palestinian state senator takes the fight against "
+        'the occupation to Albany via Haaretz (Translated)'
+    )
+    assert not fight.matched
+    assert fight.reason == 'hard_negative:albany_statehouse_metonym'
+
+    dual = match_post(
+        'Yesterday child care providers, parents and children launched '
+        "#PayOurProviders in NYC & Albany on Shirley Chisholm's 102nd "
+        "birthday. Universal child care can't be built on poverty wages. "
+        'NY must pass the #ShirleyChisholmAct and pay providers what their '
+        'work is worth.'
+    )
+    assert not dual.matched
+    assert dual.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic / bookstore rescues still keep.
+    lark = match_post(
+        'Activists take the fight to Albany Common Council over Lark Street snow routes.'
+    )
+    assert lark.matched
+    dove = match_post('Neighbors launched a book drive in NYC & Albany Dove & Hudson shelves.')
+    assert dove.matched
+
+
+def test_dove_hudson_and_peppermint_pig_recall() -> None:
+    """2026-12-04 audit FN: Dove & Hudson Albany bookstore; Spa City peppermint pig."""
+    visit = match_post(
+        "I didn't need an excuse to visit Dove and Hudson in Albany this "
+        'weekend, but now I have one - what a a great bookstore.'
+    )
+    assert visit.matched
+    assert visit.reason == 'strong_positive'
+
+    treasure = match_post('Dove & Hudson is an Albany treasure')
+    assert treasure.matched
+    assert treasure.reason == 'strong_positive'
+
+    pig = match_post(
+        'Am I now buying a peppermint pig bc I love this so much? Maaaayyybe.',
+        alt_text=(
+            'The Christmas Tradition of Smashing a Peppermint Pig In '
+            'Saratoga Springs, families finish dinner, then get out their hammers.'
+        ),
+    )
+    assert pig.matched
+    assert pig.reason == 'strong_positive'
+
+    gastro = match_post(
+        'Peppermint Pig - Gastro Obscura',
+        alt_text=(
+            'The Christmas Tradition of Smashing a Peppermint Pig In '
+            'Saratoga Springs, families finish dinner, then get out their hammers.'
+        ),
+    )
+    assert gastro.matched
+    assert gastro.reason == 'strong_positive'
+
+    # Utah / Disney Spa City gates stay closed.
+    utah = match_post('Saratoga Springs UT peppermint pig sale near Utah Lake')
+    assert not utah.matched
+    disney = match_post(
+        "Equestrian-Themed Holiday Decorations Arrive at Disney's "
+        'Saratoga Springs Resort & Spa with peppermint pigs'
+    )
+    assert not disney.matched
