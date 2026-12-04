@@ -251,6 +251,14 @@ _STRONG_POSITIVE = re.compile(
           | fabs?\s+in\s+new\s+york\b
           | semiconductor\s+fabs?\s+in\s+new\s+york\b
           )[\s\S]{0,120}globalfoundries
+      # Albany NanoTech Complex / NanoFab Reflection (NY Creates) chipmaking
+      # cards often omit ", NY" and otherwise fall through as bare Albany.
+      | albany\s+nanotech\b
+      | albany\s+nanofab\b
+      | nanofab\s+reflection\b
+      # Dove & Hudson (Albany secondhand bookstore) visit / treasure cards often
+      # omit ", NY" and otherwise fall through as bare Albany.
+      | dove\s*(?:&|and)\s*hudson\b
       # Town of Bethlehem NY civic / library copy often omits ", NY".
       # Exclude Christmas carol "little town of Bethlehem".
       # Require "planning board" — bare "Bethlehem Planning Commission" is
@@ -845,6 +853,14 @@ _STRONG_POSITIVE = re.compile(
       | south\s+broadway[\s\S]{0,100}\bsaratoga(?:\s+springs)?\b
       | \bsaratoga(?:\s+springs)?\b[\s\S]{0,100}south\s+broadway\b
       | apartment(?:s|\s+building)?\s+in\s+saratoga(?:\s+springs)?\b
+      # Affordable-housing / unit-complex CRE cards often omit ", NY"
+      # ("50-unit complex in Saratoga Springs" / "Saratoga apartments").
+      # Utah / Disney tokens still hard-negative first.
+      | (?:\d+[-\s]?unit\s+)?(?:apartment|housing)\s+complex\s+in\s+saratoga(?:\s+springs)?\b
+      | complex\s+in\s+saratoga\s+springs\b
+      | affordable\s+housing[\s\S]{0,100}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?[\s\S]{0,100}affordable\s+housing\b
+      | saratoga\s+apartments?\b
       # Caroline Street is Spa City nightlife — UK Caroline Street roadworks stay out
       # without Saratoga Springs; Utah tokens still hard-negative first.
       | caroline\s+street[\s\S]{0,100}saratoga\s+springs\b
@@ -856,6 +872,10 @@ _STRONG_POSITIVE = re.compile(
       | potato\s+chips?[\s\S]{0,80}saratoga\s+springs\b
       | saratoga\s+springs[\s\S]{0,80}potato\s+chips?\b
       | \bgeorge\s+crum\b
+      # Spa City peppermint-pig Christmas tradition cards often omit ", NY".
+      # Utah / Disney Spa City tokens still hard-negative first.
+      | peppermint\s+pigs?[\s\S]{0,120}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?[\s\S]{0,120}peppermint\s+pigs?\b
       | saratoga\s+springs\s+(?:
             store|location|parade|clubhouse|freezes|hires|library|city\s+council|
             homes|healthcare|staffing|finance|budget|layoffs
@@ -1096,11 +1116,13 @@ _HANDLE_MENTION = re.compile(r'(?<![\w.])@[\w.-]+', flags=re.UNICODE)
 # Hard negatives that always win over an otherwise-strong local phrase
 # (e.g. "capital region" inside "capital region of Madrid").
 # "New Albany Bus Station" is Albany NY's proposed terminal, not New Albany IN/MS.
+# "(?<!\ba\s)" keeps "a new Albany research tool" (NY Creates) from the Indiana /
+# Mississippi place-name gate.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
         albany\s+park
-      | new\s+albany(?!\s+bus\s+(?:station|terminal|depot))
+      | (?<!\ba\s)new\s+albany(?!\s+bus\s+(?:station|terminal|depot))
       | albany\s+state\s+university
       # Hyphen form appears in Quebec politics ("National-Capital region").
       | national[\s\-]+capital\s+region
@@ -3391,7 +3413,9 @@ _HARD_NEGATIVE = re.compile(
     (?:
         albany\s+park
       # "New Albany Bus Station" is Albany NY's proposed terminal, not New Albany IN/MS.
-      | new\s+albany(?!\s+bus\s+(?:station|terminal|depot))
+      # "(?<!\ba\s)" keeps "a new Albany research tool" (NY Creates EUV) out of the
+      # Indiana / Mississippi place-name gate.
+      | (?<!\ba\s)new\s+albany(?!\s+bus\s+(?:station|terminal|depot))
       | albany\s*,\s*(?:
             or|oregon|ca|california|ga|georgia|tx|texas|
             mn|minnesota|mo|missouri|ky|kentucky|in|indiana|oh|ohio|
@@ -5961,6 +5985,7 @@ _ALBANY_LOCAL_RESCUE = re.compile(
       | \#albany_ny\b
       | new\s+york\s+state\s+capitol
       | state\s+capitol\s+in\s+albany
+      | dove\s*(?:&|and)\s*hudson\b
       )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -6023,10 +6048,17 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     copy for remote / upstate ethics wires, out-of-market "broke barriers in
     Albany" career-in-capital obituaries, "legislative conference in Albany"
     statewide leadership copy, "Senate chamber in Albany" capital-venue
-    photo captions, and legislator "bring with us to Albany" chamber-voice
-    copy (Staten Island / remote mourning cards) use the capital as the state
-    actor without Cap Region place news. Local party organs ("join Albany
-    Democrats at … rally") and civic anchors still rescue.
+    photo captions, legislator "bring with us to Albany" chamber-voice
+    copy (Staten Island / remote mourning cards), "divided Albany"
+    chamber-unity / Senate-remade retrospectives (NYS Focus Stewart-Cousins
+    cards), "Albany lawmakers" statewide legislature-as-actor copy
+    (medical-freedom / adult-mandate advocacy cards), "takes the fight …
+    to Albany" capital-lobbying destination copy, and dual-city "in NYC &
+    Albany" / "in NYC and Albany" statewide campaign-launch copy (child-care
+    / legislative Act cards) use the capital as the state actor without Cap
+    Region place news.
+    Local party organs ("join Albany Democrats at … rally") and civic anchors
+    still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
     are Cap Region and do not match. Do not bare-match "comes to Albany" —
     Phish / TAB concert cards keep via venue cues. Do not bare-match
@@ -6138,7 +6170,23 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         # Capital-venue photo captions ("Senate chamber in Albany").
         r'\bsenate\s+chamber\s+in\s+albany\b|'
         # Legislator chamber-voice metonym ("perspectives we bring with us to Albany").
-        r'\bbring\s+with\s+us\s+to\s+albany\b',
+        r'\bbring\s+with\s+us\s+to\s+albany\b|'
+        # Chamber-unity / capital-as-faction shorthand ("united Democrats in a
+        # divided Albany") on statewide Senate retrospectives.
+        r'\bdivided\s+albany\b|'
+        # Statewide legislature-as-actor ("Will Albany Lawmakers Target Adults").
+        # Cap Region civic rescues (Lark Street / Common Council / plaza) still keep.
+        r'\balbany\s+lawmakers?\b|'
+        # Capital-lobbying destination ("takes the fight against … to Albany").
+        r'\btakes?\s+the\s+fight\b[\s\S]{0,120}\bto\s+albany\b|'
+        r'\bbring(?:s|ing)?\s+the\s+fight\s+to\s+albany\b|'
+        r'\bthe\s+fight\s+against\b[\s\S]{0,140}\bto\s+albany\b|'
+        # Dual-city statewide campaign launches ("launched … in NYC & Albany" /
+        # "in NYC and Albany" + Act / bill / providers advocacy).
+        r'\blaunched\b[\s\S]{0,140}\bin\s+nyc\s*(?:&|and)\s*albany\b|'
+        r'\bin\s+nyc\s*(?:&|and)\s*albany\b[\s\S]{0,180}\b(?:'
+        r'act\b|bill\b|legislation|providers?|lobby|statewide|must\s+pass'
+        r')\b',
         haystack,
         flags=re.IGNORECASE,
     ):

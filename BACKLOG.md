@@ -538,6 +538,73 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-172 — Daily feed audit: fight-to-Albany / NYC&Albany launch; Dove & Hudson + peppermint pig
+- **Status:** done ([#154](https://github.com/chriscarrollsmith/capital-region-feed/pull/154))
+- **Why:** 2026-12-04 audit of last-24h AppView feed (~55 posts) found matcher
+  FPs: Haaretz “takes the fight … to Albany” lobbying card and nychange
+  `#PayOurProviders` “in NYC & Albany” dual-city statewide launch kept via
+  `albany_with_ny_context`. FN AppView slate plus exploratory `peppermint pig`
+  / `Dove and Hudson` / `Albany bookshop` surfaced Cap Region floor misses:
+  Spa City peppermint-pig Christmas tradition cards
+  (`ambiguous_no_context:saratoga springs`) and Dove & Hudson Albany bookstore
+  visit/treasure cards (`bare_albany`). Folded unmerged #153/#152/#151 onto tip.
+- **Work:**
+  - Statehouse metonym: takes/brings the fight to Albany; launched / Act-cue
+    dual-city NYC & Albany (Lark Street / Common Council / Dove & Hudson rescues).
+  - Strong positives: Dove & Hudson; peppermint pig × Saratoga (Utah/Disney retained).
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; bookstore / peppermint-pig FNs keep; Disney/Utah
+  counterparts drop; eval P/R stay 1.000; unit tests cover the new cues.
+
+### B-171 — Daily feed audit: Albany lawmakers metonym; Spa City housing complex
+- **Status:** done ([#153](https://github.com/chriscarrollsmith/capital-region-feed/pull/153))
+- **Why:** 2026-12-03 audit of last-24h AppView feed (~59 posts) found a
+  matcher FP: medical-freedom advocacy card “Will Albany Lawmakers Target
+  Adults in 2027?” kept via `albany_with_ny_context`. FN AppView slate plus
+  exploratory `Saratoga apartments` / `affordable housing Saratoga` surfaced
+  a Cap Region floor miss: bizjournals 50-unit complex / Saratoga apartments
+  CRE card dropped as `ambiguous_no_context:saratoga springs` (Utah/Disney
+  gates retained). Folded unmerged #152/#151 onto tip.
+- **Work:**
+  - Statehouse metonym `Albany lawmakers` (Lark Street / Common Council rescues).
+  - Strong positives: unit/housing complex in Saratoga Springs; Saratoga apartments;
+    affordable housing × Saratoga.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; Spa City housing FN keeps; Disney/Utah
+  counterparts drop; eval P/R stay 1.000; unit tests cover the new cues.
+
+### B-170 — Daily feed audit: Albany NanoTech / NanoFab Reflection FN (fold #151)
+- **Status:** done ([#152](https://github.com/chriscarrollsmith/capital-region-feed/pull/152))
+- **Why:** 2026-12-02 audit of last-24h AppView feed (~60 posts) confirmed the
+  still-open 2026-12-01 divided-Albany Stewart-Cousins FP on `main` (folded
+  from #151) and found a Cap Region floor miss: bizjournals Albany NanoTech /
+  NanoFab Reflection first-light card kept only via soft prior / index lag
+  while `match_post` returned `bare_albany`. Planned FN slate (8) had 0 Cap
+  Region FNs; exploratory `Albany NanoTech` / `NanoFab Reflection` surfaced
+  the miss. Not counted: allowlisted NEWS10 / Times Union; NWS/IEM climate;
+  Louisiana Capitol Region already gated; bare Troy office card still
+  ambiguous without NY.
+- **Work:**
+  - Fold #151 divided-Albany / a-new-Albany fixes onto tip.
+  - Strong positives: `albany nanotech`, `albany nanofab`, `nanofab reflection`.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; NanoTech FN keeps; bare Albany counterpart
+  drops; eval P/R stay 1.000; unit tests cover the new cues.
+
+### B-169 — Daily feed audit: divided Albany Senate metonym; a-new-Albany NY Creates
+- **Status:** done ([#152](https://github.com/chriscarrollsmith/capital-region-feed/pull/152))
+- **Why:** 2026-12-01 audit of last-24h AppView feed (~63 posts) found a
+  matcher FP: NYS Focus Stewart-Cousins remade-Senate card (“united Democrats
+  in a divided Albany”) kept via `albany_with_ny_context`. FN exploratory
+  `NY Creates Albany` / `High NA EUV` surfaced “a new Albany research tool”
+  wrongly gated as New Albany IN/MS. Planned slate had 0 Cap Region FNs.
+- **Work:**
+  - Statehouse metonym `divided Albany` (plaza / Common Council rescues).
+  - `(?<!\ba\s)` lookbehind on New Albany hard-negative + gazetteer surface.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; NY Creates FN keeps; true New Albany drops;
+  eval P/R stay 1.000; unit tests cover the new cues.
+
 ### B-168 — Daily feed audit: SPAC opening-for + Spa City mineral-water FNs
 - **Status:** done ([#150](https://github.com/chriscarrollsmith/capital-region-feed/pull/150))
 - **Why:** 2026-11-30 audit of last-24h AppView feed (~34 posts) found no
