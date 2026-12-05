@@ -7843,3 +7843,75 @@ def test_dove_hudson_and_peppermint_pig_recall() -> None:
         'Saratoga Springs Resort & Spa with peppermint pigs'
     )
     assert not disney.matched
+
+
+def test_flex_muscle_albany_and_albany_court_riverhead_precision() -> None:
+    """2026-12-05 audit: DSA muscle / Albany-court LI venue metonyms drop."""
+    muscle = match_post("Mamdani and New York's democratic socialists flex new muscle in Albany")
+    assert not muscle.matched
+    assert muscle.reason == 'hard_negative:albany_statehouse_metonym'
+
+    court = match_post(
+        'A state judge rejected the effort by Riverhead and two other towns '
+        "to overturn parts of New York's cannabis law, regulations and "
+        'advisory opinions addressing local zoning restrictions.',
+        alt_text=(
+            "Albany court dismisses towns' challenge to cannabis law and regs "
+            'A state judge rejected the effort by Riverhead and two other towns '
+            "to overturn parts of New York's cannabis law."
+        ),
+    )
+    assert not court.matched
+    assert court.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    rescued_muscle = match_post(
+        'DSA flexes new muscle in Albany Common Council after #AlbanyNY races.'
+    )
+    assert rescued_muscle.matched
+    rescued_court = match_post(
+        'Albany court calendar on Lark Street snow-route appeals opens Monday.'
+    )
+    assert rescued_court.matched
+
+
+def test_albany_wire_buffalo_and_hochul_statewide_measles_precision() -> None:
+    """2026-12-05 audit: Buffalo dateline wires + statewide measles HQ drop."""
+    buffalo = match_post(
+        'www.localsyr.com/news/local-n...',
+        alt_text=(
+            'Former Buffalo police commissioner recalls AR-15 carnage as '
+            'Supreme Court reviews gun ban ALBANY, N.Y. (News10) – Nearly '
+            'five years later, Joseph Gramaglia can still see the carnage.'
+        ),
+    )
+    assert not buffalo.matched
+    assert buffalo.reason == 'hard_negative:albany_wire_remote'
+
+    measles = match_post(
+        'ALBANY — Gov. Kathy Hochul on Friday extended a statewide emergency '
+        'order aimed at curbing the spread of measles after a second child '
+        'died from the disease earlier this week.'
+    )
+    assert not measles.matched
+    assert measles.reason == 'hard_negative:hochul_albany_statewide'
+
+    # Cap Region rescues / counterparts keep.
+    arena = match_post('ALBANY, N.Y. — Buffalo fans pack MVP Arena for the playoff opener.')
+    assert arena.matched
+    local_measles = match_post(
+        'Two cases of measles have been reported in the Capital Region for '
+        "the first time on the state's dashboard tracking the disease."
+    )
+    assert local_measles.matched
+
+
+def test_moreau_lake_state_park_recall() -> None:
+    """2026-12-05 audit FN: Moreau Lake State Park photo cards keep."""
+    moreau = match_post('Summit #scape. Moreau Lake State Park.')
+    assert moreau.matched
+    assert moreau.reason == 'strong_positive'
+
+    lake = match_post('Morning fog over Moreau Lake before the hike.')
+    assert lake.matched
+    assert lake.reason == 'strong_positive'

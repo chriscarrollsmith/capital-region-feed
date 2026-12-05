@@ -458,6 +458,8 @@ _STRONG_POSITIVE = re.compile(
       # Thacher State Park / WildPlay adventure copy often omits ", NY".
       | thacher\s+state\s+park
       | wildplay\s+thacher
+      # Moreau Lake State Park (Saratoga County) photo cards often omit ", NY".
+      | moreau\s+lake(?:\s+state\s+park)?\b
       # Revolutionary War anniversary / tourism often omits ", NY".
       | \#saratoga250\b
       | \bburgoyne\b[\s\S]{0,120}\bsaratoga\b
@@ -5778,6 +5780,9 @@ _ALBANY_WIRE_REMOTE = re.compile(
       | \bbinghamton\b
       | suny\s+binghamton\b
       | binghamton\s+university\b
+      # WNY / CNY local-TV wires under an Albany HQ / News10 dateline.
+      | \bbuffalo\b
+      | \bsyracuse\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -6053,10 +6058,12 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     chamber-unity / Senate-remade retrospectives (NYS Focus Stewart-Cousins
     cards), "Albany lawmakers" statewide legislature-as-actor copy
     (medical-freedom / adult-mandate advocacy cards), "takes the fight …
-    to Albany" capital-lobbying destination copy, and dual-city "in NYC &
+    to Albany" capital-lobbying destination copy, dual-city "in NYC &
     Albany" / "in NYC and Albany" statewide campaign-launch copy (child-care
-    / legislative Act cards) use the capital as the state actor without Cap
-    Region place news.
+    / legislative Act cards), "flex new muscle in Albany" statewide DSA /
+    Mamdani chamber-power copy, and "Albany court" capital-venue cards for
+    Riverhead / Long Island / Nassau / Suffolk cannabis or zoning challenges
+    use the capital as the state actor without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6186,9 +6193,57 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r'\blaunched\b[\s\S]{0,140}\bin\s+nyc\s*(?:&|and)\s*albany\b|'
         r'\bin\s+nyc\s*(?:&|and)\s*albany\b[\s\S]{0,180}\b(?:'
         r'act\b|bill\b|legislation|providers?|lobby|statewide|must\s+pass'
-        r')\b',
+        r')\b|'
+        # Statewide DSA / Mamdani chamber-power ("flex new muscle in Albany").
+        r'\bflex(?:es|ed|ing)?\s+(?:(?:their|its|his|her|our)\s+)?'
+        r'(?:new\s+)?muscle\s+in\s+albany\b|'
+        r'\bmuscle\s+in\s+albany\b[\s\S]{0,100}\b(?:'
+        r'democratic\s+socialists?|\bdsa\b|\bmamdani\b'
+        r')\b|'
+        r'\b(?:democratic\s+socialists?|\bdsa\b|\bmamdani\b)\b'
+        r'[\s\S]{0,100}\bmuscle\s+in\s+albany\b|'
+        # Capital-court venue for Long Island / East End town challenges
+        # ("Albany court dismisses … Riverhead … cannabis").
+        r'\balbany\s+court\b[\s\S]{0,240}\b(?:'
+        r'riverhead|long\s+island|nassau|suffolk|east\s+end|'
+        r'(?:the\s+)?hamptons?'
+        r')\b|'
+        r'\b(?:'
+        r'riverhead|long\s+island|nassau|suffolk|east\s+end|'
+        r'(?:the\s+)?hamptons?'
+        r')\b[\s\S]{0,240}\balbany\s+court\b',
         haystack,
         flags=re.IGNORECASE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    return True
+
+
+def _hochul_albany_statewide_conflict(haystack: str) -> bool:
+    """True when Hochul×Albany is only a statewide emergency / measles HQ wire.
+
+    Daily Gazette / wire cards stamp ``ALBANY — Gov. Kathy Hochul`` on statewide
+    measles / emergency-order extensions without Cap Region place news. Capital
+    Region measles dashboard copy and civic / plaza rescues still keep.
+    """
+    if not re.search(r'\bhochul\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            statewide\s+emergency\s+order\b
+          | extends?\s+(?:a\s+)?statewide\s+emergency\b
+          | measles\s+emergency\s+order\b
+          | emergency\s+order\b[\s\S]{0,100}\bmeasles\b
+          | \bmeasles\b[\s\S]{0,100}emergency\s+order\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
     ):
         return False
     if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
@@ -7200,6 +7255,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
         if _albany_hochul_binghamton_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_hochul_binghamton')
+        if _hochul_albany_statewide_conflict(haystack):
+            return MatchResult(False, 'hard_negative:hochul_albany_statewide')
         if _delveinsight_albany_conflict(haystack):
             return MatchResult(False, 'hard_negative:delveinsight_albany')
         if _bethlehem_holy_land_conflict(haystack):
@@ -7373,6 +7430,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
             if _albany_hochul_binghamton_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_hochul_binghamton')
+            if _hochul_albany_statewide_conflict(haystack):
+                return MatchResult(False, 'hard_negative:hochul_albany_statewide')
             if _albany_bandscan_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_bandscan')
             if _albany_street_cny_conflict(haystack):
