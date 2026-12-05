@@ -538,6 +538,28 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-173 — Daily feed audit: DSA muscle / Albany-court LI / Buffalo dateline / measles HQ; Moreau Lake
+- **Status:** open
+- **Why:** 2026-12-05 audit of last-24h AppView feed (~45 posts) found matcher
+  FPs: Politico “flex new muscle in Albany” DSA/Mamdani chamber-power card and
+  RiverheadLocal “Albany court” capital-venue cannabis challenge kept via
+  `albany_with_ny_context`; localsyr Buffalo AR-15 card kept via `ALBANY, N.Y.`
+  strong dateline; Daily Gazette Hochul×Albany statewide measles emergency
+  kept via `albany … hochul` strong cue. FN AppView slate had no Cap Region
+  floor misses; exploratory `Moreau Lake` / `Moreau Lake State Park` surfaced
+  a Cap Region photo card that was `no_match`. Folded unmerged #154/#153/#152/#151
+  onto tip.
+- **Work:**
+  - Statehouse metonym: flex new muscle in Albany; Albany court × Riverhead /
+    Long Island / Nassau / Suffolk (Lark Street / Common Council rescues).
+  - Wire remote: Buffalo / Syracuse under Albany HQ datelines (MVP Arena rescue).
+  - Hochul×Albany statewide measles / emergency-order conflict (Capital Region
+    measles dashboard rescue).
+  - Strong positive: Moreau Lake / Moreau Lake State Park.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Moreau Lake FN keeps; civic / plaza rescues
+  keep; eval P/R stay 1.000; unit tests cover the new cues.
+
 ### B-172 — Daily feed audit: fight-to-Albany / NYC&Albany launch; Dove & Hudson + peppermint pig
 - **Status:** done ([#154](https://github.com/chriscarrollsmith/capital-region-feed/pull/154))
 - **Why:** 2026-12-04 audit of last-24h AppView feed (~55 posts) found matcher

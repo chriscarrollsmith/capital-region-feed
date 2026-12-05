@@ -16038,5 +16038,95 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-04 counterpart: Disney Spa City peppermint pig stays gated"
+  },
+  {
+    "id": "fp-flex-new-muscle-albany-dsa",
+    "text": "Mamdani and New York's democratic socialists flex new muscle in Albany",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-05 audit FP: Politico DSA/Mamdani chamber-power metonym via albany_with_ny_context"
+  },
+  {
+    "id": "tp-flex-new-muscle-albany-common-council",
+    "text": "DSA flexes new muscle in Albany Common Council after #AlbanyNY races.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit TP: flex-muscle metonym with Common Council rescue"
+  },
+  {
+    "id": "fp-albany-court-riverhead-cannabis",
+    "text": "A state judge rejected the effort by Riverhead and two other towns to overturn parts of New York's cannabis law, regulations and advisory opinions addressing local zoning restrictions.\nAlbany court dismisses towns' challenge to cannabis law and regs",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit FP: Albany court capital venue for Riverhead cannabis challenge"
+  },
+  {
+    "id": "tp-albany-court-lark-street",
+    "text": "Albany court calendar on Lark Street snow-route appeals opens Monday.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-05 audit TP: Albany court with Lark Street rescue"
+  },
+  {
+    "id": "fp-albany-wire-buffalo-ar15",
+    "text": "Former Buffalo police commissioner recalls AR-15 carnage as Supreme Court reviews gun ban ALBANY, N.Y. (News10) – Nearly five years later, Joseph Gramaglia can still see the carnage.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-05 audit FP: Albany HQ dateline on Buffalo/Supreme Court gun wire"
+  },
+  {
+    "id": "tp-albany-wire-buffalo-mvp-arena",
+    "text": "ALBANY, N.Y. — Buffalo fans pack MVP Arena for the playoff opener.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit TP: Albany dateline + Buffalo with MVP Arena rescue"
+  },
+  {
+    "id": "fp-hochul-albany-statewide-measles",
+    "text": "ALBANY — Gov. Kathy Hochul on Friday extended a statewide emergency order aimed at curbing the spread of measles after a second child died from the disease earlier this week.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit FP: Hochul×Albany strong cue on statewide measles emergency wire"
+  },
+  {
+    "id": "tp-moreau-lake-state-park",
+    "text": "Summit #scape. Moreau Lake State Park.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-05 audit FN: Moreau Lake State Park photo card was no_match"
+  },
+  {
+    "id": "tp-moreau-lake-morning-fog",
+    "text": "Morning fog over Moreau Lake before the hike.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit TP counterpart: bare Moreau Lake keep"
   }
 ]
