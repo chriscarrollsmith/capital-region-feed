@@ -46,6 +46,10 @@ def _surface_pattern(surface: str) -> re.Pattern[str]:
     if not parts:
         raise ValueError(f'empty gazetteer surface: {surface!r}')
     body = r'\s+'.join(parts)
+    # "a new Albany research tool" (NY Creates) is article + adjective + Albany,
+    # not the Indiana / Mississippi place "New Albany".
+    if surface == 'new albany':
+        return re.compile(rf'(?<!\ba\s)(?<!\w){body}(?!\w)', re.IGNORECASE)
     return re.compile(rf'(?<!\w){body}(?!\w)', re.IGNORECASE)
 
 
