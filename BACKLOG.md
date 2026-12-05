@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-173 — Daily feed audit: DSA muscle / Albany-court LI / Buffalo dateline / measles HQ; Moreau Lake
-- **Status:** open
+- **Status:** done ([#155](https://github.com/chriscarrollsmith/capital-region-feed/pull/155))
 - **Why:** 2026-12-05 audit of last-24h AppView feed (~45 posts) found matcher
   FPs: Politico “flex new muscle in Albany” DSA/Mamdani chamber-power card and
   RiverheadLocal “Albany court” capital-venue cannabis challenge kept via
