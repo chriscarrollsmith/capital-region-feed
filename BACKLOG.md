@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-174 — Daily feed audit: school-Albany educrats FP; Shaker Outpost / Albany Afghan FNs
-- **Status:** in progress
+- **Status:** done ([#156](https://github.com/chriscarrollsmith/capital-region-feed/pull/156))
 - **Why:** 2026-12-06 audit of last-24h AppView feed (~56 posts) found a matcher
   FP: Empire Report “school Albany’s educrats” Hochul×Albany statewide
   education-bureaucracy metonym kept via `hochul … albany` strong cue. Planned
