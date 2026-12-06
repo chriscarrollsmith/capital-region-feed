@@ -538,6 +538,25 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-174 — Daily feed audit: school-Albany educrats FP; Shaker Outpost / Albany Afghan FNs
+- **Status:** in progress
+- **Why:** 2026-12-06 audit of last-24h AppView feed (~56 posts) found a matcher
+  FP: Empire Report “school Albany’s educrats” Hochul×Albany statewide
+  education-bureaucracy metonym kept via `hochul … albany` strong cue. Planned
+  FN AppView slate (8) had no Cap Region floor misses; exploratory
+  `Shaker Outpost` / `Albany Afghan` surfaced Cap Region floor misses (Chatham
+  gallery/NYT cards were `no_match`; Afghan community feature was
+  `bare_albany`). Price Chopper planned search also surfaced KC
+  `#believeinKC` / Cosentino’s and Phillipsburg corridor keeps. Folded
+  unmerged #155/#154/#153/#152/#151 onto tip.
+- **Work:**
+  - Statehouse metonym: school Albany / Albany educrats (Lark Street rescue).
+  - Strong positives: Shaker Outpost; Albany Afghan community cues.
+  - Price Chopper off-region: `#believeinKC` / Cosentino’s / Phillipsburg.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; Shaker Outpost / Afghan FNs keep; Cap Region
+  Price Chopper keeps; eval P/R stay 1.000; unit tests cover the new cues.
+
 ### B-173 — Daily feed audit: DSA muscle / Albany-court LI / Buffalo dateline / measles HQ; Moreau Lake
 - **Status:** done ([#155](https://github.com/chriscarrollsmith/capital-region-feed/pull/155))
 - **Why:** 2026-12-05 audit of last-24h AppView feed (~45 posts) found matcher

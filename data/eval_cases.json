@@ -16128,5 +16128,96 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-05 audit TP counterpart: bare Moreau Lake keep"
+  },
+  {
+    "id": "fp-school-albany-educrats-hochul",
+    "text": "GIRARDIN: KATHY HOCHUL can unleash a unique power to school Albany's educrats…",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 audit FP: Empire Report Hochul school-Albany educrats statewide metonym via hochul…albany strong"
+  },
+  {
+    "id": "tp-school-albany-educrats-lark-street",
+    "text": "Hochul will school Albany's educrats after a Lark Street education town hall.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-06 audit TP: school-Albany educrats metonym with Lark Street rescue"
+  },
+  {
+    "id": "tp-shaker-outpost-chatham-visit",
+    "text": "We stopped by the Shaker Outpost last weekend when we were in Chatham.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 audit FN: Shaker Outpost Chatham gallery/general store visit"
+  },
+  {
+    "id": "tp-shaker-outpost-nyt-card",
+    "text": "www.nytimes.com/2026/12/05/a...",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Maira Kalman Brings High Art to the Gift Shop The artist's pop-up shop at the Shaker Outpost in upstate New York gels with the lived-in whimsy of her new paintings.",
+    "note": "2026-12-06 audit FN: NYT Shaker Outpost card without venue in body text"
+  },
+  {
+    "id": "tp-albany-afghan-population",
+    "text": "Appreciate this story about Albany's Afghan population\n\nwww.timesunion.com/news/article...",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 audit FN: Albany Afghan community feature was bare_albany"
+  },
+  {
+    "id": "tp-afghans-home-in-albany",
+    "text": "Between two worlds, Afghans are making a home in Albany | the region's growing Afghan community",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-06 audit FN: Afghans making a home in Albany community card"
+  },
+  {
+    "id": "fp-price-chopper-believeinkc-cosentino",
+    "text": "Come find us in Brookside today at Price Chopper or Cosentino's. #believeinKC",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 audit: Price Chopper KC petition / Cosentino's / #believeinKC"
+  },
+  {
+    "id": "fp-price-chopper-phillipsburg",
+    "text": "is 209 closed by price chopper? gf is about to leave from phillipsburg.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-06 audit: Price Chopper Phillipsburg NJ corridor traffic"
+  },
+  {
+    "id": "tp-price-chopper-colonie-pharmacy",
+    "text": "Price Chopper pharmacy in Colonie saved my refill.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 counterpart: Cap Region Price Chopper / Colonie keep"
   }
 ]
