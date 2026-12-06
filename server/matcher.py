@@ -259,6 +259,13 @@ _STRONG_POSITIVE = re.compile(
       # Dove & Hudson (Albany secondhand bookstore) visit / treasure cards often
       # omit ", NY" and otherwise fall through as bare Albany.
       | dove\s*(?:&|and)\s*hudson\b
+      # Shaker Outpost (Chatham NY gallery / general store) NYT / visit cards
+      # often omit ", NY" and otherwise fall through as no_match.
+      | shaker\s+outpost\b
+      # Albany Afghan community feature cards often omit ", NY".
+      | albany(?:[\u2019\']s)?\s+afghan
+      | afghan(?:s)?\b[\s\S]{0,100}\b(?:home|community|population)\b[\s\S]{0,80}\balbany\b
+      | \balbany\b[\s\S]{0,100}\bafghan(?:s)?\b[\s\S]{0,60}\b(?:home|community|population)\b
       # Town of Bethlehem NY civic / library copy often omits ", NY".
       # Exclude Christmas carol "little town of Bethlehem".
       # Require "planning board" — bare "Bethlehem Planning Commission" is
@@ -6061,9 +6068,10 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     to Albany" capital-lobbying destination copy, dual-city "in NYC &
     Albany" / "in NYC and Albany" statewide campaign-launch copy (child-care
     / legislative Act cards), "flex new muscle in Albany" statewide DSA /
-    Mamdani chamber-power copy, and "Albany court" capital-venue cards for
-    Riverhead / Long Island / Nassau / Suffolk cannabis or zoning challenges
-    use the capital as the state actor without Cap Region place news.
+    Mamdani chamber-power copy, "Albany court" capital-venue cards for
+    Riverhead / Long Island / Nassau / Suffolk cannabis or zoning challenges,
+    and Hochul "school Albany's educrats" statewide education-bureaucracy
+    metonym use the capital as the state actor without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6211,7 +6219,11 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r'\b(?:'
         r'riverhead|long\s+island|nassau|suffolk|east\s+end|'
         r'(?:the\s+)?hamptons?'
-        r')\b[\s\S]{0,240}\balbany\s+court\b',
+        r')\b[\s\S]{0,240}\balbany\s+court\b|'
+        # Statewide education-bureaucracy metonym ("school Albany's educrats"
+        # / Hochul×Albany strong cue on Empire Report-style opinion copy).
+        r'\bschool\s+albany(?:[\u2019\']s)?\b|'
+        r'\balbany(?:[\u2019\']s)?\s+educrats?\b',
         haystack,
         flags=re.IGNORECASE,
     ):
@@ -6343,8 +6355,10 @@ def _price_chopper_offregion_conflict(haystack: str) -> bool:
 
     Golub HQ / circular wires keep via the bare grocery strong positive, but
     Utica / Syracuse / Buffalo / Rochester store blotters are Central /
-    Western NY, and Kansas City (KC area) Price Chopper gift-card blotters are
-    Midwest. Cap Region place rescues still keep multi-store or HQ cards.
+    Western NY, Kansas City (KC area / #believeinKC / Cosentino's) Price
+    Chopper petition and gift-card blotters are Midwest, and Phillipsburg NJ
+    corridor traffic posts are off-region. Cap Region place rescues still keep
+    multi-store or HQ cards.
     """
     if not re.search(
         r'(?<!vincent\s)price\s+chopper\b|\bmarket\s*32\b',
@@ -6354,11 +6368,15 @@ def _price_chopper_offregion_conflict(haystack: str) -> bool:
         return False
     if not re.search(
         r"""
-        \b(?:
-            utica|syracuse|rochester|buffalo|binghamton|watertown|
-            ithaca|elmira|oswego|jamestown|auburn|
-            kansas\s+city|kc\s+area
-        )\b
+        (?:
+            \b(?:
+                utica|syracuse|rochester|buffalo|binghamton|watertown|
+                ithaca|elmira|oswego|jamestown|auburn|
+                kansas\s+city|kc\s+area|phillipsburg
+            )\b
+          | \#believeinkc\b
+          | \bcosentino
+        )
         """,
         haystack,
         flags=re.IGNORECASE | re.VERBOSE,

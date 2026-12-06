@@ -7915,3 +7915,67 @@ def test_moreau_lake_state_park_recall() -> None:
     lake = match_post('Morning fog over Moreau Lake before the hike.')
     assert lake.matched
     assert lake.reason == 'strong_positive'
+
+
+def test_school_albany_educrats_precision() -> None:
+    """2026-12-06 audit FP: Hochul school-Albany educrats statewide metonym."""
+    educrats = match_post(
+        "GIRARDIN: KATHY HOCHUL can unleash a unique power to school Albany's educrats…"
+    )
+    assert not educrats.matched
+    assert educrats.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescue still keeps.
+    rescued = match_post(
+        "Hochul will school Albany's educrats after a Lark Street education town hall."
+    )
+    assert rescued.matched
+
+
+def test_shaker_outpost_and_albany_afghan_recall() -> None:
+    """2026-12-06 audit FN: Shaker Outpost Chatham; Albany Afghan community."""
+    visit = match_post('We stopped by the Shaker Outpost last weekend when we were in Chatham.')
+    assert visit.matched
+    assert visit.reason == 'strong_positive'
+
+    nyt = match_post(
+        'www.nytimes.com/2026/12/05/a...',
+        alt_text=(
+            "Maira Kalman Brings High Art to the Gift Shop The artist's "
+            'pop-up shop at the Shaker Outpost in upstate New York gels '
+            'with the lived-in whimsy of her new paintings.'
+        ),
+    )
+    assert nyt.matched
+    assert nyt.reason == 'strong_positive'
+
+    afghan = match_post(
+        "Appreciate this story about Albany's Afghan population\n\n"
+        'www.timesunion.com/news/article...'
+    )
+    assert afghan.matched
+    assert afghan.reason == 'strong_positive'
+
+    home = match_post(
+        'Between two worlds, Afghans are making a home in Albany | '
+        "the region's growing Afghan community"
+    )
+    assert home.matched
+    assert home.reason == 'strong_positive'
+
+
+def test_price_chopper_kc_believeinkc_and_phillipsburg_precision() -> None:
+    """2026-12-06 audit: Price Chopper #believeinKC / Cosentino's / Phillipsburg."""
+    kc = match_post('Come find us in Brookside today at Price Chopper or Cosentino’s. #believeinKC')
+    assert not kc.matched
+    assert kc.reason == 'hard_negative:price_chopper_offregion'
+
+    phillipsburg = match_post(
+        'is 209 closed by price chopper? gf is about to leave from phillipsburg.'
+    )
+    assert not phillipsburg.matched
+    assert phillipsburg.reason == 'hard_negative:price_chopper_offregion'
+
+    local = match_post('Price Chopper pharmacy in Colonie saved my refill.')
+    assert local.matched
+    assert local.reason == 'strong_positive'
