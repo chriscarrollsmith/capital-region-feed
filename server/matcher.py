@@ -47,7 +47,8 @@ class MatchResult:
 _STRONG_POSITIVE = re.compile(
     r"""
     (?:
-        albany\s*,?\s*(?:ny|n\.y\.|new\s+york)
+        # Word-boundary after ny — "Albany, NYPD" / "Albany, NYC" are not Albany, NY.
+        albany\s*,?\s*(?:ny\b|n\.y\.|new\s+york)
       | \#albanyny\b
       | \#albany_ny\b
       # Word-boundary after region/district — "capital regional" (ES/LatAm) is not NY.
@@ -552,6 +553,10 @@ _STRONG_POSITIVE = re.compile(
       | \btroy\b[\s\S]{0,80}powers\s+park\b
       # Monthly downtown arts crawl — omit ", NY" / #TroyNY.
       | troy\s+night\s+out\b
+      # Annual Troy Victorian Stroll cards often omit ", NY" / #TroyNY.
+      | troy\s+victorian\s+stroll\b
+      | victorian\s+stroll[\s\S]{0,60}\btroy\b
+      | \btroy\b[\s\S]{0,60}victorian\s+stroll\b
       # Yaddo artist colony (Saratoga Springs) often pairs with bare Saratoga.
       | \byaddo\b
       # Glens Falls (Warren County / Cap Region media market) — climate bots and
@@ -1708,6 +1713,26 @@ _STILLWATER_ROAD_NORTH = re.compile(
       | lewis\s+co(?:unty)?\b
       | \bbuf\.nws
       | \bbuf\.weather
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+# Adirondack Stillwater (Town of Webb / Stillwater Mountain Fire Tower /
+# Stillwater Reservoir) — not Town of Stillwater in Saratoga County.
+# "Webb, NY" otherwise unlocks ambiguous Stillwater via bare NY context.
+_STILLWATER_ADIRONDACK = re.compile(
+    r"""
+    (?:
+        stillwater\s+fire\s+tower\b
+      | stillwater\s+mountain\b
+      | stillwater\s+reservoir\b
+      | \bstillwater\b[\s\S]{0,100}\b(?:
+            webb\b|old\s+forge\b|adirondack(?:s)?\b|herkimer\s+county\b
+          )
+      | \b(?:
+            webb\b|old\s+forge\b|adirondack(?:s)?\b|herkimer\s+county\b
+          )[\s\S]{0,100}\bstillwater\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -3900,7 +3925,7 @@ def _ny_capital_region_context(haystack: str) -> bool:
               | n\.y\.
               | hudson\s+valley
               | \#albanyny\b
-              | albany\s*,?\s*(?:ny|n\.y\.|new\s+york)
+              | albany\s*,?\s*(?:ny\b|n\.y\.|new\s+york)
               | schenectady
               | {_TROY_PLACE}
             )
@@ -4044,6 +4069,32 @@ def _stillwater_nj_conflict(haystack: str) -> bool:
         r'saratoga\s+county|\#albanyny\b',
         haystack,
         flags=re.IGNORECASE,
+    ):
+        return False
+    return True
+
+
+def _stillwater_adirondack_conflict(haystack: str) -> bool:
+    """Return whether Stillwater is Adirondack Webb / fire-tower country, not Saratoga County."""
+    if not re.search(r'\bstillwater\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not _STILLWATER_ADIRONDACK.search(haystack):
+        return False
+    # Cap Region Town of Stillwater / battlefield tourism still keeps.
+    if re.search(
+        r"""
+        (?:
+            town\s+of\s+stillwater\b
+          | stillwater\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
+          | saratoga\s+county\b
+          | \bburgoyne\b
+          | \#albanyny\b
+          | nws\s+albany\b
+          | capital\s+(?:region|district)\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
     ):
         return False
     return True
@@ -4317,7 +4368,7 @@ def _wamc_bard_college_conflict(haystack: str) -> bool:
         r"""
         (?:
             \#albanyny\b
-          | albany\s*,?\s*(?:ny|n\.y\.|new\s+york)
+          | albany\s*,?\s*(?:ny\b|n\.y\.|new\s+york)
           | \bualbany\b
           | university\s+at\s+albany\b
           | \bschenectady\b
@@ -4369,7 +4420,7 @@ _WAMC_CAP_REGION_RESCUE = re.compile(
     r"""
     (?:
         \#albanyny\b
-      | albany\s*,?\s*(?:ny|n\.y\.|new\s+york)
+      | albany\s*,?\s*(?:ny\b|n\.y\.|new\s+york)
       | \bualbany\b
       | university\s+at\s+albany\b
       | \bschenectady\b
@@ -7586,6 +7637,9 @@ def _propose_candidate(
 
         if term == 'stillwater' and _stillwater_nj_conflict(haystack):
             return MatchResult(False, 'hard_negative:stillwater_nj')
+
+        if term == 'stillwater' and _stillwater_adirondack_conflict(haystack):
+            return MatchResult(False, 'hard_negative:stillwater_adirondack')
 
         if term == 'troy' and _troy_michigan_conflict(haystack):
             return MatchResult(False, 'hard_negative:troy_michigan')

@@ -7979,3 +7979,48 @@ def test_price_chopper_kc_believeinkc_and_phillipsburg_precision() -> None:
     local = match_post('Price Chopper pharmacy in Colonie saved my refill.')
     assert local.matched
     assert local.reason == 'strong_positive'
+
+
+def test_albany_nypd_not_albany_ny_precision() -> None:
+    """2026-12-07 audit FP: Albany, NYPD must not parse as Albany, NY."""
+    nypd = match_post(
+        'This week in the Amsterdam News: a love letter to Andrea Stewart-Cousins, '
+        "what's next in Albany, NYPD reform, reparations, and a Jets rookie. "
+        'Who could lead the State Senate next?'
+    )
+    assert not nypd.matched
+
+    bare = match_post('Albany, NYPD announced a citywide initiative.')
+    assert not bare.matched
+
+    local = match_post('Albany, NY Common Council debates the downtown plan.')
+    assert local.matched
+    assert local.reason == 'strong_positive'
+
+
+def test_stillwater_adirondack_fire_tower_precision() -> None:
+    """2026-12-07 audit FP: Stillwater Fire Tower / Webb is Adirondack, not Cap Region."""
+    tower = match_post('Stillwater Fire Tower Webb, NY')
+    assert not tower.matched
+    assert tower.reason == 'hard_negative:stillwater_adirondack'
+
+    mountain = match_post('Hiked Stillwater Mountain Fire Tower today.')
+    assert not mountain.matched
+    assert mountain.reason == 'hard_negative:stillwater_adirondack'
+
+    keep = match_post('Stillwater, NY town board meets Tuesday on the waterfront plan.')
+    assert keep.matched
+
+
+def test_troy_victorian_stroll_recall() -> None:
+    """2026-12-07 audit FN: Troy Victorian Stroll cards often omit , NY."""
+    stroll = match_post('At the Troy Victorian Stroll #magic')
+    assert stroll.matched
+    assert stroll.reason == 'strong_positive'
+
+    cocoa = match_post(
+        'Are you strolling around Troy today for the Troy Victorian Stroll? '
+        'Be sure to stop by for some free hot cocoa.'
+    )
+    assert cocoa.matched
+    assert cocoa.reason == 'strong_positive'
