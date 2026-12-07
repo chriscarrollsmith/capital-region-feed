@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-175 — Daily feed audit: Albany,NYPD / Stillwater Webb fire tower; Troy Victorian Stroll
-- **Status:** in progress
+- **Status:** done ([#157](https://github.com/chriscarrollsmith/capital-region-feed/pull/157))
 - **Why:** 2026-12-07 audit of last-24h AppView feed (~44 posts) found matcher
   FPs: Amsterdam News “what's next in Albany, NYPD …” kept because
   `albany … ny` strong positive matched the `NY` prefix of `NYPD`; Adirondack
