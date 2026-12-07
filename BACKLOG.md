@@ -538,6 +538,26 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-175 — Daily feed audit: Albany,NYPD / Stillwater Webb fire tower; Troy Victorian Stroll
+- **Status:** in progress
+- **Why:** 2026-12-07 audit of last-24h AppView feed (~44 posts) found matcher
+  FPs: Amsterdam News “what's next in Albany, NYPD …” kept because
+  `albany … ny` strong positive matched the `NY` prefix of `NYPD`; Adirondack
+  “Stillwater Fire Tower Webb, NY” kept via ambiguous Stillwater + bare NY
+  context from Town of Webb. Planned FN AppView slate (8) had no Cap Region
+  floor misses; exploratory `Victorian Stroll` surfaced Troy Victorian Stroll
+  cards that were `ambiguous_no_context:troy`. Folded unmerged
+  #156/#155/#154/#153/#152/#151 onto tip.
+- **Work:**
+  - Strong positive / NY-context: require word boundary after `ny` so
+    `Albany, NYPD` / similar prefixes do not count as `Albany, NY`.
+  - Stillwater Adirondack conflict: fire tower / Webb / reservoir / Old Forge.
+  - Strong positive: Troy Victorian Stroll co-occurrence cues.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Victorian Stroll FNs keep; Town of Stillwater
+  / Albany, NY counterparts keep; eval P/R stay 1.000; unit tests cover the new
+  gates.
+
 ### B-174 — Daily feed audit: school-Albany educrats FP; Shaker Outpost / Albany Afghan FNs
 - **Status:** done ([#156](https://github.com/chriscarrollsmith/capital-region-feed/pull/156))
 - **Why:** 2026-12-06 audit of last-24h AppView feed (~56 posts) found a matcher

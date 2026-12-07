@@ -16219,5 +16219,75 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-06 counterpart: Cap Region Price Chopper / Colonie keep"
+  },
+  {
+    "id": "fp-albany-nypd-not-albany-ny",
+    "text": "This week in the Amsterdam News: a love letter to Andrea Stewart-Cousins, what's next in Albany, NYPD reform, reparations, and a Jets rookie. Who could lead the State Senate next?",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-07 audit: Albany, NYPD must not parse as Albany, NY"
+  },
+  {
+    "id": "tp-albany-ny-common-council-nypd-gate",
+    "text": "Albany, NY Common Council debates the downtown plan on Lark Street.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-07 audit: Albany, NY keep after NYPD gate"
+  },
+  {
+    "id": "fp-stillwater-fire-tower-webb",
+    "text": "Stillwater Fire Tower Webb, NY",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-07 audit: Adirondack Stillwater Fire Tower / Town of Webb"
+  },
+  {
+    "id": "fp-stillwater-mountain-fire-tower",
+    "text": "Hiked Stillwater Mountain Fire Tower today.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-07 audit: Stillwater Mountain Fire Tower Adirondack"
+  },
+  {
+    "id": "tp-stillwater-ny-town-board-adirondack-gate",
+    "text": "Stillwater, NY town board meets Tuesday on the waterfront plan.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-07 audit: Town of Stillwater NY keep after Adirondack gate"
+  },
+  {
+    "id": "tp-troy-victorian-stroll-magic",
+    "text": "At the Troy Victorian Stroll #magic",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-07 audit: Troy Victorian Stroll FN without , NY"
+  },
+  {
+    "id": "tp-troy-victorian-stroll-hot-cocoa",
+    "text": "Are you strolling around Troy today for the Troy Victorian Stroll? Be sure to stop by for some free hot cocoa.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-07 audit: Troy Victorian Stroll cocoa vendor FN"
   }
 ]
