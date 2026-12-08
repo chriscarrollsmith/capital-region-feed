@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-176 — Daily feed audit: Watervliet MI I-94 / Albany updates / bridge wire; Putnam Place + Anderon
-- **Status:** in progress
+- **Status:** done ([#158](https://github.com/chriscarrollsmith/capital-region-feed/pull/158))
 - **Why:** 2026-12-08 audit of last-24h AppView feed (~73 posts) found matcher
   FPs: MDOT `I-94 @ Watervliet RA` traffic cams (Michigan lon / rest area);
   statewide lobbyist “provide Albany updates”; `Albany, Buffalo, Rochester,
