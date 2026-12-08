@@ -65,7 +65,10 @@
         "Saratoga Springs farmers",
         "Rensselaer waterfront",
         "South Broadway Saratoga",
-        "Latham restaurant"
+        "Latham restaurant",
+        "Saratoga apartments",
+        "Moreau Lake",
+        "Moreau Lake State Park"
       ]
     },
     {
@@ -104,7 +107,9 @@
         "Hangar on the Hudson",
         "Saratoga National Park",
         "Galleria 7",
-        "Dotty Lou's BBQ"
+        "Dotty Lou's BBQ",
+        "Dove and Hudson",
+        "Shaker Outpost"
       ]
     },
     {
@@ -128,7 +133,9 @@
         "Buy Nothing Albany",
         "Veterans Miracle Center",
         "Colonie company",
-        "Latham office"
+        "Latham office",
+        "affordable housing Saratoga",
+        "Albany Afghan"
       ]
     },
     {
@@ -155,7 +162,8 @@
         "Saratoga Cosplay",
         "Cosplay Night Out",
         "Saratoga Comic Con",
-        "SPAC opening"
+        "SPAC opening",
+        "Victorian Stroll"
       ]
     },
     {
@@ -176,7 +184,8 @@
     {
       "id": "nickname",
       "queries": [
-        "KALB"
+        "KALB",
+        "peppermint pig"
       ]
     },
     {
@@ -196,7 +205,12 @@
         "Palette Saratoga",
         "Fingerpaint",
         "Superfan Health",
-        "SUNY Empire"
+        "SUNY Empire",
+        "NY Creates Albany",
+        "High NA EUV",
+        "Albany NanoTech",
+        "NanoFab Reflection",
+        "Albany bookshop"
       ]
     }
   ]

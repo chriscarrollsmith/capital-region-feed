@@ -15771,5 +15771,523 @@
     "split": "dev",
     "regression": true,
     "note": "2026-11-30 counterpart: Disney Saratoga Springs resort stay still drops"
+  },
+  {
+    "id": "fp-divided-albany-stewart-cousins-remade",
+    "text": "After winning full control of the state gov't in 2018, NY Dems were debating whether to push forward or to moderate.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Andrea Stewart-Cousins Remade the Fractious NY State Senate The history-making majority leader, first woman and Black woman to lead the New York State Senate, united Democrats in a divided Albany.",
+    "note": "2026-12-01 audit: NYS Focus Stewart-Cousins remade-Senate card uses divided Albany as capital metonym"
+  },
+  {
+    "id": "fp-divided-albany-nys-focus-love-and-steel",
+    "text": "The history-making majority leader was “made of love and steel,” people who worked with her said.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Andrea Stewart-Cousins Remade the Fractious New York State Senate The history-making majority leader, first woman and Black woman to lead the New York State Senate, united Democrats in a divided Albany.",
+    "note": "2026-12-01 audit: NYS Focus Stewart-Cousins retrospective divided Albany capital metonym"
+  },
+  {
+    "id": "tp-divided-albany-empire-state-plaza",
+    "text": "Mourners filled a divided Albany crowd at Empire State Plaza.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-01 audit: divided Albany + Empire State Plaza civic rescue"
+  },
+  {
+    "id": "tp-divided-albany-common-council",
+    "text": "A divided Albany Common Council voted on the tax rate.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-01 audit: divided Albany Common Council civic rescue"
+  },
+  {
+    "id": "tp-ny-creates-a-new-albany-research-tool",
+    "text": "NY Creates Opens Albany High NA EUV Center and Runs First Wafers\n\nNew York says a new Albany research tool has exposed its first wafers. The opening starts research work, not mass production.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-01 audit: article+new+Albany research tool is Cap Region NY Creates, not New Albany IN/MS"
+  },
+  {
+    "id": "tp-albany-nanotech-first-light",
+    "text": "One of the world's most advanced machines — dedicated to making some of the smallest devices — has been switched on at Albany NanoTech.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "New chipmaking tool hits 'first light' at $614M NanoFab Reflection One of the world's most advanced machines — dedicated to making some of the smallest devices — has been switched on at Albany NanoTech.",
+    "note": "2026-12-02 audit FN: Albany NanoTech / NanoFab Reflection chipmaking card without , NY"
+  },
+  {
+    "id": "tp-albany-nanotech-bare",
+    "text": "Touring Albany NanoTech with the semiconductor research team.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-02 audit: bare Albany NanoTech campus keep"
+  },
+  {
+    "id": "tp-nanofab-reflection-first-light",
+    "text": "First light at NanoFab Reflection starts wafer runs this week.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-02 audit: NanoFab Reflection facility keep without Albany token"
+  },
+  {
+    "id": "tn-bare-albany-still-drops-nanotech-audit",
+    "text": "Big news out of Albany today.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-02 counterpart: bare Albany without NanoTech / NanoFab still drops"
+  },
+  {
+    "id": "fp-albany-lawmakers-target-adults",
+    "text": "ZOOM TONIGHT, 8pm - to Protect Medical Freedom in New York",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "ZOOM TONIGHT, 8pm - to Protect Medical Freedom in New York Will Albany Lawmakers Target Adults in 2027?",
+    "note": "2026-12-03 audit FP: Albany lawmakers statewide medical-freedom card kept via albany_with_ny_context"
+  },
+  {
+    "id": "fp-albany-lawmakers-target-adults-bare",
+    "text": "Will Albany Lawmakers Target Adults in 2027?",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-03 audit: bare Albany lawmakers statewide legislature metonym"
+  },
+  {
+    "id": "tp-albany-lawmakers-lark-street",
+    "text": "Albany lawmakers fund Lark Street snow clearing tonight.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-03 counterpart: Albany lawmakers + Lark Street civic rescue"
+  },
+  {
+    "id": "tp-albany-lawmakers-common-council",
+    "text": "Albany lawmakers and the Common Council debated the tax rate.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-03 counterpart: Albany lawmakers + Common Council civic rescue"
+  },
+  {
+    "id": "tp-saratoga-springs-affordable-housing-complex",
+    "text": "A developer of affordable housing expects construction to start soon on a 50-unit complex in Saratoga Springs.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Construction to start on Saratoga apartments A developer of affordable housing expects construction to start soon on a 50-unit complex in Saratoga Springs.",
+    "note": "2026-12-03 audit FN: Spa City affordable-housing / unit-complex CRE without , NY"
+  },
+  {
+    "id": "tp-saratoga-springs-unit-complex",
+    "text": "Construction starts soon on a 50-unit complex in Saratoga Springs.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-03 audit: unit complex in Saratoga Springs CRE without , NY"
+  },
+  {
+    "id": "tn-disney-saratoga-springs-resort-holiday",
+    "text": "Equestrian-Themed Holiday Decorations Arrive at Disney's Saratoga Springs Resort & Spa",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-03 counterpart: Disney Saratoga Springs resort stays gated"
+  },
+  {
+    "id": "fp-takes-the-fight-to-albany-lobbying",
+    "text": "New York's first Palestinian state senator takes the fight against the occupation to Albany via Haaretz (Translated)",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-04 audit FP: takes the fight … to Albany capital-lobbying metonym kept via albany_with_ny_context"
+  },
+  {
+    "id": "fp-nyc-and-albany-pay-our-providers-launch",
+    "text": "Yesterday child care providers, parents and children launched #PayOurProviders in NYC & Albany on Shirley Chisholm's 102nd birthday. Universal child care can't be built on poverty wages. NY must pass the #ShirleyChisholmAct and pay providers what their work is worth.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-04 audit FP: dual-city NYC & Albany statewide advocacy launch kept via albany_with_ny_context"
+  },
+  {
+    "id": "tp-albany-common-council-fight-lark-street-rescue",
+    "text": "Activists take the fight to Albany Common Council over Lark Street snow routes.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-04 counterpart: fight to Albany with Common Council / Lark Street rescue"
+  },
+  {
+    "id": "tp-dove-hudson-nyc-albany-book-drive-rescue",
+    "text": "Neighbors launched a book drive in NYC & Albany Dove & Hudson shelves.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-04 counterpart: NYC & Albany launch phrasing with Dove & Hudson rescue"
+  },
+  {
+    "id": "tp-dove-and-hudson-albany-bookstore-visit",
+    "text": "I didn't need an excuse to visit Dove and Hudson in Albany this weekend, but now I have one - what a a great bookstore.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-04 audit FN: Dove and Hudson Albany bookstore visit was bare_albany"
+  },
+  {
+    "id": "tp-dove-hudson-albany-treasure",
+    "text": "Dove & Hudson is an Albany treasure",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-04 audit FN: Dove & Hudson Albany treasure card was bare_albany"
+  },
+  {
+    "id": "tp-saratoga-springs-peppermint-pig-tradition",
+    "text": "Am I now buying a peppermint pig bc I love this so much? Maaaayyybe.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "The Christmas Tradition of Smashing a Peppermint Pig In Saratoga Springs, families finish dinner, then get out their hammers.",
+    "note": "2026-12-04 audit FN: Spa City peppermint-pig Christmas tradition card was ambiguous_no_context:saratoga springs"
+  },
+  {
+    "id": "tp-saratoga-springs-peppermint-pig-gastro",
+    "text": "Peppermint Pig - Gastro Obscura",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "The Christmas Tradition of Smashing a Peppermint Pig In Saratoga Springs, families finish dinner, then get out their hammers.",
+    "note": "2026-12-04 audit FN: Gastro Obscura peppermint pig / Saratoga Springs card"
+  },
+  {
+    "id": "tn-utah-saratoga-springs-peppermint-pig",
+    "text": "Saratoga Springs UT peppermint pig sale near Utah Lake",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-04 counterpart: Utah Spa City peppermint pig stays gated"
+  },
+  {
+    "id": "tn-disney-saratoga-springs-peppermint-pig",
+    "text": "Equestrian-Themed Holiday Decorations Arrive at Disney's Saratoga Springs Resort & Spa with peppermint pigs",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-04 counterpart: Disney Spa City peppermint pig stays gated"
+  },
+  {
+    "id": "fp-flex-new-muscle-albany-dsa",
+    "text": "Mamdani and New York's democratic socialists flex new muscle in Albany",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-05 audit FP: Politico DSA/Mamdani chamber-power metonym via albany_with_ny_context"
+  },
+  {
+    "id": "tp-flex-new-muscle-albany-common-council",
+    "text": "DSA flexes new muscle in Albany Common Council after #AlbanyNY races.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit TP: flex-muscle metonym with Common Council rescue"
+  },
+  {
+    "id": "fp-albany-court-riverhead-cannabis",
+    "text": "A state judge rejected the effort by Riverhead and two other towns to overturn parts of New York's cannabis law, regulations and advisory opinions addressing local zoning restrictions.\nAlbany court dismisses towns' challenge to cannabis law and regs",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit FP: Albany court capital venue for Riverhead cannabis challenge"
+  },
+  {
+    "id": "tp-albany-court-lark-street",
+    "text": "Albany court calendar on Lark Street snow-route appeals opens Monday.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-05 audit TP: Albany court with Lark Street rescue"
+  },
+  {
+    "id": "fp-albany-wire-buffalo-ar15",
+    "text": "Former Buffalo police commissioner recalls AR-15 carnage as Supreme Court reviews gun ban ALBANY, N.Y. (News10) – Nearly five years later, Joseph Gramaglia can still see the carnage.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-05 audit FP: Albany HQ dateline on Buffalo/Supreme Court gun wire"
+  },
+  {
+    "id": "tp-albany-wire-buffalo-mvp-arena",
+    "text": "ALBANY, N.Y. — Buffalo fans pack MVP Arena for the playoff opener.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit TP: Albany dateline + Buffalo with MVP Arena rescue"
+  },
+  {
+    "id": "fp-hochul-albany-statewide-measles",
+    "text": "ALBANY — Gov. Kathy Hochul on Friday extended a statewide emergency order aimed at curbing the spread of measles after a second child died from the disease earlier this week.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit FP: Hochul×Albany strong cue on statewide measles emergency wire"
+  },
+  {
+    "id": "tp-moreau-lake-state-park",
+    "text": "Summit #scape. Moreau Lake State Park.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-05 audit FN: Moreau Lake State Park photo card was no_match"
+  },
+  {
+    "id": "tp-moreau-lake-morning-fog",
+    "text": "Morning fog over Moreau Lake before the hike.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-05 audit TP counterpart: bare Moreau Lake keep"
+  },
+  {
+    "id": "fp-school-albany-educrats-hochul",
+    "text": "GIRARDIN: KATHY HOCHUL can unleash a unique power to school Albany's educrats…",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 audit FP: Empire Report Hochul school-Albany educrats statewide metonym via hochul…albany strong"
+  },
+  {
+    "id": "tp-school-albany-educrats-lark-street",
+    "text": "Hochul will school Albany's educrats after a Lark Street education town hall.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-06 audit TP: school-Albany educrats metonym with Lark Street rescue"
+  },
+  {
+    "id": "tp-shaker-outpost-chatham-visit",
+    "text": "We stopped by the Shaker Outpost last weekend when we were in Chatham.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 audit FN: Shaker Outpost Chatham gallery/general store visit"
+  },
+  {
+    "id": "tp-shaker-outpost-nyt-card",
+    "text": "www.nytimes.com/2026/12/05/a...",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Maira Kalman Brings High Art to the Gift Shop The artist's pop-up shop at the Shaker Outpost in upstate New York gels with the lived-in whimsy of her new paintings.",
+    "note": "2026-12-06 audit FN: NYT Shaker Outpost card without venue in body text"
+  },
+  {
+    "id": "tp-albany-afghan-population",
+    "text": "Appreciate this story about Albany's Afghan population\n\nwww.timesunion.com/news/article...",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 audit FN: Albany Afghan community feature was bare_albany"
+  },
+  {
+    "id": "tp-afghans-home-in-albany",
+    "text": "Between two worlds, Afghans are making a home in Albany | the region's growing Afghan community",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-06 audit FN: Afghans making a home in Albany community card"
+  },
+  {
+    "id": "fp-price-chopper-believeinkc-cosentino",
+    "text": "Come find us in Brookside today at Price Chopper or Cosentino's. #believeinKC",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 audit: Price Chopper KC petition / Cosentino's / #believeinKC"
+  },
+  {
+    "id": "fp-price-chopper-phillipsburg",
+    "text": "is 209 closed by price chopper? gf is about to leave from phillipsburg.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-06 audit: Price Chopper Phillipsburg NJ corridor traffic"
+  },
+  {
+    "id": "tp-price-chopper-colonie-pharmacy",
+    "text": "Price Chopper pharmacy in Colonie saved my refill.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-06 counterpart: Cap Region Price Chopper / Colonie keep"
+  },
+  {
+    "id": "fp-albany-nypd-not-albany-ny",
+    "text": "This week in the Amsterdam News: a love letter to Andrea Stewart-Cousins, what's next in Albany, NYPD reform, reparations, and a Jets rookie. Who could lead the State Senate next?",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-07 audit: Albany, NYPD must not parse as Albany, NY"
+  },
+  {
+    "id": "tp-albany-ny-common-council-nypd-gate",
+    "text": "Albany, NY Common Council debates the downtown plan on Lark Street.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-07 audit: Albany, NY keep after NYPD gate"
+  },
+  {
+    "id": "fp-stillwater-fire-tower-webb",
+    "text": "Stillwater Fire Tower Webb, NY",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-07 audit: Adirondack Stillwater Fire Tower / Town of Webb"
+  },
+  {
+    "id": "fp-stillwater-mountain-fire-tower",
+    "text": "Hiked Stillwater Mountain Fire Tower today.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-07 audit: Stillwater Mountain Fire Tower Adirondack"
+  },
+  {
+    "id": "tp-stillwater-ny-town-board-adirondack-gate",
+    "text": "Stillwater, NY town board meets Tuesday on the waterfront plan.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-07 audit: Town of Stillwater NY keep after Adirondack gate"
+  },
+  {
+    "id": "tp-troy-victorian-stroll-magic",
+    "text": "At the Troy Victorian Stroll #magic",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-07 audit: Troy Victorian Stroll FN without , NY"
+  },
+  {
+    "id": "tp-troy-victorian-stroll-hot-cocoa",
+    "text": "Are you strolling around Troy today for the Troy Victorian Stroll? Be sure to stop by for some free hot cocoa.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-07 audit: Troy Victorian Stroll cocoa vendor FN"
   }
 ]
