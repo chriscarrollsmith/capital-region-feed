@@ -257,6 +257,9 @@ _STRONG_POSITIVE = re.compile(
       | albany\s+nanotech\b
       | albany\s+nanofab\b
       | nanofab\s+reflection\b
+      # Anderon (IBM / NY Creates quantum foundry in Albany) partnership cards
+      # often omit ", NY" and otherwise fall through as no_match / geotag spam.
+      | \banderon\b
       # Dove & Hudson (Albany secondhand bookstore) visit / treasure cards often
       # omit ", NY" and otherwise fall through as bare Albany.
       | dove\s*(?:&|and)\s*hudson\b
@@ -798,6 +801,10 @@ _STRONG_POSITIVE = re.compile(
       | saratoga(?:\s+springs)?\b[\s\S]{0,80}parting\s+glass
       | preservation\s+hall[\s\S]{0,80}saratoga(?:\s+springs)?\b
       | saratoga(?:\s+springs)?\b[\s\S]{0,80}preservation\s+hall
+      # Putnam Place (Saratoga Springs music venue) lineup cards often omit ", NY".
+      # Require Saratoga cues — Putnam County / Hudson Valley streets stay out.
+      | putnam\s+place[\s\S]{0,100}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?\b[\s\S]{0,100}putnam\s+place
       # Nine Pin Cider Works (Albany) — not nine-pin bowling.
       | nine\s+pin\s+cider(?:\s+works)?\b
       # Erie Canal corridor copy that names Albany as origin/destination.
@@ -2891,7 +2898,7 @@ _SCOTIA_MONTREAL = re.compile(
     re.IGNORECASE | re.VERBOSE,
 )
 
-# Watervliet, Michigan (jobs / hospital / HS ratings) — not Watervliet NY.
+# Watervliet, Michigan (jobs / hospital / HS ratings / I-94 cams) — not Watervliet NY.
 _WATERVLIET_MI = re.compile(
     r"""
     (?:
@@ -2901,6 +2908,11 @@ _WATERVLIET_MI = re.compile(
       # SW Michigan HS ratings cards often omit ", MI".
       | watervliet[\s\S]{0,160}\b(?:bridgman|buchanan|red\s+arrow|bloomingdale)\b
       | \b(?:bridgman|buchanan|red\s+arrow|bloomingdale)\b[\s\S]{0,160}watervliet
+      # MDOT I-94 rest-area traffic cams omit ", MI" but use I-94 / western lon.
+      | i-?\s*94[\s\S]{0,60}watervliet
+      | watervliet[\s\S]{0,60}i-?\s*94
+      | watervliet\s+ra\b
+      | watervliet[\s\S]{0,120}-8[4-7]\.\d
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -4886,11 +4898,14 @@ def _scotia_montreal_conflict(haystack: str) -> bool:
     return True
 
 
-def _watervliet_mi_conflict(haystack: str) -> bool:
+def _watervliet_mi_conflict(haystack: str, author_handle: str | None = None) -> bool:
     """True when Watervliet refers to Michigan, not the city in NY."""
     if not re.search(r'\bwatervliet\b', haystack, flags=re.IGNORECASE):
         return False
-    if not _WATERVLIET_MI.search(haystack):
+    handle = (author_handle or '').strip().lower()
+    # Michigan DOT traffic-cam bots often omit MI / I-94 from short captions.
+    handle_hit = bool(re.search(r'mitrafficcams|michigan\.gov|mdot', handle))
+    if not (_WATERVLIET_MI.search(haystack) or handle_hit):
         return False
     if re.search(
         r'watervliet\s*,?\s*(?:ny|n\.y\.|new\s+york)\b',
@@ -6122,7 +6137,11 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     Mamdani chamber-power copy, "Albany court" capital-venue cards for
     Riverhead / Long Island / Nassau / Suffolk cannabis or zoning challenges,
     and Hochul "school Albany's educrats" statewide education-bureaucracy
-    metonym use the capital as the state actor without Cap Region place news.
+    metonym use the capital as the state actor without Cap Region place news,
+    lobbyist "provide Albany updates" on New York Statewide reform calls, and
+    statewide city-list shorthand ("Albany, Buffalo, Rochester, Syracuse")
+    for budgets / deficits use the capital as one of several upstate metros
+    without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6274,12 +6293,67 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         # Statewide education-bureaucracy metonym ("school Albany's educrats"
         # / Hochul×Albany strong cue on Empire Report-style opinion copy).
         r'\bschool\s+albany(?:[\u2019\']s)?\b|'
-        r'\balbany(?:[\u2019\']s)?\s+educrats?\b',
+        r'\balbany(?:[\u2019\']s)?\s+educrats?\b|'
+        # Statewide lobbyist / advocacy "Albany updates" (capital briefings).
+        r'\b(?:provide|provides|providing|provided)\s+albany\s+updates?\b|'
+        r'\balbany\s+updates?\b[\s\S]{0,180}\b(?:'
+        r'statewide|across\s+the\s+state|lobbyists?'
+        r')\b|'
+        r'\b(?:statewide|across\s+the\s+state|lobbyists?)\b'
+        r'[\s\S]{0,180}\balbany\s+updates?\b|'
+        # Statewide upstate city list ("Albany, Buffalo, Rochester, Syracuse").
+        r'\balbany\s*,\s*buffalo\s*,\s*rochester(?:\s*,\s*syracuse)?\b',
         haystack,
         flags=re.IGNORECASE,
     ):
         return False
     if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    return True
+
+
+def _albany_wire_statewide_bridges_conflict(haystack: str) -> bool:
+    """True when Albany is only an HQ dateline for statewide bridge rankings.
+
+    Rebuild New York Now / "bridge conditions" cards stamp ``ALBANY, N.Y.`` on
+    statewide infrastructure rankings without Cap Region place news. Local
+    bridge closures and civic / plaza rescues still keep.
+    """
+    if not re.search(
+        r'\balbany,?\s*(?:n\.?\s*y\.?|new\s+york)\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            bridge\s+conditions?\b
+          | ranks?\s+among\s+the\s+worst\b[\s\S]{0,100}\bbridges?\b
+          | bridges?\b[\s\S]{0,100}ranks?\s+among\s+the\s+worst\b
+          | rebuild\s+new\s+york\s+now\b
+          | region-by-region\s+analysis\b[\s\S]{0,120}\bbridges?\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    # Cap Region local bridge incident / closure copy still keeps.
+    if re.search(
+        r"""
+        (?:
+            \b(?:route|rt\.?|i-?)\s*\d+\b[\s\S]{0,80}\bbridge\b
+          | bridge\s+(?:closed|closure|repair|reopens?)\b
+          | \b(?:troy|watervliet|cohoes|green\s+island|castleton)\b
+            [\s\S]{0,80}\bbridge\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
         return False
     return True
 
@@ -7174,7 +7248,7 @@ def _propose_candidate(
             haystack, author_handle
         ):
             return MatchResult(False, 'entity_other:albany_county_wy')
-        if entity.entity_id == 'watervliet_ny' and _watervliet_mi_conflict(haystack):
+        if entity.entity_id == 'watervliet_ny' and _watervliet_mi_conflict(haystack, author_handle):
             return MatchResult(False, 'entity_other:watervliet_mi')
         if entity.entity_id == 'rensselaer_county_ny' and _rensselaer_roblox_conflict(haystack):
             return MatchResult(False, 'hard_negative:rensselaer_roblox')
@@ -7194,7 +7268,7 @@ def _propose_candidate(
         # Bare "Albany County" is also a strong token; still drop WY-tagged posts.
         if _albany_county_wy_conflict(haystack, author_handle):
             return MatchResult(False, 'entity_other:albany_county_wy')
-        if _watervliet_mi_conflict(haystack):
+        if _watervliet_mi_conflict(haystack, author_handle):
             return MatchResult(False, 'entity_other:watervliet_mi')
         if _rensselaer_roblox_conflict(haystack):
             return MatchResult(False, 'hard_negative:rensselaer_roblox')
@@ -7320,6 +7394,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_wire_statewide_hospitals')
         if _albany_wire_statewide_prisons_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_statewide_prisons')
+        if _albany_wire_statewide_bridges_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_wire_statewide_bridges')
         if _albany_wire_stewart_cousins_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
         if _albany_hochul_binghamton_conflict(haystack):
@@ -7495,6 +7571,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_hospitals')
             if _albany_wire_statewide_prisons_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_prisons')
+            if _albany_wire_statewide_bridges_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_wire_statewide_bridges')
             if _albany_wire_stewart_cousins_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
             if _albany_hochul_binghamton_conflict(haystack):

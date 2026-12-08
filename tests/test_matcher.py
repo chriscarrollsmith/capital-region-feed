@@ -8024,3 +8024,91 @@ def test_troy_victorian_stroll_recall() -> None:
     )
     assert cocoa.matched
     assert cocoa.reason == 'strong_positive'
+
+
+def test_watervliet_mi_i94_traffic_cam_precision() -> None:
+    """2026-12-08 audit FP: MDOT I-94 Watervliet RA cams are Michigan, not NY."""
+    cam = match_post(
+        'I-94 @ Watervliet RA\n🕒 3:07 AM - 3:30 AM ET\n🌡️ 32°F | Clear\n\n📍: 42.180508,-86.239240',
+        author_handle='mitrafficcams.bsky.social',
+        alt_text='Traffic camera footage of I-94 @ Watervliet RA, recorded 3:07 AM-3:30 AM ET.',
+    )
+    assert not cam.matched
+    assert cam.reason == 'entity_other:watervliet_mi'
+
+    bare = match_post('I-94 @ Watervliet RA')
+    assert not bare.matched
+    assert bare.reason == 'entity_other:watervliet_mi'
+
+    keep = match_post('An Italian restaurant in Watervliet, NY joined the historic registry.')
+    assert keep.matched
+
+
+def test_albany_updates_and_city_list_statehouse_precision() -> None:
+    """2026-12-08 audit FPs: Albany updates / Albany-Buffalo-Rochester lists."""
+    updates = match_post(
+        'Join us for our monthly New York Statewide Criminal Justice Reform Call. '
+        'Our lobbyist will provide Albany updates and you will hear from '
+        'organizers working on campaigns across the state.'
+    )
+    assert not updates.matched
+    assert updates.reason == 'hard_negative:albany_statehouse_metonym'
+
+    city_list = match_post(
+        'NYS faces a $3B deficit. NYC faces a $6B deficit. '
+        'Albany, Buffalo, Rochester, Syracuse also face deficits.\n\n'
+        "Hochul's proposal would leave us net-negative."
+    )
+    assert not city_list.matched
+    assert city_list.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    plaza = match_post(
+        'Our lobbyist will provide Albany updates after the Empire State Plaza rally.'
+    )
+    assert plaza.matched
+
+
+def test_albany_wire_statewide_bridges_precision() -> None:
+    """2026-12-08 audit FP: Albany dateline statewide bridge rankings drop."""
+    bridges = match_post(
+        'New York Ranks Among the Worst in the Nation for Bridge Conditions\n\n'
+        'ALBANY, N.Y. - Rebuild New York Now today released a comprehensive, '
+        'region-by-region analysis of federal bridge inspection data.'
+    )
+    assert not bridges.matched
+    assert bridges.reason == 'hard_negative:albany_wire_statewide_bridges'
+
+    local = match_post('ALBANY, N.Y. - The Albany Common Council debated the tax rate.')
+    assert local.matched
+
+
+def test_putnam_place_and_anderon_recall() -> None:
+    """2026-12-08 audit FNs: Putnam Place + Saratoga; bare Anderon foundry cards."""
+    putnam = match_post(
+        'Putnam Place is the Place for Live Music in Saratoga Springs this Winter\n\n'
+        "Saratoga Springs' Putnam Place has an exciting lineup for this winter."
+    )
+    assert putnam.matched
+    assert putnam.reason == 'strong_positive'
+
+    anderon = match_post(
+        'Anderon and Rigetti Computing Sign Manufacturing Agreement to '
+        'Accelerate Commercial Production of Quantum Processors'
+    )
+    assert anderon.matched
+    assert anderon.reason == 'strong_positive'
+
+    hashtag = match_post(
+        'Anderon and Rigetti Team Up to Revolutionize Quantum Processor '
+        'Manufacturing #USA #Quantum_Computing #Albany #Anderon #Rigetti'
+    )
+    assert hashtag.matched
+    assert hashtag.reason == 'strong_positive'
+
+    # Putnam County street without Spa City still drops.
+    putnam_county = match_post(
+        'Discover peaceful living at 298 Old Albany Post Road in beautiful '
+        'Garrison, NY! #PutnamCounty #HudsonValley'
+    )
+    assert not putnam_county.matched
