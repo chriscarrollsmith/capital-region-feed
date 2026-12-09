@@ -604,3 +604,25 @@
 {"used_at": "2026-12-07T09:02:54Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 59, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
 {"used_at": "2026-12-07T09:02:54Z", "query": "#Saratoga", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "hashtag searchPosts returns 400"}
 {"used_at": "2026-12-07T09:02:54Z", "query": "Victorian Stroll", "family": "event_phrase", "status": "ok", "hits": 7, "false_negatives": 2, "false_negative_ids": ["at://did:plc:6kvpjgyb3z2wtexo5knkqmqf/app.bsky.feed.post/3n42wliyuvc27", "at://did:plc:ixz4ode2p3jzjbzhahxd3dyr/app.bsky.feed.post/3n3zhmh7yuk2n"], "notes": "exploratory; Troy Victorian Stroll cards were ambiguous_no_context:troy"}
+{"used_at": "2026-12-08T09:06:55Z", "query": "Queensbury Supervisor", "family": "civic", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:06:55Z", "query": "TAB Albany", "family": "event_phrase", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:06:55Z", "query": "North Broadway", "family": "neighborhood", "status": "ok", "hits": 8, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:06:55Z", "query": "Walk2Connect", "family": "event_phrase", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:06:55Z", "query": "Home Made Theater", "family": "venue", "status": "ok", "hits": 2, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:06:55Z", "query": "peppermint pig", "family": "nickname", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:06:55Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 5, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:06:55Z", "query": "#TroyNY", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:06:55Z", "query": "Putnam Place", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 1, "false_negative_ids": ["at://did:plc:avf2r4bh6vm2yfiyjtvsphaq/app.bsky.feed.post/3n43vzz4uco2b"], "notes": ""}
+{"used_at": "2026-12-08T09:07:05Z", "query": "Anderon", "family": "institution", "status": "ok", "hits": 25, "false_negatives": 5, "false_negative_ids": ["at://did:plc:v2hxrodid2iujcdxtp44k4n5/app.bsky.feed.post/3n44ql2jvw42a", "at://did:plc:v2hxrodid2iujcdxtp44k4n5/app.bsky.feed.post/3n43o3q24zz2d", "at://did:plc:fozzbhhdmk6sch52su2ney4e/app.bsky.feed.post/3n43qfxbg5e26", "at://did:plc:2ltjyeiniqo5s72pffjejiad/app.bsky.feed.post/3n43mjzafm62a", "at://did:plc:hslirr7h6d7livppaxty435b/app.bsky.feed.post/3n43ftxnw3y2i"], "notes": "Cap Region quantum foundry cards; multilingual mirrors omitted from ids"}
+{"used_at": "2026-12-08T09:07:05Z", "query": "Comedy Works Schenectady", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:07:05Z", "query": "GlobalFoundries Malta", "family": "institution", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-08T09:07:06Z", "query": "Dove and Hudson", "family": "venue", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Caffè Lena", "family": "venue", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Saratoga Cosplay", "family": "event_phrase", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Ethan Allen Express", "family": "institution", "status": "ok", "hits": 3, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Albany Afghan", "family": "civic", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Chloe Pierce", "family": "civic", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "peppermint pig", "family": "nickname", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 8, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "#Saratoga", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Golden Leaf Books", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 1, "false_negative_ids": ["at://did:plc:r6cqkzixqaxxisnlah7g6a3q/app.bsky.feed.post/3n47bfj22oz23"], "notes": ""}
