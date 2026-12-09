@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-177 — Daily feed audit: agenda-in-Albany poll metonym; Golden Leaf Books
-- **Status:** in progress
+- **Status:** done ([#159](https://github.com/chriscarrollsmith/capital-region-feed/pull/159))
 - **Why:** 2026-12-09 audit of last-24h AppView feed (~68 posts) found matcher
   FP: Siena statewide poll “on the agenda in Albany” kept via
   `albany_with_ny_context`. Planned FN AppView slate (8) had no Cap Region
