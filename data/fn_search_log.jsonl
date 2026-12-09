@@ -617,3 +617,12 @@
 {"used_at": "2026-12-08T09:07:05Z", "query": "Comedy Works Schenectady", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
 {"used_at": "2026-12-08T09:07:05Z", "query": "GlobalFoundries Malta", "family": "institution", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
 {"used_at": "2026-12-08T09:07:06Z", "query": "Dove and Hudson", "family": "venue", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Caffè Lena", "family": "venue", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Saratoga Cosplay", "family": "event_phrase", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Ethan Allen Express", "family": "institution", "status": "ok", "hits": 3, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Albany Afghan", "family": "civic", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Chloe Pierce", "family": "civic", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "peppermint pig", "family": "nickname", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 8, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "#Saratoga", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-09T09:03:43Z", "query": "Golden Leaf Books", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 1, "false_negative_ids": ["at://did:plc:r6cqkzixqaxxisnlah7g6a3q/app.bsky.feed.post/3n47bfj22oz23"], "notes": ""}

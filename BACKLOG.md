@@ -538,6 +538,23 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-177 — Daily feed audit: agenda-in-Albany poll metonym; Golden Leaf Books
+- **Status:** in progress
+- **Why:** 2026-12-09 audit of last-24h AppView feed (~68 posts) found matcher
+  FP: Siena statewide poll “on the agenda in Albany” kept via
+  `albany_with_ny_context`. Planned FN AppView slate (8) had no Cap Region
+  floor misses (`#Saratoga` blocked); exploratory `Golden Leaf Books`
+  surfaced Waterford indie-bookstore rescue event that was
+  `ambiguous_no_context:waterford` (served via soft prior). Folds unmerged
+  #158 onto tip.
+- **Work:**
+  - Statehouse metonym: agenda in Albany / on the agenda in Albany.
+  - Strong positive: Golden Leaf Books.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; Golden Leaf Books FN keeps; plaza rescue /
+  bare Waterford counterparts keep; eval P/R stay 1.000; unit tests cover
+  the new gates.
+
 ### B-176 — Daily feed audit: Watervliet MI I-94 / Albany updates / bridge wire; Putnam Place + Anderon
 - **Status:** done ([#158](https://github.com/chriscarrollsmith/capital-region-feed/pull/158))
 - **Why:** 2026-12-08 audit of last-24h AppView feed (~73 posts) found matcher

@@ -16401,5 +16401,55 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-08 audit FN: Anderon + #Albany was hard_negative:albany_hashtag_geotag before Anderon strong cue"
+  },
+  {
+    "id": "fp-agenda-in-albany-siena-poll",
+    "text": "Siena Poll of New Yorkers out today finds strong support for raising taxes on the wealthiest New Yorkers. 65% said it should be a priority, compared to 28% who didn't think it should be on the agenda in Albany.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-09 audit FP: statewide Siena poll agenda-in-Albany legislature metonym"
+  },
+  {
+    "id": "tp-agenda-in-albany-plaza-rescue",
+    "text": "Neighbors didn't think it should be on the agenda in Albany until the Empire State Plaza hearing.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-09 counterpart: agenda-in-Albany phrasing with Empire State Plaza rescue"
+  },
+  {
+    "id": "tp-golden-leaf-books-waterford-event",
+    "text": "Come see us at Golden Leaf Books in Waterford this Saturday! Meet Dodger, one of our adoptable dogs.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-09 audit FN: Golden Leaf Books Waterford rescue event was ambiguous_no_context:waterford"
+  },
+  {
+    "id": "tp-golden-leaf-books-bare",
+    "text": "Holiday gift shopping at Golden Leaf Books this weekend.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-09 audit FN: bare Golden Leaf Books keeps without Waterford / NY"
+  },
+  {
+    "id": "tn-bare-waterford-no-bookstore",
+    "text": "Come see us in Waterford this Saturday!",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-09 counterpart: bare Waterford without Golden Leaf Books / NY still drops"
   }
 ]
