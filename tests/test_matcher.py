@@ -8069,6 +8069,24 @@ def test_albany_updates_and_city_list_statehouse_precision() -> None:
     assert plaza.matched
 
 
+def test_agenda_in_albany_statehouse_precision() -> None:
+    """2026-12-09 audit FP: statewide poll 'on the agenda in Albany' metonym."""
+    agenda = match_post(
+        'Siena Poll of New Yorkers out today finds strong support for raising '
+        'taxes on the wealthiest New Yorkers. 65% said it should be a priority, '
+        "compared to 28% who didn't think it should be on the agenda in Albany."
+    )
+    assert not agenda.matched
+    assert agenda.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    plaza = match_post(
+        "Neighbors didn't think it should be on the agenda in Albany until "
+        'the Empire State Plaza hearing.'
+    )
+    assert plaza.matched
+
+
 def test_albany_wire_statewide_bridges_precision() -> None:
     """2026-12-08 audit FP: Albany dateline statewide bridge rankings drop."""
     bridges = match_post(
@@ -8112,3 +8130,22 @@ def test_putnam_place_and_anderon_recall() -> None:
         'Garrison, NY! #PutnamCounty #HudsonValley'
     )
     assert not putnam_county.matched
+
+
+def test_golden_leaf_books_waterford_recall() -> None:
+    """2026-12-09 audit FN: Golden Leaf Books in Waterford rescue event cards."""
+    event = match_post(
+        'Come see us at Golden Leaf Books in Waterford this Saturday! '
+        'Meet Dodger, one of our adoptable dogs.'
+    )
+    assert event.matched
+    assert event.reason == 'strong_positive'
+
+    bare = match_post('Holiday gift shopping at Golden Leaf Books this weekend.')
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    # Bare Waterford without the bookstore still needs NY / local context.
+    bare_waterford = match_post('Come see us in Waterford this Saturday!')
+    assert not bare_waterford.matched
+    assert bare_waterford.reason == 'ambiguous_no_context:waterford'

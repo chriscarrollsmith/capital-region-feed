@@ -263,6 +263,9 @@ _STRONG_POSITIVE = re.compile(
       # Dove & Hudson (Albany secondhand bookstore) visit / treasure cards often
       # omit ", NY" and otherwise fall through as bare Albany.
       | dove\s*(?:&|and)\s*hudson\b
+      # Golden Leaf Books (Waterford NY indie bookstore) event / rescue cards
+      # often omit ", NY" and otherwise fall through as bare Waterford.
+      | golden\s+leaf\s+books?\b
       # Shaker Outpost (Chatham NY gallery / general store) NYT / visit cards
       # often omit ", NY" and otherwise fall through as no_match.
       | shaker\s+outpost\b
@@ -6138,10 +6141,12 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     Riverhead / Long Island / Nassau / Suffolk cannabis or zoning challenges,
     and Hochul "school Albany's educrats" statewide education-bureaucracy
     metonym use the capital as the state actor without Cap Region place news,
-    lobbyist "provide Albany updates" on New York Statewide reform calls, and
+    lobbyist "provide Albany updates" on New York Statewide reform calls,
     statewide city-list shorthand ("Albany, Buffalo, Rochester, Syracuse")
     for budgets / deficits use the capital as one of several upstate metros
-    without Cap Region place news.
+    without Cap Region place news, and Siena / statewide poll copy that asks
+    what should be "on the agenda in Albany" use the capital as the
+    legislature without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6302,7 +6307,10 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r'\b(?:statewide|across\s+the\s+state|lobbyists?)\b'
         r'[\s\S]{0,180}\balbany\s+updates?\b|'
         # Statewide upstate city list ("Albany, Buffalo, Rochester, Syracuse").
-        r'\balbany\s*,\s*buffalo\s*,\s*rochester(?:\s*,\s*syracuse)?\b',
+        r'\balbany\s*,\s*buffalo\s*,\s*rochester(?:\s*,\s*syracuse)?\b|'
+        # Statewide poll / legislative-agenda metonym ("on the agenda in Albany").
+        r'\bon\s+the\s+agenda\s+in\s+albany\b|'
+        r'\bagenda\s+in\s+albany\b',
         haystack,
         flags=re.IGNORECASE,
     ):
