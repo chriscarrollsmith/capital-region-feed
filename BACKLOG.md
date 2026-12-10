@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-178 — Daily feed audit: pressure-Albany / Court of Appeals / Capitol file photo; Albany Symphony
-- **Status:** in progress
+- **Status:** done ([#160](https://github.com/chriscarrollsmith/capital-region-feed/pull/160))
 - **Why:** 2026-12-10 audit of last-24h AppView feed (~50 posts) found matcher
   FPs: Mamdani “pressure Albany” tax lobbying; Albany-based Court of Appeals
   Buffalo liability wire; Hochul×State Capitol file photo on statewide
