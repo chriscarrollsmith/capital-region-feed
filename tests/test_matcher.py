@@ -8024,3 +8024,193 @@ def test_troy_victorian_stroll_recall() -> None:
     )
     assert cocoa.matched
     assert cocoa.reason == 'strong_positive'
+
+
+def test_watervliet_mi_i94_traffic_cam_precision() -> None:
+    """2026-12-08 audit FP: MDOT I-94 Watervliet RA cams are Michigan, not NY."""
+    cam = match_post(
+        'I-94 @ Watervliet RA\n🕒 3:07 AM - 3:30 AM ET\n🌡️ 32°F | Clear\n\n📍: 42.180508,-86.239240',
+        author_handle='mitrafficcams.bsky.social',
+        alt_text='Traffic camera footage of I-94 @ Watervliet RA, recorded 3:07 AM-3:30 AM ET.',
+    )
+    assert not cam.matched
+    assert cam.reason == 'entity_other:watervliet_mi'
+
+    bare = match_post('I-94 @ Watervliet RA')
+    assert not bare.matched
+    assert bare.reason == 'entity_other:watervliet_mi'
+
+    keep = match_post('An Italian restaurant in Watervliet, NY joined the historic registry.')
+    assert keep.matched
+
+
+def test_albany_updates_and_city_list_statehouse_precision() -> None:
+    """2026-12-08 audit FPs: Albany updates / Albany-Buffalo-Rochester lists."""
+    updates = match_post(
+        'Join us for our monthly New York Statewide Criminal Justice Reform Call. '
+        'Our lobbyist will provide Albany updates and you will hear from '
+        'organizers working on campaigns across the state.'
+    )
+    assert not updates.matched
+    assert updates.reason == 'hard_negative:albany_statehouse_metonym'
+
+    city_list = match_post(
+        'NYS faces a $3B deficit. NYC faces a $6B deficit. '
+        'Albany, Buffalo, Rochester, Syracuse also face deficits.\n\n'
+        "Hochul's proposal would leave us net-negative."
+    )
+    assert not city_list.matched
+    assert city_list.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    plaza = match_post(
+        'Our lobbyist will provide Albany updates after the Empire State Plaza rally.'
+    )
+    assert plaza.matched
+
+
+def test_agenda_in_albany_statehouse_precision() -> None:
+    """2026-12-09 audit FP: statewide poll 'on the agenda in Albany' metonym."""
+    agenda = match_post(
+        'Siena Poll of New Yorkers out today finds strong support for raising '
+        'taxes on the wealthiest New Yorkers. 65% said it should be a priority, '
+        "compared to 28% who didn't think it should be on the agenda in Albany."
+    )
+    assert not agenda.matched
+    assert agenda.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    plaza = match_post(
+        "Neighbors didn't think it should be on the agenda in Albany until "
+        'the Empire State Plaza hearing.'
+    )
+    assert plaza.matched
+
+
+def test_albany_wire_statewide_bridges_precision() -> None:
+    """2026-12-08 audit FP: Albany dateline statewide bridge rankings drop."""
+    bridges = match_post(
+        'New York Ranks Among the Worst in the Nation for Bridge Conditions\n\n'
+        'ALBANY, N.Y. - Rebuild New York Now today released a comprehensive, '
+        'region-by-region analysis of federal bridge inspection data.'
+    )
+    assert not bridges.matched
+    assert bridges.reason == 'hard_negative:albany_wire_statewide_bridges'
+
+    local = match_post('ALBANY, N.Y. - The Albany Common Council debated the tax rate.')
+    assert local.matched
+
+
+def test_putnam_place_and_anderon_recall() -> None:
+    """2026-12-08 audit FNs: Putnam Place + Saratoga; bare Anderon foundry cards."""
+    putnam = match_post(
+        'Putnam Place is the Place for Live Music in Saratoga Springs this Winter\n\n'
+        "Saratoga Springs' Putnam Place has an exciting lineup for this winter."
+    )
+    assert putnam.matched
+    assert putnam.reason == 'strong_positive'
+
+    anderon = match_post(
+        'Anderon and Rigetti Computing Sign Manufacturing Agreement to '
+        'Accelerate Commercial Production of Quantum Processors'
+    )
+    assert anderon.matched
+    assert anderon.reason == 'strong_positive'
+
+    hashtag = match_post(
+        'Anderon and Rigetti Team Up to Revolutionize Quantum Processor '
+        'Manufacturing #USA #Quantum_Computing #Albany #Anderon #Rigetti'
+    )
+    assert hashtag.matched
+    assert hashtag.reason == 'strong_positive'
+
+    # Putnam County street without Spa City still drops.
+    putnam_county = match_post(
+        'Discover peaceful living at 298 Old Albany Post Road in beautiful '
+        'Garrison, NY! #PutnamCounty #HudsonValley'
+    )
+    assert not putnam_county.matched
+
+
+def test_golden_leaf_books_waterford_recall() -> None:
+    """2026-12-09 audit FN: Golden Leaf Books in Waterford rescue event cards."""
+    event = match_post(
+        'Come see us at Golden Leaf Books in Waterford this Saturday! '
+        'Meet Dodger, one of our adoptable dogs.'
+    )
+    assert event.matched
+    assert event.reason == 'strong_positive'
+
+    bare = match_post('Holiday gift shopping at Golden Leaf Books this weekend.')
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    # Bare Waterford without the bookstore still needs NY / local context.
+    bare_waterford = match_post('Come see us in Waterford this Saturday!')
+    assert not bare_waterford.matched
+    assert bare_waterford.reason == 'ambiguous_no_context:waterford'
+
+
+def test_pressure_albany_and_court_of_appeals_precision() -> None:
+    """2026-12-10 audit FPs: pressure-Albany lobbying; Albany-based Court of Appeals."""
+    pressure = match_post(
+        'Zohran Mamdani rallied supporters to pressure Albany for higher taxes '
+        'on wealthy New Yorkers and corporations.'
+    )
+    assert not pressure.matched
+    assert pressure.reason == 'hard_negative:albany_statehouse_metonym'
+
+    court = match_post(
+        'The Albany-based Court of Appeals said the four lawsuits fail to '
+        "establish that the shooter's actions were foreseeable.",
+        alt_text=("Social media firms not liable for Buffalo mass shooting, N.Y.'s top court says"),
+    )
+    assert not court.matched
+    assert court.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    rescued_pressure = match_post(
+        'Activists pressure Albany Common Council over Lark Street snow routes.'
+    )
+    assert rescued_pressure.matched
+    rescued_court = match_post('Court of Appeals in Albany calendar on Lark Street opens Monday.')
+    assert rescued_court.matched
+
+
+def test_hochul_albany_capitol_file_photo_precision() -> None:
+    """2026-12-10 audit FP: Hochul×Capitol file photo on statewide pharmacy bill."""
+    pharmacy = match_post(
+        'NY Pharmacies Push Hochul to Sign Bill on Drug Middleman Pay\n\n'
+        'File photo: New York State Capitol, Albany, 2018. A.S. / Wikimedia '
+        'Commons / CC0 A bill that would force the companies that manage '
+        'prescription drug benefits to pay pharmacies at least what the drugs '
+        "cost is waiting on Gov. Kathy Hochul's decision."
+    )
+    assert not pharmacy.matched
+    assert pharmacy.reason == 'hard_negative:hochul_albany_capitol_file_photo'
+
+    # Plaza / local civic cue still keeps Hochul×Albany pharmacy copy.
+    plaza = match_post(
+        'Hochul met pharmacy owners at Empire State Plaza in Albany about '
+        'local prescription access.'
+    )
+    assert plaza.matched
+
+
+def test_albany_symphony_and_albany_brooklyn_shows_recall() -> None:
+    """2026-12-10 audit FNs: Albany Symphony; Albany and Brooklyn tour shows."""
+    symphony = match_post('Albany Symphony Celebrates 20 Years of Holiday Classics')
+    assert symphony.matched
+    assert symphony.reason == 'strong_positive'
+
+    beck = match_post(
+        'Beck 2027 Tour Kicks Off with Albany and Brooklyn Shows\n\n'
+        'Genre-bending artist Beck has announced April performances in '
+        'Albany and Brooklyn.'
+    )
+    assert beck.matched
+    assert beck.reason == 'strong_positive'
+
+    performances = match_post('performances in Albany and Brooklyn next April')
+    assert performances.matched
+    assert performances.reason == 'strong_positive'
