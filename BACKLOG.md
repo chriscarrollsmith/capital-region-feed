@@ -538,6 +538,23 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-178 — Daily feed audit: pressure-Albany / Court of Appeals / Capitol file photo; Albany Symphony
+- **Status:** in progress
+- **Why:** 2026-12-10 audit of last-24h AppView feed (~50 posts) found matcher
+  FPs: Mamdani “pressure Albany” tax lobbying; Albany-based Court of Appeals
+  Buffalo liability wire; Hochul×State Capitol file photo on statewide
+  pharmacy/PBM bill. Planned FN AppView slate (8) had no Cap Region floor
+  misses (`#Saratoga` blocked); exploratory `Albany Symphony` /
+  `Albany and Brooklyn Shows` surfaced soft-prior bare_albany keeps. Folds
+  unmerged #159 onto tip.
+- **Work:**
+  - Statehouse metonym: pressure Albany; Albany-based Court of Appeals.
+  - Hochul×Capitol file-photo statewide pharmacy bill gate.
+  - Strong positives: Albany Symphony; Albany and Brooklyn Shows.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Albany Symphony / dual-city tour FNs keep;
+  civic rescues keep; eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-177 — Daily feed audit: agenda-in-Albany poll metonym; Golden Leaf Books
 - **Status:** done ([#159](https://github.com/chriscarrollsmith/capital-region-feed/pull/159))
 - **Why:** 2026-12-09 audit of last-24h AppView feed (~68 posts) found matcher

@@ -16451,5 +16451,85 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-09 counterpart: bare Waterford without Golden Leaf Books / NY still drops"
+  },
+  {
+    "id": "fp-pressure-albany-mamdani-tax",
+    "text": "Zohran Mamdani rallied supporters to pressure Albany for higher taxes on wealthy New Yorkers and corporations.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-10 audit FP: mayoral pressure-Albany tax lobbying kept via albany_with_ny_context"
+  },
+  {
+    "id": "tp-pressure-albany-common-council-rescue",
+    "text": "Activists pressure Albany Common Council over Lark Street snow routes.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-10 counterpart: pressure Albany with Common Council / Lark Street rescue"
+  },
+  {
+    "id": "fp-albany-based-court-of-appeals-buffalo",
+    "text": "The Albany-based Court of Appeals said the four lawsuits fail to establish that the shooter's actions were foreseeable.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-10 audit FP: Albany-based Court of Appeals capital-court venue for Buffalo / social-media liability wire"
+  },
+  {
+    "id": "tp-court-of-appeals-lark-street-rescue",
+    "text": "Court of Appeals in Albany calendar on Lark Street opens Monday.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-10 counterpart: Court of Appeals in Albany with Lark Street rescue"
+  },
+  {
+    "id": "fp-hochul-capitol-file-photo-pharmacy-bill",
+    "text": "NY Pharmacies Push Hochul to Sign Bill on Drug Middleman Pay\n\nFile photo: New York State Capitol, Albany, 2018. A bill that would force prescription drug benefit managers to pay pharmacies is waiting on Gov. Kathy Hochul.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-10 audit FP: Hochul×State Capitol file photo on statewide pharmacy/PBM bill"
+  },
+  {
+    "id": "tp-hochul-pharmacy-empire-state-plaza",
+    "text": "Hochul met pharmacy owners at Empire State Plaza in Albany about local prescription access.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-10 counterpart: Hochul×pharmacy with Empire State Plaza rescue"
+  },
+  {
+    "id": "tp-albany-symphony-holiday-classics",
+    "text": "Albany Symphony Celebrates 20 Years of Holiday Classics",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-10 audit FN: Albany Symphony holiday card was bare_albany (served via soft prior)"
+  },
+  {
+    "id": "tp-albany-and-brooklyn-shows-beck",
+    "text": "Beck 2027 Tour Kicks Off with Albany and Brooklyn Shows\n\nGenre-bending artist Beck has announced April performances in Albany and Brooklyn.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-10 audit FN: Albany and Brooklyn tour shows was bare_albany (served via soft prior)"
   }
 ]
