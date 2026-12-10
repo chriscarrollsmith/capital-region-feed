@@ -8149,3 +8149,68 @@ def test_golden_leaf_books_waterford_recall() -> None:
     bare_waterford = match_post('Come see us in Waterford this Saturday!')
     assert not bare_waterford.matched
     assert bare_waterford.reason == 'ambiguous_no_context:waterford'
+
+
+def test_pressure_albany_and_court_of_appeals_precision() -> None:
+    """2026-12-10 audit FPs: pressure-Albany lobbying; Albany-based Court of Appeals."""
+    pressure = match_post(
+        'Zohran Mamdani rallied supporters to pressure Albany for higher taxes '
+        'on wealthy New Yorkers and corporations.'
+    )
+    assert not pressure.matched
+    assert pressure.reason == 'hard_negative:albany_statehouse_metonym'
+
+    court = match_post(
+        'The Albany-based Court of Appeals said the four lawsuits fail to '
+        "establish that the shooter's actions were foreseeable.",
+        alt_text=("Social media firms not liable for Buffalo mass shooting, N.Y.'s top court says"),
+    )
+    assert not court.matched
+    assert court.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    rescued_pressure = match_post(
+        'Activists pressure Albany Common Council over Lark Street snow routes.'
+    )
+    assert rescued_pressure.matched
+    rescued_court = match_post('Court of Appeals in Albany calendar on Lark Street opens Monday.')
+    assert rescued_court.matched
+
+
+def test_hochul_albany_capitol_file_photo_precision() -> None:
+    """2026-12-10 audit FP: Hochul×Capitol file photo on statewide pharmacy bill."""
+    pharmacy = match_post(
+        'NY Pharmacies Push Hochul to Sign Bill on Drug Middleman Pay\n\n'
+        'File photo: New York State Capitol, Albany, 2018. A.S. / Wikimedia '
+        'Commons / CC0 A bill that would force the companies that manage '
+        'prescription drug benefits to pay pharmacies at least what the drugs '
+        "cost is waiting on Gov. Kathy Hochul's decision."
+    )
+    assert not pharmacy.matched
+    assert pharmacy.reason == 'hard_negative:hochul_albany_capitol_file_photo'
+
+    # Plaza / local civic cue still keeps Hochul×Albany pharmacy copy.
+    plaza = match_post(
+        'Hochul met pharmacy owners at Empire State Plaza in Albany about '
+        'local prescription access.'
+    )
+    assert plaza.matched
+
+
+def test_albany_symphony_and_albany_brooklyn_shows_recall() -> None:
+    """2026-12-10 audit FNs: Albany Symphony; Albany and Brooklyn tour shows."""
+    symphony = match_post('Albany Symphony Celebrates 20 Years of Holiday Classics')
+    assert symphony.matched
+    assert symphony.reason == 'strong_positive'
+
+    beck = match_post(
+        'Beck 2027 Tour Kicks Off with Albany and Brooklyn Shows\n\n'
+        'Genre-bending artist Beck has announced April performances in '
+        'Albany and Brooklyn.'
+    )
+    assert beck.matched
+    assert beck.reason == 'strong_positive'
+
+    performances = match_post('performances in Albany and Brooklyn next April')
+    assert performances.matched
+    assert performances.reason == 'strong_positive'
