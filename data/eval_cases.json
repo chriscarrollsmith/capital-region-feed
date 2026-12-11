@@ -16531,5 +16531,86 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-10 audit FN: Albany and Brooklyn tour shows was bare_albany (served via soft prior)"
+  },
+  {
+    "id": "fp-albany-and-suffolk-estate-seo",
+    "text": "When Was Your Estate Plan Last Reviewed?\n\nExplore insights from an estate planning attorney in Albany.\n\n#EstatePlanningAttornyAlbany #AlbanyNY",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Estate Planning Lawyer Albany & Suffolk | Wills & Trusts — Top Rated Estate Planning Lawyers in Albany & Suffolk.",
+    "note": "2026-12-11 audit FP: dual-market Albany & Suffolk elder-law SEO kept via #AlbanyNY strong"
+  },
+  {
+    "id": "tp-albany-common-council-suffolk-street-plaza",
+    "text": "Albany Common Council and Suffolk Street neighbors meet at Empire State Plaza.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-11 counterpart: Albany & Suffolk SEO gate must not drop Cap Region civic copy"
+  },
+  {
+    "id": "fp-our-albany-office-era-metonym",
+    "text": "On Human Rights Day, this photograph of Eleanor Roosevelt in our Albany office reminds me why we championed New York State's Equal Rights Amendment.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-11 audit FP: legislator Albany office + ERA statehouse metonym kept via albany_with_ny_context"
+  },
+  {
+    "id": "tp-our-albany-office-lark-street",
+    "text": "Our Albany office on Lark Street is hiring for the spring Common Council session.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-11 counterpart: Albany office with Lark Street / Common Council rescue"
+  },
+  {
+    "id": "tp-city-of-albany-overtime-rules",
+    "text": "City of Albany launches new overtime rules in bid to drive down costs",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-11 audit FN: City of Albany municipal overtime wire was bare_albany (served via soft prior)"
+  },
+  {
+    "id": "tn-city-of-albany-oregon-council",
+    "text": "City of Albany, Oregon council approved the budget Tuesday.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-11 counterpart: Oregon City of Albany must stay dropped"
+  },
+  {
+    "id": "tp-tin-and-lint-american-pie",
+    "text": "Inside the Tin and Lint, a bar in my home town of Saratoga Springs, Don McLean scribbled American Pie.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-11 audit FN: Tin and Lint / American Pie lore was ambiguous_no_context:saratoga springs"
+  },
+  {
+    "id": "tp-tin-amp-lint-saratoga-bar",
+    "text": "Pour one out at the Tin & Lint — historic Saratoga Springs bar lore.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-11 counterpart: Tin & Lint ampersand form"
   }
 ]

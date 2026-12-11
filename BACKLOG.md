@@ -538,6 +538,24 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-179 — Daily feed audit: Albany & Suffolk SEO / Albany office metonym; City of Albany + Tin & Lint
+- **Status:** in progress
+- **Why:** 2026-12-11 audit of last-24h AppView feed (~60 posts) found matcher
+  FPs: Long Island elder-law “Albany & Suffolk” SEO kept via `#AlbanyNY`;
+  legislator “our Albany office” + Equal Rights Amendment statehouse metonym.
+  Planned FN AppView slate (8) surfaced Tin and Lint / American Pie lore as
+  `ambiguous_no_context:saratoga springs` (`#TroyNY` blocked); exploratory
+  `City of Albany` / `Tin and Lint` / `Tin & Lint` confirmed municipal overtime
+  bare_albany and the same Tin & Lint miss. Folds unmerged #160 onto tip.
+- **Work:**
+  - Hard-negative: Albany & Suffolk dual-market SEO (blocks `#AlbanyNY`).
+  - Statehouse metonym: our/my/the Albany office + ERA / NYS / Assembly.
+  - Strong positives: City of Albany; Tin & Lint / Tin and Lint.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; City of Albany / Tin & Lint FNs keep;
+  civic rescues keep; Oregon/GA City of Albany stay dropped; eval P/R stay
+  1.000; unit tests cover the new gates.
+
 ### B-178 — Daily feed audit: pressure-Albany / Court of Appeals / Capitol file photo; Albany Symphony
 - **Status:** done ([#160](https://github.com/chriscarrollsmith/capital-region-feed/pull/160))
 - **Why:** 2026-12-10 audit of last-24h AppView feed (~50 posts) found matcher
