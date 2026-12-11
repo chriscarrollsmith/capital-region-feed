@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-179 — Daily feed audit: Albany & Suffolk SEO / Albany office metonym; City of Albany + Tin & Lint
-- **Status:** in progress
+- **Status:** done ([#161](https://github.com/chriscarrollsmith/capital-region-feed/pull/161))
 - **Why:** 2026-12-11 audit of last-24h AppView feed (~60 posts) found matcher
   FPs: Long Island elder-law “Albany & Suffolk” SEO kept via `#AlbanyNY`;
   legislator “our Albany office” + Equal Rights Amendment statehouse metonym.
