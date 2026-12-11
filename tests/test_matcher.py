@@ -8214,3 +8214,60 @@ def test_albany_symphony_and_albany_brooklyn_shows_recall() -> None:
     performances = match_post('performances in Albany and Brooklyn next April')
     assert performances.matched
     assert performances.reason == 'strong_positive'
+
+
+def test_albany_suffolk_seo_and_albany_office_precision() -> None:
+    """2026-12-11 audit FPs: Albany & Suffolk SEO; legislator Albany office."""
+    estate = match_post(
+        'When Was Your Estate Plan Last Reviewed?\n\n'
+        'Explore insights from an estate planning attorney in Albany.\n\n'
+        '#EstatePlanningAttornyAlbany #AlbanyNY',
+        alt_text=(
+            'Estate Planning Lawyer Albany & Suffolk | Wills & Trusts — '
+            'Top Rated Estate Planning Lawyers in Albany & Suffolk.'
+        ),
+    )
+    assert not estate.matched
+    assert estate.reason == 'hard_negative'
+
+    office = match_post(
+        'On Human Rights Day, this photograph of Eleanor Roosevelt in our '
+        "Albany office reminds me why we championed New York State's Equal "
+        'Rights Amendment.'
+    )
+    assert not office.matched
+    assert office.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    rescued_office = match_post(
+        'Our Albany office on Lark Street is hiring for the spring Common Council session.'
+    )
+    assert rescued_office.matched
+    rescued_suffolk = match_post(
+        'Albany Common Council and Suffolk Street neighbors meet at Empire State Plaza.'
+    )
+    assert rescued_suffolk.matched
+
+
+def test_city_of_albany_and_tin_lint_recall() -> None:
+    """2026-12-11 audit FNs: City of Albany municipal; Tin & Lint bar lore."""
+    city = match_post('City of Albany launches new overtime rules in bid to drive down costs')
+    assert city.matched
+    assert city.reason == 'strong_positive'
+
+    tin_and = match_post(
+        'Inside the Tin and Lint, a bar in my home town of Saratoga Springs, '
+        'Don McLean scribbled American Pie.'
+    )
+    assert tin_and.matched
+    assert tin_and.reason == 'strong_positive'
+
+    tin_amp = match_post('Pour one out at the Tin & Lint — historic Saratoga Springs bar lore.')
+    assert tin_amp.matched
+    assert tin_amp.reason == 'strong_positive'
+
+    # Off-region City of Albany namesakes stay dropped.
+    oregon = match_post('City of Albany, Oregon council approved the budget Tuesday.')
+    assert not oregon.matched
+    georgia = match_post('The City of Albany GA opened a new park downtown.')
+    assert not georgia.matched

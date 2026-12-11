@@ -156,6 +156,9 @@ _STRONG_POSITIVE = re.compile(
       | albany\s+common\s+council\b
       | common\s+council[\s\S]{0,80}\balbany\b
       | \balbany\b[\s\S]{0,80}common\s+council\b
+      # Municipal "City of Albany" wires often omit ", NY" and otherwise fall
+      # through as bare Albany. Oregon / Georgia namesakes stay gazetteer-other.
+      | city\s+of\s+albany\b
       | university\s+at\s+albany
       | \bualbany\b
       | \balbany\.edu\b
@@ -938,6 +941,8 @@ _STRONG_POSITIVE = re.compile(
       # Saratoga Springs nickname — require word boundaries so "foot spa … City" drops.
       | \bspa\s+city\b
       | uncommon\s+grounds\b
+      # Tin & Lint (Saratoga Springs) American Pie / bar lore often omits ", NY".
+      | tin\s*(?:&|and)\s*lint\b
       | \bnorthshire\b
       # College of Saint Rose campus redevelopment wires often omit ", NY".
       | college\s+of\s+saint\s+rose\b
@@ -1206,6 +1211,10 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       # Long Island SEO hashtag stuffing with #albany / #albanyny — not Cap Region.
       | (?:\#longisland(?:ny|newyork)?\b|\#longislandrealestate\b)[\s\S]{0,200}\#albany(?:ny|_ny)?\b
       | \#albany(?:ny|_ny)?\b[\s\S]{0,200}(?:\#longisland(?:ny|newyork)?\b|\#longislandrealestate\b)
+      # Dual-market LI / Cap Region elder-law SEO ("Albany & Suffolk") — not Cap
+      # Region place news. #AlbanyNY / attorney-in-Albany copy must not rescue.
+      | albany\s*(?:&|and)\s*suffolk\b
+      | suffolk\s*(?:&|and)\s*albany\b
       # Binghamton housing development — not Saratoga Race Course / Springs.
       | saratoga\s+terrace\b
       # Louisiana MPO — not NY Capital District Regional Planning Commission (CDRPC).
@@ -3550,6 +3559,10 @@ _HARD_NEGATIVE = re.compile(
       # Long Island SEO hashtag stuffing with #albany / #albanyny — not Cap Region.
       | (?:\#longisland(?:ny|newyork)?\b|\#longislandrealestate\b)[\s\S]{0,200}\#albany(?:ny|_ny)?\b
       | \#albany(?:ny|_ny)?\b[\s\S]{0,200}(?:\#longisland(?:ny|newyork)?\b|\#longislandrealestate\b)
+      # Dual-market LI / Cap Region elder-law SEO ("Albany & Suffolk") — not Cap
+      # Region place news. #AlbanyNY / attorney-in-Albany copy must not rescue.
+      | albany\s*(?:&|and)\s*suffolk\b
+      | suffolk\s*(?:&|and)\s*albany\b
       # Binghamton housing development — not Saratoga Race Course / Springs.
       | saratoga\s+terrace\b
       # Louisiana MPO — not NY Capital District Regional Planning Commission (CDRPC).
@@ -6155,10 +6168,12 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     what should be "on the agenda in Albany" use the capital as the
     legislature without Cap Region place news, Mamdani / mayoral "pressure
     Albany" / "pressure on Albany" tax-the-rich lobbying copy uses the capital
-    as the legislature without Cap Region place news, and "Albany-based Court
+    as the legislature without Cap Region place news, "Albany-based Court
     of Appeals" / "Court of Appeals … in Albany" capital-court venue copy for
     Buffalo / remote liability wires uses the high court seat without Cap
-    Region place news.
+    Region place news, and legislator "our/my/the Albany office" capital-office
+    metonym copy (Equal Rights Amendment / New York State / Assembly /
+    Senate) uses the statehouse suite without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6330,7 +6345,20 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         # Capital high-court venue ("Albany-based Court of Appeals" /
         # "Court of Appeals … in Albany") for Buffalo / remote liability wires.
         r'\balbany[- ]based\s+court\s+of\s+appeals\b|'
-        r'\bcourt\s+of\s+appeals\b[\s\S]{0,80}\bin\s+albany\b',
+        r'\bcourt\s+of\s+appeals\b[\s\S]{0,80}\bin\s+albany\b|'
+        # Legislator capital-office metonym ("our Albany office" + ERA /
+        # New York State / Assembly / Senate). Cap Region civic rescues keep
+        # real Albany office addresses (Lark Street / Common Council / plaza).
+        r'\b(?:our|my|the)\s+albany\s+office\b[\s\S]{0,220}\b(?:'
+        r'equal\s+rights\s+amendment|new\s+york\s+state(?:[\u2019\']s)?|'
+        r'assembly(?:member|woman|man)?|state\s+senators?|legislature|'
+        r'championed'
+        r')\b|'
+        r'\b(?:'
+        r'equal\s+rights\s+amendment|new\s+york\s+state(?:[\u2019\']s)?|'
+        r'assembly(?:member|woman|man)?|state\s+senators?|legislature|'
+        r'championed'
+        r')\b[\s\S]{0,220}\b(?:our|my|the)\s+albany\s+office\b',
         haystack,
         flags=re.IGNORECASE,
     ):
