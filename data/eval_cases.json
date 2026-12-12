@@ -16612,5 +16612,88 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-11 counterpart: Tin & Lint ampersand form"
+  },
+  {
+    "id": "fp-us-attorney-offices-albany-las-vegas",
+    "text": "The case, which involves figures installed to lead the U.S. Attorney's Offices in Albany and Las Vegas, involves the legality of the Trump administration's mechanism for installing temporary top prosecutors.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Supreme Court agrees to look at Trump's acting U.S. attorney appointments. The Supreme Court will review cases involving acting U.S. attorneys in New York and Nevada.",
+    "note": "2026-12-12 audit FP: CBS Sacramento USAO Albany+Las Vegas wire kept via albany_with_ny_context"
+  },
+  {
+    "id": "tp-us-attorney-albany-troy-lark",
+    "text": "U.S. Attorney's Office in Albany announced charges against a Troy man for wire fraud on Lark Street.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-12 counterpart: Cap Region USAO / Troy / Lark Street rescue"
+  },
+  {
+    "id": "fp-rensselaer-county-nassau-zelle-scam",
+    "text": "**Developing: Manhattan man arrested in Zelle scam of 72-year-old Nassau woman, police say**\n\n#RensselaerCountyNY #US",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Manhattan Man Arrested In Zelle Scam Of 72-Year-Old Nassau Woman, Police Say Report in Rensselaer County, New York.",
+    "note": "2026-12-12 audit FP: EventMonitor #RensselaerCountyNY wrap of Nassau/Manhattan crime"
+  },
+  {
+    "id": "tp-rensselaer-county-troy-budget",
+    "text": "Rensselaer County lawmakers in Troy approved the 2027 budget after a hearing at the county office building.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-12 counterpart: real Rensselaer County / Troy civic copy keeps"
+  },
+  {
+    "id": "fp-hochul-albany-signature-season-pfas",
+    "text": "It's signature season in #Albany! Governor Hochul has until Dec 18 to sign two critical bills: Protect NY's drinking water from PFAS forever chemicals.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-12 audit FP: Riverkeeper Hochul signature-season PFAS lobbying kept via hochul...albany strong"
+  },
+  {
+    "id": "tp-hochul-pfas-empire-state-plaza",
+    "text": "Hochul signed PFAS drinking-water protections after a rally at Empire State Plaza in Albany.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-12 counterpart: Hochul PFAS with Empire State Plaza rescue"
+  },
+  {
+    "id": "tp-madison-theatre-albany-vandalism",
+    "text": "Last week it was the local used bookstore. This week it's the local movie theater currently being restored.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Madison Theatre targeted in two break-ins, vandalism The damage to the Madison's biggest screen, doors and more come amid a restoration of Albany's neighborhood movie theater.",
+    "note": "2026-12-12 audit FN: Madison Theatre Albany vandalism card was bare_albany"
+  },
+  {
+    "id": "tp-madison-theater-albany-restoration",
+    "text": "Madison Theater restoration continues in Albany after weekend vandalism.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-12 counterpart: Madison Theater spelling with Albany"
   }
 ]

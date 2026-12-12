@@ -538,6 +538,24 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-180 — Daily feed audit: USAO Albany+Vegas / Rensselaer Nassau wrap / Hochul PFAS; Madison Theatre
+- **Status:** in progress
+- **Why:** 2026-12-12 audit of last-24h AppView feed (~59 posts) found matcher
+  FPs: CBS Sacramento “U.S. Attorney's Offices in Albany and Las Vegas” acting
+  US attorney wire; EventMonitor `#RensselaerCountyNY` wrap of Nassau/Manhattan
+  Zelle scam; Riverkeeper Hochul “signature season in #Albany” PFAS lobbying.
+  Planned FN AppView slate (8) had no Cap Region floor misses (`#Saratoga`
+  blocked); exploratory `Madison Theater` surfaced Albany Pine Hills Madison
+  Theatre vandalism as `bare_albany`. Folds unmerged #161 onto tip.
+- **Work:**
+  - Statehouse metonym: U.S. Attorney's Offices in Albany (+ Las Vegas / acting).
+  - Rensselaer County remote Nassau/Manhattan crime gate.
+  - Hochul×Albany signature-season / PFAS statewide bill-signing gate.
+  - Strong positive: Madison Theatre/Theater × Albany.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Madison Theatre FN keeps; civic rescues keep;
+  eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-179 — Daily feed audit: Albany & Suffolk SEO / Albany office metonym; City of Albany + Tin & Lint
 - **Status:** done ([#161](https://github.com/chriscarrollsmith/capital-region-feed/pull/161))
 - **Why:** 2026-12-11 audit of last-24h AppView feed (~60 posts) found matcher
