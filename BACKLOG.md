@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-180 — Daily feed audit: USAO Albany+Vegas / Rensselaer Nassau wrap / Hochul PFAS; Madison Theatre
-- **Status:** in progress
+- **Status:** done ([#162](https://github.com/chriscarrollsmith/capital-region-feed/pull/162))
 - **Why:** 2026-12-12 audit of last-24h AppView feed (~59 posts) found matcher
   FPs: CBS Sacramento “U.S. Attorney's Offices in Albany and Las Vegas” acting
   US attorney wire; EventMonitor `#RensselaerCountyNY` wrap of Nassau/Manhattan
