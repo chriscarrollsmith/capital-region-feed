@@ -172,6 +172,10 @@ _STRONG_POSITIVE = re.compile(
       | palace\s+(?:theatre|theater)\s+(?:albany|in\s+albany)
       | \bpalace\s+(?:theatre|theater)\b[\s\S]{0,160}\balbany\b
       | \balbany\b[\s\S]{0,160}\bpalace\s+(?:theatre|theater)\b
+      # Madison Theatre (Albany Pine Hills) restoration / vandalism cards often
+      # pair the venue with Albany without ", NY".
+      | madison\s+theat(?:re|er)\b[\s\S]{0,160}\balbany\b
+      | \balbany\b[\s\S]{0,160}madison\s+theat(?:re|er)\b
       # Curtain Call Theatre (Latham) — often omits ", NY".
       | curtain\s+call\s+(?:theatre|theater)\b
       # Capital Repertory Theatre (Albany) — hashtag #CapitalRep often omits venue cues.
@@ -6171,9 +6175,12 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     as the legislature without Cap Region place news, "Albany-based Court
     of Appeals" / "Court of Appeals … in Albany" capital-court venue copy for
     Buffalo / remote liability wires uses the high court seat without Cap
-    Region place news, and legislator "our/my/the Albany office" capital-office
+    Region place news, legislator "our/my/the Albany office" capital-office
     metonym copy (Equal Rights Amendment / New York State / Assembly /
-    Senate) uses the statehouse suite without Cap Region place news.
+    Senate) uses the statehouse suite without Cap Region place news, and
+    "U.S. Attorney's Offices in Albany and Las Vegas" / acting US attorney
+    appointment wires use Albany as the NDNY federal seat without Cap Region
+    place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6358,7 +6365,15 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r'equal\s+rights\s+amendment|new\s+york\s+state(?:[\u2019\']s)?|'
         r'assembly(?:member|woman|man)?|state\s+senators?|legislature|'
         r'championed'
-        r')\b[\s\S]{0,220}\b(?:our|my|the)\s+albany\s+office\b',
+        r')\b[\s\S]{0,220}\b(?:our|my|the)\s+albany\s+office\b|'
+        # Federal venue dual-office wires ("U.S. Attorney's Offices in Albany
+        # and Las Vegas" / acting US attorney appointments) use Albany as the
+        # NDNY seat without Cap Region place news.
+        r'\bu\.?\s*s\.?\s+attorney(?:[\u2019\']s)?\s+offices?\b[\s\S]{0,80}'
+        r'\bin\s+albany\b|'
+        r'\boffices?\s+in\s+albany\s+and\s+las\s+vegas\b|'
+        r'\bacting\s+u\.?\s*s\.?\s+attorneys?\b[\s\S]{0,160}\balbany\b|'
+        r'\balbany\b[\s\S]{0,160}\bacting\s+u\.?\s*s\.?\s+attorneys?\b',
         haystack,
         flags=re.IGNORECASE,
     ):
@@ -6424,6 +6439,112 @@ def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
           | \#albanyny\b
           | \#albany_ny\b
           | albany\s+county\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _hochul_albany_signature_season_conflict(haystack: str) -> bool:
+    """True when Hochul×Albany is only statewide bill-signing / PFAS lobbying.
+
+    Riverkeeper / advocacy cards stamp ``signature season in #Albany`` with
+    Hochul deadlines on statewide PFAS / drinking-water bills without Cap
+    Region place news. The bare ``hochul … albany`` strong cue otherwise keeps.
+    Plaza / Common Council / wire-local rescues still keep.
+    """
+    if not re.search(r'\bhochul\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            signature\s+season\b
+          | \bpfas\b
+          | forever\s+chemicals?\b
+          | protect\s+ny(?:['\u2019]?s)?\s+(?:drinking\s+)?water\b
+          | drinking\s+water\b[\s\S]{0,80}\bpfas\b
+          | \bpfas\b[\s\S]{0,80}drinking\s+water\b
+          | has\s+until\s+\w+\s+\d{1,2}\s+to\s+sign\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            albany\s+common\s+council\b
+          | albany['\u2019]?s\s+common\s+council\b
+          | common\s+council[\s\S]{0,80}\balbany\b
+          | \balbany\b[\s\S]{0,80}common\s+council\b
+          | albany\s+mayor\b
+          | city\s+of\s+albany\b
+          | \#albanyny\b
+          | \#albany_ny\b
+          | albany\s+county\b
+          | madison\s+theat(?:re|er)\b
+          | empire\s+state\s+plaza\b
+          | \blark\s+street\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _rensselaer_county_remote_conflict(haystack: str) -> bool:
+    """True when Rensselaer County tagging wraps remote LI/NYC crime copy.
+
+    EventMonitor / syndication cards stamp ``#RensselaerCountyNY`` on Nassau /
+    Manhattan crime blotters without Cap Region place news. Real Rensselaer
+    County local copy still keeps.
+    """
+    if not re.search(
+        r'\#rensselaercountyny\b|rensselaer\s+county',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(r'\bnassau\b', haystack, flags=re.IGNORECASE):
+        return False
+    # Require a remote LI/NYC marker so Town of Nassau (Rensselaer County)
+    # blotters are not gated by the bare place name alone.
+    if not re.search(
+        r"""
+        (?:
+            \bmanhattan\b
+          | \blong\s+island\b
+          | \bsuffolk\b
+          | nassau\s+county\b
+          | zelle\s+scam\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if re.search(
+        r"""
+        (?:
+            \btroy\b
+          | \balbany\b
+          | capital\s+(?:region|district)\b
+          | east\s+greenbush\b
+          | \bhoosick\b
+          | \bschaghticoke\b
+          | \bnassau\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
+          | town\s+of\s+nassau\b
+          | \#albanyny\b
         )
         """,
         haystack,
@@ -7377,6 +7498,10 @@ def _propose_candidate(
             haystack, author_handle
         ):
             return MatchResult(False, 'hard_negative:rensselaer_troy_mo')
+        if entity.entity_id == 'rensselaer_county_ny' and _rensselaer_county_remote_conflict(
+            haystack
+        ):
+            return MatchResult(False, 'hard_negative:rensselaer_county_remote')
         if entity.entity_id == 'schenectady_ny' and _schenectady_style_conflict(haystack):
             return MatchResult(False, 'hard_negative:schenectady_style')
         if entity.entity_id == 'schenectady_ny' and _schenectady_hashtag_spam_conflict(haystack):
@@ -7395,6 +7520,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:rensselaer_roblox')
         if _rensselaer_troy_mo_conflict(haystack, author_handle):
             return MatchResult(False, 'hard_negative:rensselaer_troy_mo')
+        if _rensselaer_county_remote_conflict(haystack):
+            return MatchResult(False, 'hard_negative:rensselaer_county_remote')
         if _schenectady_style_conflict(haystack):
             return MatchResult(False, 'hard_negative:schenectady_style')
         if _schenectady_hashtag_spam_conflict(haystack):
@@ -7525,6 +7652,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:hochul_albany_statewide')
         if _hochul_albany_capitol_file_photo_conflict(haystack):
             return MatchResult(False, 'hard_negative:hochul_albany_capitol_file_photo')
+        if _hochul_albany_signature_season_conflict(haystack):
+            return MatchResult(False, 'hard_negative:hochul_albany_signature_season')
         if _delveinsight_albany_conflict(haystack):
             return MatchResult(False, 'hard_negative:delveinsight_albany')
         if _bethlehem_holy_land_conflict(haystack):
@@ -7704,6 +7833,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:hochul_albany_statewide')
             if _hochul_albany_capitol_file_photo_conflict(haystack):
                 return MatchResult(False, 'hard_negative:hochul_albany_capitol_file_photo')
+            if _hochul_albany_signature_season_conflict(haystack):
+                return MatchResult(False, 'hard_negative:hochul_albany_signature_season')
             if _albany_bandscan_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_bandscan')
             if _albany_street_cny_conflict(haystack):

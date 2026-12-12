@@ -8271,3 +8271,85 @@ def test_city_of_albany_and_tin_lint_recall() -> None:
     assert not oregon.matched
     georgia = match_post('The City of Albany GA opened a new park downtown.')
     assert not georgia.matched
+
+
+def test_us_attorney_albany_las_vegas_precision() -> None:
+    """2026-12-12 audit FP: U.S. Attorney's Offices in Albany and Las Vegas."""
+    usao = match_post(
+        "The case, which involves figures installed to lead the U.S. Attorney's "
+        'Offices in Albany and Las Vegas, involves the legality of the Trump '
+        "administration's mechanism for installing temporary top prosecutors.",
+        alt_text=(
+            "Supreme Court agrees to look at Trump's acting U.S. attorney "
+            'appointments. The Supreme Court will review cases involving '
+            'acting U.S. attorneys in New York and Nevada.'
+        ),
+    )
+    assert not usao.matched
+    assert usao.reason == 'hard_negative:albany_statehouse_metonym'
+
+    rescued = match_post(
+        "U.S. Attorney's Office in Albany announced charges against a Troy man "
+        'for wire fraud on Lark Street.'
+    )
+    assert rescued.matched
+
+
+def test_rensselaer_county_nassau_zelle_precision() -> None:
+    """2026-12-12 audit FP: Rensselaer County tag on Nassau/Manhattan scam."""
+    remote = match_post(
+        '**Developing: Manhattan man arrested in Zelle scam of 72-year-old '
+        'Nassau woman, police say**\n\n#RensselaerCountyNY #US',
+        alt_text=(
+            'Manhattan Man Arrested In Zelle Scam Of 72-Year-Old Nassau Woman, '
+            'Police Say Report in Rensselaer County, New York.'
+        ),
+    )
+    assert not remote.matched
+    assert remote.reason == 'hard_negative:rensselaer_county_remote'
+
+    local = match_post(
+        'Rensselaer County lawmakers in Troy approved the 2027 budget after a '
+        'hearing at the county office building.'
+    )
+    assert local.matched
+
+
+def test_hochul_albany_signature_season_precision() -> None:
+    """2026-12-12 audit FP: Hochul signature-season PFAS lobbying in Albany."""
+    pfas = match_post(
+        "It's signature season in #Albany! Governor Hochul has until Dec 18 "
+        "to sign two critical bills: Protect NY's drinking water from PFAS "
+        'forever chemicals.'
+    )
+    assert not pfas.matched
+    assert pfas.reason == 'hard_negative:hochul_albany_signature_season'
+
+    plaza = match_post(
+        'Hochul signed PFAS drinking-water protections after a rally at '
+        'Empire State Plaza in Albany.'
+    )
+    assert plaza.matched
+
+
+def test_madison_theatre_albany_recall() -> None:
+    """2026-12-12 audit FN: Madison Theatre Albany vandalism card."""
+    vandalism = match_post(
+        "Last week it was the local used bookstore. This week it's the local "
+        'movie theater currently being restored.',
+        alt_text=(
+            'Madison Theatre targeted in two break-ins, vandalism The damage '
+            "to the Madison's biggest screen, doors and more come amid a "
+            "restoration of Albany's neighborhood movie theater."
+        ),
+    )
+    assert vandalism.matched
+    assert vandalism.reason == 'strong_positive'
+
+    theater = match_post('Madison Theater restoration continues in Albany after weekend vandalism.')
+    assert theater.matched
+    assert theater.reason == 'strong_positive'
+
+    # Bare Madison Theatre without Albany stays out (other cities share the name).
+    bare = match_post('Madison Theatre restoration fundraiser this weekend')
+    assert not bare.matched
