@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-181 — Daily feed audit: Common Roots Brewery / Madison Theatre span / Albany for All
-- **Status:** in progress
+- **Status:** done ([#163](https://github.com/chriscarrollsmith/capital-region-feed/pull/163))
 - **Why:** 2026-12-13 audit of last-24h AppView feed (~44 posts) found no new
   matcher FPs (allowlisted / NWS / Constantino×Times Union intentional keeps;
   Cap Region TPs). Planned FN AppView slate (8) had no Cap Region floor misses
