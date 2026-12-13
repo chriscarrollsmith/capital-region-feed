@@ -538,6 +538,25 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-181 — Daily feed audit: Common Roots Brewery / Madison Theatre span / Albany for All
+- **Status:** in progress
+- **Why:** 2026-12-13 audit of last-24h AppView feed (~44 posts) found no new
+  matcher FPs (allowlisted / NWS / Constantino×Times Union intentional keeps;
+  Cap Region TPs). Planned FN AppView slate (8) had no Cap Region floor misses
+  (`#TroyNY` blocked; KALB hits were German Kalb / Bess Kalb). Exploratory
+  searches surfaced Common Roots Brewery / Big Gay Market Albany vendor cards
+  and Albany for All grant cards as `bare_albany`, plus a Madison Theatre
+  GoFundMe card where Albany and the venue sat beyond the 160-char window.
+  Folds unmerged #162 onto tip.
+- **Work:**
+  - Strong positives: Common Roots Brewery/Brewing; market at Common Roots;
+    Common Roots×Albany.
+  - Strong positive: Albany for All municipal grant program.
+  - Widen Madison Theatre×Albany co-occurrence window to 320 chars.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FNs keep; geological common-roots and bare Madison
+  Theatre stay out; eval P/R stay 1.000; unit tests cover the new cues.
+
 ### B-180 — Daily feed audit: USAO Albany+Vegas / Rensselaer Nassau wrap / Hochul PFAS; Madison Theatre
 - **Status:** done ([#162](https://github.com/chriscarrollsmith/capital-region-feed/pull/162))
 - **Why:** 2026-12-12 audit of last-24h AppView feed (~59 posts) found matcher

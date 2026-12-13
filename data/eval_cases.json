@@ -16695,5 +16695,67 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-12 counterpart: Madison Theater spelling with Albany"
+  },
+  {
+    "id": "tp-common-roots-brewery-albany",
+    "text": "My last market for the year is from noon to 4 today at Common Roots Brewery in Albany! Come out and check out what I and all the other vendors have to offer.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-13 audit FN: Common Roots Brewery in Albany vendor card was bare_albany"
+  },
+  {
+    "id": "tp-common-roots-albany-possessive",
+    "text": "All set up at Big Gay Market in Albany's Common Roots Brewery from 12-4 today!",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-13 counterpart: Albany possessive Common Roots Brewery"
+  },
+  {
+    "id": "tp-market-at-common-roots",
+    "text": "today I had my first market for a loss. Sold just four prints, so today will likely be the first and last time I do a market at Common Roots.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-13 audit FN: market at Common Roots without brewery/Albany wording"
+  },
+  {
+    "id": "tn-common-roots-geology",
+    "text": "Antarctic Mountains Share Ancient Geological Roots with Texas",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-13 counterpart: geological common roots without brewery/Albany stays out"
+  },
+  {
+    "id": "tp-madison-theatre-gofundme-span",
+    "text": "This is the theatre my buddy Jordan and his partner Dayva are restoring in Albany. Some dipshit broke in this week (twice!) and destroyed the movie screen and a $5,000 fire door. There is a GoFundMe to cover some of the losses, if you are able to give.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Donate to Help the Madison Theatre Recover from Vandalism (TWICE), organized by Dayva Weiss Hi everyone - Dayva from the Madison Theatre here.",
+    "note": "2026-12-13 audit FN: Albany in body and Madison Theatre in GoFundMe card beyond 160-char window"
+  },
+  {
+    "id": "tp-albany-for-all-grants",
+    "text": "www.timesunion.com/news/article...",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Albany moves millions to pay groups awarded money from troubled COVID-19 program The $2 million transfer is only a fraction of the millions the city may still have to pay to recipients of grants from Albany for All initiative.",
+    "note": "2026-12-13 audit FN: Albany for All municipal grant card was bare_albany"
   }
 ]
