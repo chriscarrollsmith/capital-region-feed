@@ -173,9 +173,19 @@ _STRONG_POSITIVE = re.compile(
       | \bpalace\s+(?:theatre|theater)\b[\s\S]{0,160}\balbany\b
       | \balbany\b[\s\S]{0,160}\bpalace\s+(?:theatre|theater)\b
       # Madison Theatre (Albany Pine Hills) restoration / vandalism cards often
-      # pair the venue with Albany without ", NY".
-      | madison\s+theat(?:re|er)\b[\s\S]{0,160}\balbany\b
-      | \balbany\b[\s\S]{0,160}madison\s+theat(?:re|er)\b
+      # pair the venue with Albany without ", NY". Long GoFundMe bodies can put
+      # Albany in the post text and Madison Theatre only in the card title.
+      | madison\s+theat(?:re|er)\b[\s\S]{0,320}\balbany\b
+      | \balbany\b[\s\S]{0,320}madison\s+theat(?:re|er)\b
+      # Common Roots Brewery (Albany) — Big Gay Market / vendor cards often omit
+      # ", NY". Bare "common roots" ancestry / geology stays out unless Albany
+      # or an explicit brewery / market-at cue is present.
+      | common\s+roots\s+(?:brewery|brewing)\b
+      | market\s+at\s+common\s+roots\b
+      | common\s+roots\b[\s\S]{0,80}\balbany\b
+      | \balbany\b[\s\S]{0,80}common\s+roots\b
+      # Albany for All municipal grant program — cards often omit ", NY".
+      | albany\s+for\s+all\b
       # Curtain Call Theatre (Latham) — often omits ", NY".
       | curtain\s+call\s+(?:theatre|theater)\b
       # Capital Repertory Theatre (Albany) — hashtag #CapitalRep often omits venue cues.

@@ -8350,6 +8350,65 @@ def test_madison_theatre_albany_recall() -> None:
     assert theater.matched
     assert theater.reason == 'strong_positive'
 
+    # Long body: Albany in text, Madison Theatre only in the GoFundMe card.
+    gofundme = match_post(
+        'This is the theatre my buddy Jordan and his partner Dayva are '
+        'restoring in Albany. Some dipshit broke in this week (twice!) and '
+        'destroyed the movie screen and a $5,000 fire door. There is a '
+        'GoFundMe to cover some of the losses, if you are able to give.',
+        alt_text=(
+            'Donate to Help the Madison Theatre Recover from Vandalism '
+            '(TWICE), organized by Dayva Weiss Hi everyone - Dayva from the '
+            'Madison Theatre here.'
+        ),
+    )
+    assert gofundme.matched
+    assert gofundme.reason == 'strong_positive'
+
     # Bare Madison Theatre without Albany stays out (other cities share the name).
     bare = match_post('Madison Theatre restoration fundraiser this weekend')
     assert not bare.matched
+
+
+def test_common_roots_brewery_albany_recall() -> None:
+    """2026-12-13 audit FN: Common Roots Brewery / Big Gay Market Albany cards."""
+    brewery = match_post(
+        'My last market for the year is from noon to 4 today at Common Roots '
+        'Brewery in Albany! Come out and check out what I and all the other '
+        'vendors have to offer.'
+    )
+    assert brewery.matched
+    assert brewery.reason == 'strong_positive'
+
+    possessive = match_post(
+        "All set up at Big Gay Market in Albany's Common Roots Brewery from 12-4 today!"
+    )
+    assert possessive.matched
+    assert possessive.reason == 'strong_positive'
+
+    market_at = match_post(
+        'today I had my first market for a loss. Sold just four prints, so '
+        'today will likely be the first and last time I do a market at '
+        'Common Roots.'
+    )
+    assert market_at.matched
+    assert market_at.reason == 'strong_positive'
+
+    # Geological / ancestry "common roots" without brewery or Albany stays out.
+    geology = match_post('Antarctic Mountains Share Ancient Geological Roots with Texas')
+    assert not geology.matched
+
+
+def test_albany_for_all_recall() -> None:
+    """2026-12-13 audit FN: Albany for All municipal grant cards."""
+    grants = match_post(
+        'www.timesunion.com/news/article...',
+        alt_text=(
+            'Albany moves millions to pay groups awarded money from troubled '
+            'COVID-19 program The $2 million transfer is only a fraction of '
+            'the millions the city may still have to pay to recipients of '
+            'grants from Albany for All initiative.'
+        ),
+    )
+    assert grants.matched
+    assert grants.reason == 'strong_positive'
