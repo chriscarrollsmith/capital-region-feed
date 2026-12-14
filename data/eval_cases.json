@@ -16757,5 +16757,105 @@
     "regression": true,
     "alt_text": "Albany moves millions to pay groups awarded money from troubled COVID-19 program The $2 million transfer is only a fraction of the millions the city may still have to pay to recipients of grants from Albany for All initiative.",
     "note": "2026-12-13 audit FN: Albany for All municipal grant card was bare_albany"
+  },
+  {
+    "id": "fp-newtonville-cooper-center-1214",
+    "text": "Dec 16: LGBTQIA+ Social at Cooper Center for Active Living, 345 Walnut Street, Newtonville. Second floor Activity Room #3.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-14 audit FP: Newton MA Cooper Center / Walnut Street Newtonville"
+  },
+  {
+    "id": "fp-newtonville-walnut-trivia-1214",
+    "text": "Trivia Monday at Cooper Center for Active Living, 345 Walnut Street, Newtonville. Pay when you arrive.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-14 audit FP: Newtonville MA trivia at Cooper Center"
+  },
+  {
+    "id": "tp-newtonville-colonie-avenue-1214",
+    "text": "Road work on Newtonville Avenue in Colonie near #AlbanyNY.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-14 TP counterpart: Colonie Newtonville Avenue"
+  },
+  {
+    "id": "fp-albany-hottest-controversies-campaign-finance-1214",
+    "text": "New Yorkers sour on public campaign finance. A battle over publicly funded elections may be one of Albany's hottest controversies in 2027.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-14 audit FP: Albany hottest-controversies campaign-finance statehouse metonym"
+  },
+  {
+    "id": "tp-albany-campaign-finance-common-council-1214",
+    "text": "Public campaign finance hearing at Albany Common Council chambers on Lark Street near #AlbanyNY.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-14 TP counterpart: campaign finance with Cap Region civic rescue"
+  },
+  {
+    "id": "tp-saratoga-spa-state-park-1214",
+    "text": "In 1908 the springs were taken into a state reservation, now Saratoga Spa State Park.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-14 audit FN: Saratoga Spa State Park without , NY"
+  },
+  {
+    "id": "tp-saratoga-mineral-springs-mohawk-1214",
+    "text": "Saratoga Springs, whose mineral springs the Mohawk had used long before European settlement, was by then the country's grandest spa.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-14 audit FN: Saratoga Springs mineral springs history"
+  },
+  {
+    "id": "tn-saratoga-springs-ut-mineral-springs-1214",
+    "text": "Saratoga Springs UT mineral springs spa opens near Utah Lake",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-14 TN counterpart: Utah Spa City mineral springs stays out"
+  },
+  {
+    "id": "tp-proctors-mighty-wurlitzer-1214",
+    "text": "The next act for Proctors' Mighty Wurlitzer organ, Goldie. The nearly 95-year-old instrument is getting a high-tech makeover.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-14 audit FN: Proctors Mighty Wurlitzer / organ Goldie"
+  },
+  {
+    "id": "tn-email-proctors-exam-1214",
+    "text": "Please email proctors before the exam tomorrow at 3pm",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-14 TN counterpart: academic exam proctors stay out"
   }
 ]

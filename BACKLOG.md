@@ -538,6 +538,27 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-182 — Daily feed audit: Newtonville Cooper Center / Albany campaign-finance; Spa State Park + Proctors Wurlitzer
+- **Status:** open
+- **Why:** 2026-12-14 audit of last-24h AppView feed (~38 posts) found matcher
+  FPs: Newton MA Cooper Center / Walnut Street Newtonville LGBTQ social and
+  trivia cards kept via bare `newtonville` strong positive; The Hill “Albany's
+  hottest controversies” public campaign finance / publicly funded elections
+  card kept via `albany_with_ny_context`. Planned FN AppView slate (8) surfaced
+  two Cap Region floor misses on `Saratoga Springs` (Spa State Park reservation
+  history; Saratoga Springs mineral springs / Mohawk spa lore); `#TroyNY`
+  blocked. Exploratory `Proctors` surfaced Proctors' Mighty Wurlitzer / organ
+  Goldie as a floor miss. Folds unmerged #163 onto tip.
+- **Work:**
+  - Newtonville MA gate: Cooper Center for Active Living / Walnut Street.
+  - Statehouse metonym: Albany hottest controversies / public campaign finance.
+  - Strong positives: Saratoga Spa State Park; mineral springs × Spa City;
+    Proctors Mighty Wurlitzer / organ Goldie.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Spa State Park / mineral springs / Proctors
+  Wurlitzer FNs keep; Colonie Newtonville and civic rescues keep; eval P/R
+  stay 1.000; unit tests cover the new gates.
+
 ### B-181 — Daily feed audit: Common Roots Brewery / Madison Theatre span / Albany for All
 - **Status:** done ([#163](https://github.com/chriscarrollsmith/capital-region-feed/pull/163))
 - **Why:** 2026-12-13 audit of last-24h AppView feed (~44 posts) found no new
