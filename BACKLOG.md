@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-182 — Daily feed audit: Newtonville Cooper Center / Albany campaign-finance; Spa State Park + Proctors Wurlitzer
-- **Status:** open
+- **Status:** done ([#164](https://github.com/chriscarrollsmith/capital-region-feed/pull/164))
 - **Why:** 2026-12-14 audit of last-24h AppView feed (~38 posts) found matcher
   FPs: Newton MA Cooper Center / Walnut Street Newtonville LGBTQ social and
   trivia cards kept via bare `newtonville` strong positive; The Hill “Albany's
