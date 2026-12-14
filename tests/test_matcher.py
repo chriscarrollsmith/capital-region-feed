@@ -8412,3 +8412,84 @@ def test_albany_for_all_recall() -> None:
     )
     assert grants.matched
     assert grants.reason == 'strong_positive'
+
+
+def test_newtonville_cooper_center_not_colonie() -> None:
+    """2026-12-14 audit FP: Newton MA Cooper Center / Walnut Street Newtonville."""
+    social = match_post(
+        'Dec 16: LGBTQIA+ Social, bring your lunch, invite a friend and join '
+        'the conversation! Location is Cooper Center for Active Living, '
+        '345 Walnut Street, Newtonville … second floor, Activity Room #3.'
+    )
+    assert not social.matched
+    assert social.reason == 'hard_negative:newtonville_ma'
+
+    trivia = match_post(
+        'Trivia Monday at Cooper Center for Active Living, 345 Walnut Street, '
+        'Newtonville. Pay when you arrive.'
+    )
+    assert not trivia.matched
+    assert trivia.reason == 'hard_negative:newtonville_ma'
+
+    colonie = match_post('Road work on Newtonville Avenue in Colonie near #AlbanyNY.')
+    assert colonie.matched
+
+
+def test_albany_hottest_controversies_campaign_finance_precision() -> None:
+    """2026-12-14 audit FP: Albany hottest-controversies campaign-finance metonym."""
+    finance = match_post(
+        '#vote',
+        alt_text=(
+            'New Yorkers sour on public campaign finance A battle over '
+            "publicly funded elections may be one of Albany's hottest "
+            'controversies in 2027.'
+        ),
+    )
+    assert not finance.matched
+    assert finance.reason == 'hard_negative:albany_statehouse_metonym'
+
+    rescue = match_post(
+        'Public campaign finance hearing at Albany Common Council chambers '
+        'on Lark Street near #AlbanyNY.'
+    )
+    assert rescue.matched
+
+
+def test_saratoga_spa_state_park_and_mineral_springs_recall() -> None:
+    """2026-12-14 audit FNs: Spa State Park; Saratoga Springs mineral springs."""
+    park = match_post(
+        'In 1908 the state passed laws against the pumping, and the springs '
+        'were taken into a state reservation, now Saratoga Spa State Park.'
+    )
+    assert park.matched
+    assert park.reason == 'strong_positive'
+
+    springs = match_post(
+        'Saratoga Springs, whose mineral springs the Mohawk had used long '
+        "before European settlement, was by then the country's grandest spa."
+    )
+    assert springs.matched
+    assert springs.reason == 'strong_positive'
+
+    utah = match_post('Saratoga Springs UT mineral springs spa opens near Utah Lake')
+    assert not utah.matched
+
+
+def test_proctors_mighty_wurlitzer_recall() -> None:
+    """2026-12-14 audit FN: Proctors' Mighty Wurlitzer / organ Goldie cards."""
+    organ = match_post(
+        'The nearly 95-year-old instrument is getting a high-tech makeover',
+        alt_text=(
+            "The next act for Proctors' Mighty Wurlitzer organ, Goldie "
+            'The nearly 95-year-old instrument is getting a high-tech makeover'
+        ),
+    )
+    assert organ.matched
+    assert organ.reason == 'strong_positive'
+
+    bare = match_post("Proctors' Mighty Wurlitzer restoration fundraiser")
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    academic = match_post('Please email proctors before the exam tomorrow at 3pm')
+    assert not academic.matched

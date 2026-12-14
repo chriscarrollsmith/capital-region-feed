@@ -197,6 +197,12 @@ _STRONG_POSITIVE = re.compile(
       | proctors\s+(?:theatre|theater)\b
       | \#?atproctorstheatre\b
       | @atproctorstheatre\b
+      # Proctors' Mighty Wurlitzer / organ Goldie cards often omit Theatre / ", NY".
+      | proctor['\u2019]?s?\s+(?:mighty\s+)?wurlitzer\b
+      | \bproctors\b[\s\S]{0,80}\b(?:mighty\s+)?wurlitzer\b
+      | \b(?:mighty\s+)?wurlitzer\b[\s\S]{0,80}\bproctors\b
+      | \bproctors\b[\s\S]{0,60}\borgan\s*,?\s*goldie\b
+      | organ\s*,?\s*goldie[\s\S]{0,60}\bproctors\b
       # Interstate 787 — require I-/interstate/route prefix. Bare "on 787" matches
       # medical PR ("Study on 787 Brain Tumor Patients"). Maryland "Route 787"
       # (Takoma Park / Flower Ave) is gated by _route_787_md_conflict.
@@ -444,8 +450,16 @@ _STRONG_POSITIVE = re.compile(
       | \blewisburg\b[\s\S]{0,100}saratoga\s+springs\b
       | saratoga\s+springs[\s\S]{0,100}\blewisburg\b
       # Spa-city etymology / mineral-water history is NY Saratoga Springs (not Utah).
-      | saratoga\s+springs[\s\S]{0,120}\b(?:mineral\s+waters?|soda\s+fountains?|belgian\s+springs)\b
-      | \b(?:mineral\s+waters?|soda\s+fountains?|belgian\s+springs)\b[\s\S]{0,120}saratoga\s+springs
+      | saratoga\s+springs[\s\S]{0,120}\b(?:
+            mineral\s+(?:waters?|springs?)|soda\s+fountains?|belgian\s+springs
+        )\b
+      | \b(?:
+            mineral\s+(?:waters?|springs?)|soda\s+fountains?|belgian\s+springs
+        )\b[\s\S]{0,120}saratoga\s+springs
+      # Saratoga Spa State Park cards often omit ", NY".
+      | saratoga\s+spa\s+state\s+park\b
+      | saratoga(?:\s+springs)?[\s\S]{0,80}\bspa\s+state\s+park\b
+      | \bspa\s+state\s+park\b[\s\S]{0,80}saratoga(?:\s+springs)?\b
       # Tourism / race-week phrasing often omits ", NY".
       | play\s+the\s+ponies[\s\S]{0,80}\bsaratoga\b
       | \bsaratoga\b[\s\S]{0,80}play\s+the\s+ponies
@@ -2060,7 +2074,10 @@ _NEWTONVILLE_MA = re.compile(
             austin\s+street|john\s+kerry|newton\s+turned\s+out|
             newtonville\s+books|langley\s+rd|newtonvillebooks\.com|
             newtonvillebooks(?:\.bsky\.social)?|
-            \bmassachusetts\b|\#massachusetts\b
+            \bmassachusetts\b|\#massachusetts\b|
+            # Newton MA senior center / village street (not Colonie Newtonville Ave).
+            cooper\s+center(?:\s+for\s+active\s+living)?|
+            walnut\s+street
         )
       | (?:
             \bboston\b|\bmbta\b|\#mbta\b|newton\s*,?\s*ma\b|newton\s+highlands|
@@ -2070,7 +2087,9 @@ _NEWTONVILLE_MA = re.compile(
             austin\s+street|john\s+kerry|newton\s+turned\s+out|
             newtonville\s+books|langley\s+rd|newtonvillebooks\.com|
             newtonvillebooks(?:\.bsky\.social)?|
-            \bmassachusetts\b|\#massachusetts\b
+            \bmassachusetts\b|\#massachusetts\b|
+            cooper\s+center(?:\s+for\s+active\s+living)?|
+            walnut\s+street
         )[\s\S]{0,220}newtonville
       | newtonville\s*,?\s*(?:nj|n\.j\.|new\s+jersey|ma|m\.a\.|massachusetts)\b
       # Job boards: "MA - Newtonville" / "Massachusetts - Newtonville".
@@ -2078,6 +2097,7 @@ _NEWTONVILLE_MA = re.compile(
       | \bmassachusetts\s*[-–—]\s*newtonville\b
       | newtonville\s+books\b
       | newtonvillebooks(?:\.bsky\.social)?\b
+      | cooper\s+center\s+for\s+active\s+living\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -6190,7 +6210,10 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     Senate) uses the statehouse suite without Cap Region place news, and
     "U.S. Attorney's Offices in Albany and Las Vegas" / acting US attorney
     appointment wires use Albany as the NDNY federal seat without Cap Region
-    place news.
+    place news, and "Albany's hottest controversies" / "hottest controversy
+    in Albany" cards about public campaign finance / publicly funded elections
+    use the capital as the statewide politics beat without Cap Region place
+    news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6383,7 +6406,18 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r'\bin\s+albany\b|'
         r'\boffices?\s+in\s+albany\s+and\s+las\s+vegas\b|'
         r'\bacting\s+u\.?\s*s\.?\s+attorneys?\b[\s\S]{0,160}\balbany\b|'
-        r'\balbany\b[\s\S]{0,160}\bacting\s+u\.?\s*s\.?\s+attorneys?\b',
+        r'\balbany\b[\s\S]{0,160}\bacting\s+u\.?\s*s\.?\s+attorneys?\b|'
+        # Statewide politics beat ("Albany's hottest controversies" / public
+        # campaign finance / publicly funded elections) — Cap Region civic
+        # rescues still keep.
+        r'\balbany(?:[\u2019\']s)?\s+hottest\s+controvers(?:y|ies)\b|'
+        r'\bhottest\s+controvers(?:y|ies)\s+in\s+albany\b|'
+        r'\balbany\b[\s\S]{0,160}\b(?:'
+        r'public\s+campaign\s+finance|publicly\s+funded\s+elections?'
+        r')\b|'
+        r'\b(?:'
+        r'public\s+campaign\s+finance|publicly\s+funded\s+elections?'
+        r')\b[\s\S]{0,160}\balbany\b',
         haystack,
         flags=re.IGNORECASE,
     ):
