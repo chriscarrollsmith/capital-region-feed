@@ -8493,3 +8493,53 @@ def test_proctors_mighty_wurlitzer_recall() -> None:
 
     academic = match_post('Please email proctors before the exam tomorrow at 3pm')
     assert not academic.matched
+
+
+def test_alb_uua_pirep_and_latham_gym_holiday_avenue_recall() -> None:
+    """2026-12-15 audit FNs: ALB PIREPs; Latham gym / New Loudon; Holiday Avenue."""
+    pirep_kalb = match_post(
+        'Urgent pilot report at 0021Z: ALB UUA /OV ALB010005/TM 0021/FL020/'
+        'TP BCS3/TB LGT-MOD/RM LLWS +/- 10 KTS DURD RY 19 KALB'
+    )
+    assert pirep_kalb.matched
+    assert pirep_kalb.reason == 'strong_positive'
+
+    pirep_ry = match_post(
+        'Urgent pilot report at 2324Z: ALB UUA /OV ALB010005/TM 2324/FL20/'
+        'TP CRJ9/RM +/-10KTS FINAL RY19'
+    )
+    assert pirep_ry.matched
+    assert pirep_ry.reason == 'strong_positive'
+
+    kalb_tv = match_post(
+        'KALB News at 6: Alexandria city council approved the budget tonight in Louisiana.'
+    )
+    assert not kalb_tv.matched
+
+    gym = match_post(
+        'A kickboxing gym in Latham has temporarily canceled in-person classes '
+        'after a car crashed into the side of their building Sunday.'
+    )
+    assert gym.matched
+    assert gym.reason == 'strong_positive'
+
+    loudon = match_post(
+        'Girl Flight Fitness, located on New Loudon Road, will be offering '
+        'zoom classes while the wall is repaired.'
+    )
+    assert loudon.matched
+    assert loudon.reason == 'strong_positive'
+
+    watkins = match_post(
+        'Latham & Watkins opens a fitness wellness suite for associates in Manhattan.'
+    )
+    assert not watkins.matched
+
+    holiday = match_post(
+        'Were you Seen at the 30th annual Holiday on the Avenue on Dec. 13, 2026, in Scotia?'
+    )
+    assert holiday.matched
+    assert holiday.reason == 'strong_positive'
+
+    indiana = match_post('Holiday shopping on the avenue in Griffith, Indiana tonight.')
+    assert not indiana.matched

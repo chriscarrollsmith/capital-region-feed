@@ -798,6 +798,10 @@ _STRONG_POSITIVE = re.compile(
       | (?:opens?|opened|opening)\s+(?:a\s+)?(?:full\s+)?
         (?:restaurant|cafe|shop(?:pe)?)\s+in\s+latham\b
       | (?:shop(?:pe)?|restaurant|cafe)\s+(?:now\s+)?open(?:s|ed)?\s+in\s+latham\b
+      # Gym / fitness studios in Town of Latham (New Loudon Road corridor).
+      | (?:gym|fitness|kickboxing|dojo|yoga)\s+in\s+latham\b
+      | \blatham\b[\s\S]{0,80}(?:gym|fitness|kickboxing|dojo)\b
+      | new\s+loudon\s+(?:road|rd)\b
       # Albany International Airport (ALB) — often omit ", NY"; not bare Albany.
       | albany\s+international\s+airport\b
       # MVP Arena (Albany) — venue-only posts often omit event cues / placename.
@@ -998,6 +1002,14 @@ _STRONG_POSITIVE = re.compile(
       | (?:
             \bfl\s*\d{2,3}\b | airbus | air\s+to\s+ground | \bacars\b
           )[\s\S]{0,160}(?:going\s+up\s+to|rides?\s+(?:going\s+)?(?:up\s+)?to)\s+kalb\b
+      # ZBW / IEMbot urgent PIREPs use IATA ALB + runway / ICAO KALB without "Albany".
+      # Uppercase station tokens only — not KALB-TV / surname Kalb.
+      | (?-i:\bALB\s+UUA\b)
+      | (?-i:\bALB\b)[\s\S]{0,120}(?-i:\b(?:FINAL\s+)?RY\s*19\b)
+      | (?-i:\b(?:FINAL\s+)?RY\s*19\b)[\s\S]{0,120}(?-i:\bALB\b)
+      | (?-i:\bRY\s*19\s+KALB\b)
+      | (?-i:\bKALB\b)[\s\S]{0,80}(?-i:\b(?:LLWS|UUA)\b)
+      | (?-i:\b(?:LLWS|UUA)\b)[\s\S]{0,80}(?-i:\bKALB\b)
       # I-90 visibility bridges in the City of Rensselaer often omit ", NY".
       | (?:bridge\s+over\s+)?i-?90[\s\S]{0,60}\brensselaer\b
       | \brensselaer\b[\s\S]{0,60}(?:bridge\s+over\s+)?i-?90
@@ -1059,6 +1071,8 @@ _STRONG_POSITIVE = re.compile(
       | \beufuria\b
       | black\s+paw-?rade
       | alive\s+at\s+5\s+after\s+party
+      # Village of Scotia winter stroll — cards often omit ", NY".
+      | holiday\s+on\s+the\s+avenue\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
