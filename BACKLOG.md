@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-183 — Daily feed audit: ALB UUA PIREPs / Latham gym / Holiday on the Avenue
-- **Status:** in progress
+- **Status:** done ([#165](https://github.com/chriscarrollsmith/capital-region-feed/pull/165))
 - **Why:** 2026-12-15 audit of last-24h AppView feed (~47 posts) found no new
   matcher FPs (allowlisted Times Union / NEWS10 / NWS / Cap Region TPs). Planned
   FN AppView slate (8) surfaced one Cap Region floor miss on `KALB` (ZBW
