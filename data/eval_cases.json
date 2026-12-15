@@ -16857,5 +16857,85 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-14 TN counterpart: academic exam proctors stay out"
+  },
+  {
+    "id": "tp-alb-uua-pirep-kalb-1215",
+    "text": "Urgent pilot report at 0021Z: ALB UUA /OV ALB010005/TM 0021/FL020/TP BCS3/TB LGT-MOD/RM LLWS +/- 10 KTS DURD RY 19 KALB",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-15 audit FN: ALB UUA PIREP with RY 19 KALB"
+  },
+  {
+    "id": "tp-alb-uua-pirep-ry19-1215",
+    "text": "Urgent pilot report at 2324Z: ALB UUA /OV ALB010005/TM 2324/FL20/TP CRJ9/RM +/-10KTS FINAL RY19",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-15 audit FN: ALB UUA PIREP FINAL RY19 without KALB token"
+  },
+  {
+    "id": "tn-kalb-tv-alexandria-pirep-gate-1215",
+    "text": "KALB News at 6: Alexandria city council approved the budget tonight in Louisiana.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-15 TN counterpart: KALB-TV Alexandria stays out of ALB PIREP gate"
+  },
+  {
+    "id": "tp-latham-kickboxing-gym-1215",
+    "text": "A kickboxing gym in Latham has temporarily canceled in-person classes after a car crashed into the side of their building Sunday.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-15 audit FN: kickboxing gym in Latham without , NY"
+  },
+  {
+    "id": "tp-new-loudon-road-fitness-1215",
+    "text": "Girl Flight Fitness, located on New Loudon Road, will be offering zoom classes while the wall is repaired.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-15 audit FN: New Loudon Road Latham corridor"
+  },
+  {
+    "id": "tn-latham-watkins-fitness-1215",
+    "text": "Latham & Watkins opens a fitness wellness suite for associates in Manhattan.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-15 TN counterpart: Latham & Watkins fitness suite stays out"
+  },
+  {
+    "id": "tp-holiday-on-the-avenue-scotia-1215",
+    "text": "Were you Seen at the 30th annual Holiday on the Avenue on Dec. 13, 2026, in Scotia?",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-15 audit FN: Scotia Holiday on the Avenue without , NY"
+  },
+  {
+    "id": "tn-holiday-shopping-avenue-indiana-1215",
+    "text": "Holiday shopping on the avenue in Griffith, Indiana tonight.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-15 TN counterpart: generic holiday shopping on the avenue stays out"
   }
 ]

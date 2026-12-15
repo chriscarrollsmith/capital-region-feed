@@ -538,6 +538,23 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-183 — Daily feed audit: ALB UUA PIREPs / Latham gym / Holiday on the Avenue
+- **Status:** in progress
+- **Why:** 2026-12-15 audit of last-24h AppView feed (~47 posts) found no new
+  matcher FPs (allowlisted Times Union / NEWS10 / NWS / Cap Region TPs). Planned
+  FN AppView slate (8) surfaced one Cap Region floor miss on `KALB` (ZBW
+  `ALB UUA` PIREP with RY 19 KALB); `#CapitalRegion` blocked. Exploratory
+  `ALB UUA`, `Girl Flight Fitness`, `New Loudon Road`, and `Holiday on the
+  Avenue` confirmed additional floor misses served only via allowlist. Folds
+  unmerged #164 onto tip.
+- **Work:**
+  - Strong positives: `ALB UUA` / ALB×RY19 / RY 19 KALB / KALB×LLWS|UUA PIREPs.
+  - Strong positives: gym/fitness/kickboxing in Latham; New Loudon Road.
+  - Strong positive: Holiday on the Avenue (Scotia).
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FNs keep; KALB-TV / Latham & Watkins / generic avenue
+  shopping stay out; eval P/R stay 1.000; unit tests cover the new cues.
+
 ### B-182 — Daily feed audit: Newtonville Cooper Center / Albany campaign-finance; Spa State Park + Proctors Wurlitzer
 - **Status:** done ([#164](https://github.com/chriscarrollsmith/capital-region-feed/pull/164))
 - **Why:** 2026-12-14 audit of last-24h AppView feed (~38 posts) found matcher

@@ -68,7 +68,8 @@
         "Latham restaurant",
         "Saratoga apartments",
         "Moreau Lake",
-        "Moreau Lake State Park"
+        "Moreau Lake State Park",
+        "New Loudon Road"
       ]
     },
     {
@@ -177,7 +178,8 @@
         "SPAC opening",
         "Victorian Stroll",
         "Albany and Brooklyn Shows",
-        "Big Gay Market"
+        "Big Gay Market",
+        "Holiday on the Avenue"
       ]
     },
     {
@@ -199,7 +201,8 @@
       "id": "nickname",
       "queries": [
         "KALB",
-        "peppermint pig"
+        "peppermint pig",
+        "ALB UUA"
       ]
     },
     {
@@ -225,7 +228,8 @@
         "Albany NanoTech",
         "NanoFab Reflection",
         "Albany bookshop",
-        "Anderon"
+        "Anderon",
+        "Girl Flight Fitness"
       ]
     }
   ]
