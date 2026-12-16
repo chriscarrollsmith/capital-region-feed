@@ -538,6 +538,172 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-184 — Daily feed audit: RVA Mechanicville TPKE / Capitol CDPAP; Grafton Lakes + mounted unit
+- **Status:** done ([#166](https://github.com/chriscarrollsmith/capital-region-feed/pull/166))
+- **Why:** 2026-12-16 audit of last-24h AppView feed (~60 posts) found matcher
+  FPs: Richmond VA `MECHANICVILLE TPKE` / `#rva` scanner bots kept via bare
+  `mechanicville` strong positive; statewide CDPAP / Medicaid managed-care wire
+  kept via Capitol file-photo `albany_with_ny_context`. Planned FN AppView
+  slate (8) surfaced one Cap Region floor miss on `Saratoga Springs` (police
+  mounted unit); `#Saratoga` blocked. Exploratory `Grafton Lakes` and
+  `Green Island bridge` confirmed park / bridge floor misses. Folds unmerged
+  #165 onto tip.
+- **Work:**
+  - Mechanicville RVA gate: TPKE / `#rva` / RPD / Richmond / scanner handles.
+  - Capitol file-photo Medicaid / CDPAP / Health Department statewide gate.
+  - Strong positives: Grafton Lakes State Park; Green Island bridge;
+    Saratoga Springs police mounted unit.
+  - Grow eval + fn_search log/strategies; fold #165 onto tip.
+- **Done when:** Audited FPs drop; Grafton Lakes / Green Island bridge /
+  mounted-unit FNs keep; Mechanicville NY and civic rescues keep; eval P/R
+  stay 1.000; unit tests cover the new gates.
+
+### B-183 — Daily feed audit: ALB UUA PIREPs / Latham gym / Holiday on the Avenue
+- **Status:** done ([#165](https://github.com/chriscarrollsmith/capital-region-feed/pull/165))
+- **Why:** 2026-12-15 audit of last-24h AppView feed (~47 posts) found no new
+  matcher FPs (allowlisted Times Union / NEWS10 / NWS / Cap Region TPs). Planned
+  FN AppView slate (8) surfaced one Cap Region floor miss on `KALB` (ZBW
+  `ALB UUA` PIREP with RY 19 KALB); `#CapitalRegion` blocked. Exploratory
+  `ALB UUA`, `Girl Flight Fitness`, `New Loudon Road`, and `Holiday on the
+  Avenue` confirmed additional floor misses served only via allowlist. Folds
+  unmerged #164 onto tip.
+- **Work:**
+  - Strong positives: `ALB UUA` / ALB×RY19 / RY 19 KALB / KALB×LLWS|UUA PIREPs.
+  - Strong positives: gym/fitness/kickboxing in Latham; New Loudon Road.
+  - Strong positive: Holiday on the Avenue (Scotia).
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FNs keep; KALB-TV / Latham & Watkins / generic avenue
+  shopping stay out; eval P/R stay 1.000; unit tests cover the new cues.
+
+### B-182 — Daily feed audit: Newtonville Cooper Center / Albany campaign-finance; Spa State Park + Proctors Wurlitzer
+- **Status:** done ([#164](https://github.com/chriscarrollsmith/capital-region-feed/pull/164))
+- **Why:** 2026-12-14 audit of last-24h AppView feed (~38 posts) found matcher
+  FPs: Newton MA Cooper Center / Walnut Street Newtonville LGBTQ social and
+  trivia cards kept via bare `newtonville` strong positive; The Hill “Albany's
+  hottest controversies” public campaign finance / publicly funded elections
+  card kept via `albany_with_ny_context`. Planned FN AppView slate (8) surfaced
+  two Cap Region floor misses on `Saratoga Springs` (Spa State Park reservation
+  history; Saratoga Springs mineral springs / Mohawk spa lore); `#TroyNY`
+  blocked. Exploratory `Proctors` surfaced Proctors' Mighty Wurlitzer / organ
+  Goldie as a floor miss. Folds unmerged #163 onto tip.
+- **Work:**
+  - Newtonville MA gate: Cooper Center for Active Living / Walnut Street.
+  - Statehouse metonym: Albany hottest controversies / public campaign finance.
+  - Strong positives: Saratoga Spa State Park; mineral springs × Spa City;
+    Proctors Mighty Wurlitzer / organ Goldie.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Spa State Park / mineral springs / Proctors
+  Wurlitzer FNs keep; Colonie Newtonville and civic rescues keep; eval P/R
+  stay 1.000; unit tests cover the new gates.
+
+### B-181 — Daily feed audit: Common Roots Brewery / Madison Theatre span / Albany for All
+- **Status:** done ([#163](https://github.com/chriscarrollsmith/capital-region-feed/pull/163))
+- **Why:** 2026-12-13 audit of last-24h AppView feed (~44 posts) found no new
+  matcher FPs (allowlisted / NWS / Constantino×Times Union intentional keeps;
+  Cap Region TPs). Planned FN AppView slate (8) had no Cap Region floor misses
+  (`#TroyNY` blocked; KALB hits were German Kalb / Bess Kalb). Exploratory
+  searches surfaced Common Roots Brewery / Big Gay Market Albany vendor cards
+  and Albany for All grant cards as `bare_albany`, plus a Madison Theatre
+  GoFundMe card where Albany and the venue sat beyond the 160-char window.
+  Folds unmerged #162 onto tip.
+- **Work:**
+  - Strong positives: Common Roots Brewery/Brewing; market at Common Roots;
+    Common Roots×Albany.
+  - Strong positive: Albany for All municipal grant program.
+  - Widen Madison Theatre×Albany co-occurrence window to 320 chars.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FNs keep; geological common-roots and bare Madison
+  Theatre stay out; eval P/R stay 1.000; unit tests cover the new cues.
+
+### B-180 — Daily feed audit: USAO Albany+Vegas / Rensselaer Nassau wrap / Hochul PFAS; Madison Theatre
+- **Status:** done ([#162](https://github.com/chriscarrollsmith/capital-region-feed/pull/162))
+- **Why:** 2026-12-12 audit of last-24h AppView feed (~59 posts) found matcher
+  FPs: CBS Sacramento “U.S. Attorney's Offices in Albany and Las Vegas” acting
+  US attorney wire; EventMonitor `#RensselaerCountyNY` wrap of Nassau/Manhattan
+  Zelle scam; Riverkeeper Hochul “signature season in #Albany” PFAS lobbying.
+  Planned FN AppView slate (8) had no Cap Region floor misses (`#Saratoga`
+  blocked); exploratory `Madison Theater` surfaced Albany Pine Hills Madison
+  Theatre vandalism as `bare_albany`. Folds unmerged #161 onto tip.
+- **Work:**
+  - Statehouse metonym: U.S. Attorney's Offices in Albany (+ Las Vegas / acting).
+  - Rensselaer County remote Nassau/Manhattan crime gate.
+  - Hochul×Albany signature-season / PFAS statewide bill-signing gate.
+  - Strong positive: Madison Theatre/Theater × Albany.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Madison Theatre FN keeps; civic rescues keep;
+  eval P/R stay 1.000; unit tests cover the new gates.
+
+### B-179 — Daily feed audit: Albany & Suffolk SEO / Albany office metonym; City of Albany + Tin & Lint
+- **Status:** done ([#161](https://github.com/chriscarrollsmith/capital-region-feed/pull/161))
+- **Why:** 2026-12-11 audit of last-24h AppView feed (~60 posts) found matcher
+  FPs: Long Island elder-law “Albany & Suffolk” SEO kept via `#AlbanyNY`;
+  legislator “our Albany office” + Equal Rights Amendment statehouse metonym.
+  Planned FN AppView slate (8) surfaced Tin and Lint / American Pie lore as
+  `ambiguous_no_context:saratoga springs` (`#TroyNY` blocked); exploratory
+  `City of Albany` / `Tin and Lint` / `Tin & Lint` confirmed municipal overtime
+  bare_albany and the same Tin & Lint miss. Folds unmerged #160 onto tip.
+- **Work:**
+  - Hard-negative: Albany & Suffolk dual-market SEO (blocks `#AlbanyNY`).
+  - Statehouse metonym: our/my/the Albany office + ERA / NYS / Assembly.
+  - Strong positives: City of Albany; Tin & Lint / Tin and Lint.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; City of Albany / Tin & Lint FNs keep;
+  civic rescues keep; Oregon/GA City of Albany stay dropped; eval P/R stay
+  1.000; unit tests cover the new gates.
+
+### B-178 — Daily feed audit: pressure-Albany / Court of Appeals / Capitol file photo; Albany Symphony
+- **Status:** done ([#160](https://github.com/chriscarrollsmith/capital-region-feed/pull/160))
+- **Why:** 2026-12-10 audit of last-24h AppView feed (~50 posts) found matcher
+  FPs: Mamdani “pressure Albany” tax lobbying; Albany-based Court of Appeals
+  Buffalo liability wire; Hochul×State Capitol file photo on statewide
+  pharmacy/PBM bill. Planned FN AppView slate (8) had no Cap Region floor
+  misses (`#Saratoga` blocked); exploratory `Albany Symphony` /
+  `Albany and Brooklyn Shows` surfaced soft-prior bare_albany keeps. Folds
+  unmerged #159 onto tip.
+- **Work:**
+  - Statehouse metonym: pressure Albany; Albany-based Court of Appeals.
+  - Hochul×Capitol file-photo statewide pharmacy bill gate.
+  - Strong positives: Albany Symphony; Albany and Brooklyn Shows.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Albany Symphony / dual-city tour FNs keep;
+  civic rescues keep; eval P/R stay 1.000; unit tests cover the new gates.
+
+### B-177 — Daily feed audit: agenda-in-Albany poll metonym; Golden Leaf Books
+- **Status:** done ([#159](https://github.com/chriscarrollsmith/capital-region-feed/pull/159))
+- **Why:** 2026-12-09 audit of last-24h AppView feed (~68 posts) found matcher
+  FP: Siena statewide poll “on the agenda in Albany” kept via
+  `albany_with_ny_context`. Planned FN AppView slate (8) had no Cap Region
+  floor misses (`#Saratoga` blocked); exploratory `Golden Leaf Books`
+  surfaced Waterford indie-bookstore rescue event that was
+  `ambiguous_no_context:waterford` (served via soft prior). Folds unmerged
+  #158 onto tip.
+- **Work:**
+  - Statehouse metonym: agenda in Albany / on the agenda in Albany.
+  - Strong positive: Golden Leaf Books.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FP drops; Golden Leaf Books FN keeps; plaza rescue /
+  bare Waterford counterparts keep; eval P/R stay 1.000; unit tests cover
+  the new gates.
+
+### B-176 — Daily feed audit: Watervliet MI I-94 / Albany updates / bridge wire; Putnam Place + Anderon
+- **Status:** done ([#158](https://github.com/chriscarrollsmith/capital-region-feed/pull/158))
+- **Why:** 2026-12-08 audit of last-24h AppView feed (~73 posts) found matcher
+  FPs: MDOT `I-94 @ Watervliet RA` traffic cams (Michigan lon / rest area);
+  statewide lobbyist “provide Albany updates”; `Albany, Buffalo, Rochester,
+  Syracuse` deficit city-list + Hochul; Albany dateline statewide bridge
+  conditions. Planned FN AppView slate (8) had no Cap Region floor misses
+  (`#TroyNY` blocked); exploratory `Putnam Place` / `Anderon` surfaced Spa
+  City venue and Albany quantum-foundry floor misses.
+- **Work:**
+  - Watervliet MI: I-94 / RA / western longitude / mitrafficcams handle.
+  - Statehouse metonym: Albany updates; Albany-Buffalo-Rochester city lists.
+  - Wire: Albany dateline statewide bridge rankings.
+  - Strong positives: Putnam Place + Saratoga; bare Anderon.
+  - Grow eval + fn_search log/strategies.
+- **Done when:** Audited FPs drop; Putnam Place / Anderon FNs keep; Watervliet
+  NY / Albany civic counterparts keep; eval P/R stay 1.000; unit tests cover
+  the new gates.
+
 ### B-175 — Daily feed audit: Albany,NYPD / Stillwater Webb fire tower; Troy Victorian Stroll
 - **Status:** done ([#157](https://github.com/chriscarrollsmith/capital-region-feed/pull/157))
 - **Why:** 2026-12-07 audit of last-24h AppView feed (~44 posts) found matcher
