@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-184 — Daily feed audit: RVA Mechanicville TPKE / Capitol CDPAP; Grafton Lakes + mounted unit
-- **Status:** in progress
+- **Status:** done ([#166](https://github.com/chriscarrollsmith/capital-region-feed/pull/166))
 - **Why:** 2026-12-16 audit of last-24h AppView feed (~60 posts) found matcher
   FPs: Richmond VA `MECHANICVILLE TPKE` / `#rva` scanner bots kept via bare
   `mechanicville` strong positive; statewide CDPAP / Medicaid managed-care wire
