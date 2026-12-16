@@ -8543,3 +8543,62 @@ def test_alb_uua_pirep_and_latham_gym_holiday_avenue_recall() -> None:
 
     indiana = match_post('Holiday shopping on the avenue in Griffith, Indiana tonight.')
     assert not indiana.matched
+
+
+def test_mechanicville_rva_and_capitol_medicaid_precision() -> None:
+    """2026-12-16 audit FPs: RVA Mechanicville TPKE; Capitol file-photo CDPAP."""
+    rva = match_post(
+        '12/15/2026 13:21  / RPD  Precinct 1  794  / ASSIST - OTHER AGENCY OR '
+        'CALLER , CITIZEN  - 1300-BLK MECHANICVILLE TPKE  Dispatched   #rva',
+        author_handle='rva-active-calls.bsky.social',
+    )
+    assert not rva.matched
+    assert rva.reason == 'hard_negative:mechanicville_rva'
+
+    local = match_post('Fire on Main Street in Mechanicville, NY this morning')
+    assert local.matched
+    assert local.reason == 'strong_positive'
+
+    bare = match_post('Lunch in Mechanicville today')
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    cdpap = match_post(
+        'New York Appeals Court Strikes Down State’s CDPAP Payment Change\n\n'
+        'File photo: The New York State Capitol in Albany, 2019. A New York '
+        'appeals court has struck down a 2024 state Health Department change '
+        'to how Medicaid managed care plans pay the fiscal intermediaries.'
+    )
+    assert not cdpap.matched
+    assert cdpap.reason == 'hard_negative:albany_capitol_file_photo_medicaid'
+
+    rescued = match_post(
+        'CDPAP advocates meet Albany Common Council about local fiscal '
+        'intermediaries near Lark Street.'
+    )
+    assert rescued.matched
+
+
+def test_grafton_lakes_green_island_bridge_mounted_unit_recall() -> None:
+    """2026-12-16 audit FNs: Grafton Lakes; Green Island bridge; mounted unit."""
+    grafton = match_post('Moon Giant // Grafton Lakes State Park')
+    assert grafton.matched
+    assert grafton.reason == 'strong_positive'
+
+    grafton_short = match_post('Hiking Grafton Lakes this weekend with the kids')
+    assert grafton_short.matched
+    assert grafton_short.reason == 'strong_positive'
+
+    green = match_post(
+        'a warm grey day sea smoke on the river',
+        alt_text='Hudson River at Green Island bridge 12/15/26',
+    )
+    assert green.matched
+    assert green.reason == 'strong_positive'
+
+    mounted = match_post(
+        'Saratoga Springs is ending its police mounted unit after 26 years. '
+        'Meet the horses who served. #SaratogaSprings #PoliceHorses'
+    )
+    assert mounted.matched
+    assert mounted.reason == 'strong_positive'

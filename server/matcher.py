@@ -512,6 +512,9 @@ _STRONG_POSITIVE = re.compile(
       | wildplay\s+thacher
       # Moreau Lake State Park (Saratoga County) photo cards often omit ", NY".
       | moreau\s+lake(?:\s+state\s+park)?\b
+      # Grafton Lakes State Park (Rensselaer County) photo cards often omit ", NY".
+      # Prefer the park name so Grafton County NH / Grafton MA stay out.
+      | grafton\s+lakes(?:\s+state\s+park)?\b
       # Revolutionary War anniversary / tourism often omits ", NY".
       | \#saratoga250\b
       | \bburgoyne\b[\s\S]{0,120}\bsaratoga\b
@@ -1073,6 +1076,11 @@ _STRONG_POSITIVE = re.compile(
       | alive\s+at\s+5\s+after\s+party
       # Village of Scotia winter stroll — cards often omit ", NY".
       | holiday\s+on\s+the\s+avenue\b
+      # Green Island Bridge photo alt / captions often omit ", NY".
+      | green\s+island\s+bridge\b
+      # Spa City police mounted-unit civic cards often omit ", NY".
+      | (?:police\s+)?mounted\s+unit[\s\S]{0,80}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?\b[\s\S]{0,80}(?:police\s+)?mounted\s+unit\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -2980,6 +2988,22 @@ _WATERVLIET_MI = re.compile(
       | watervliet[\s\S]{0,60}i-?\s*94
       | watervliet\s+ra\b
       | watervliet[\s\S]{0,120}-8[4-7]\.\d
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+# Richmond VA Mechanicville Turnpike scanner bots — not Mechanicville NY.
+_MECHANICVILLE_RVA = re.compile(
+    r"""
+    (?:
+        mechanicville\s+(?:tpke|turnpike)\b
+      | \#rva\b[\s\S]{0,160}mechanicville
+      | mechanicville[\s\S]{0,160}\#rva\b
+      | \brpd\b[\s\S]{0,120}mechanicville
+      | mechanicville[\s\S]{0,120}\brpd\b
+      | \brichmond\b[\s\S]{0,160}mechanicville
+      | mechanicville[\s\S]{0,160}\brichmond\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -4987,6 +5011,26 @@ def _watervliet_mi_conflict(haystack: str, author_handle: str | None = None) -> 
     return True
 
 
+def _mechanicville_rva_conflict(haystack: str, author_handle: str | None = None) -> bool:
+    """True when Mechanicville refers to Richmond VA's turnpike, not the NY city."""
+    if not re.search(r'\bmechanicville\b', haystack, flags=re.IGNORECASE):
+        return False
+    handle = (author_handle or '').strip().lower()
+    # Richmond scanner bots often stamp #rva / RPD without spelling Richmond.
+    handle_hit = bool(re.search(r'\brva[-_]|richmond|rpd[-_]', handle))
+    if not (_MECHANICVILLE_RVA.search(haystack) or handle_hit):
+        return False
+    if re.search(
+        r'mechanicville\s*,?\s*(?:ny|n\.y\.|new\s+york)\b|\#mechanicvilleny\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if _ny_capital_region_context(haystack):
+        return False
+    return True
+
+
 def _loudonville_oh_conflict(haystack: str, author_handle: str | None = None) -> bool:
     """True when Loudonville refers to Ohio, not the hamlet near Albany."""
     if not re.search(r'\bloudonville\b', haystack, flags=re.IGNORECASE):
@@ -6441,6 +6485,48 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     return True
 
 
+def _albany_capitol_file_photo_stock_caption(haystack: str) -> bool:
+    """True when Albany appears only via a State Capitol stock / file photo caption."""
+    return bool(
+        re.search(
+            r"""
+            (?:
+                file\s+photo[\s\S]{0,160}(?:new\s+york\s+)?state\s+capitol[\s\S]{0,60}\balbany\b
+              | (?:new\s+york\s+)?state\s+capitol\s*,\s*albany\b
+              | (?:new\s+york\s+)?state\s+capitol\s+in\s+albany\b
+            )
+            """,
+            haystack,
+            flags=re.IGNORECASE | re.VERBOSE,
+        )
+    )
+
+
+def _albany_capitol_file_photo_local_rescue(haystack: str) -> bool:
+    """True when Cap Region civic anchors rescue a Capitol file-photo wire."""
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+        return True
+    return bool(
+        re.search(
+            r"""
+            (?:
+                albany\s+common\s+council\b
+              | albany['\u2019]?s\s+common\s+council\b
+              | common\s+council[\s\S]{0,80}\balbany\b
+              | \balbany\b[\s\S]{0,80}common\s+council\b
+              | albany\s+mayor\b
+              | city\s+of\s+albany\b
+              | \#albanyny\b
+              | \#albany_ny\b
+              | albany\s+county\b
+            )
+            """,
+            haystack,
+            flags=re.IGNORECASE | re.VERBOSE,
+        )
+    )
+
+
 def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
     """True when Hochul×Albany is only a State Capitol file photo on a statewide bill.
 
@@ -6454,16 +6540,7 @@ def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
         return False
     if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
         return False
-    if not re.search(
-        r"""
-        (?:
-            file\s+photo[\s\S]{0,160}(?:new\s+york\s+)?state\s+capitol[\s\S]{0,60}\balbany\b
-          | (?:new\s+york\s+)?state\s+capitol\s*,\s*albany\b
-        )
-        """,
-        haystack,
-        flags=re.IGNORECASE | re.VERBOSE,
-    ):
+    if not _albany_capitol_file_photo_stock_caption(haystack):
         return False
     if not re.search(
         r"""
@@ -6482,28 +6559,37 @@ def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
         flags=re.IGNORECASE | re.VERBOSE,
     ):
         return False
-    # Wire-local civic anchors (plaza / Lark / MVP / …) — not State Capitol.
-    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+    return not _albany_capitol_file_photo_local_rescue(haystack)
+
+
+def _albany_capitol_file_photo_medicaid_conflict(haystack: str) -> bool:
+    """True when Albany is only a Capitol file photo on a statewide Medicaid wire.
+
+    CDPAP / managed-care / Health Department payment cards caption
+    ``File photo: The New York State Capitol in Albany`` without Cap Region
+    place news. ``albany_with_ny_context`` otherwise keeps via New York +
+    Capitol. Plaza / Common Council / wire-local rescues still keep.
+    """
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
         return False
-    if re.search(
+    if not _albany_capitol_file_photo_stock_caption(haystack):
+        return False
+    if not re.search(
         r"""
         (?:
-            albany\s+common\s+council\b
-          | albany['\u2019]?s\s+common\s+council\b
-          | common\s+council[\s\S]{0,80}\balbany\b
-          | \balbany\b[\s\S]{0,80}common\s+council\b
-          | albany\s+mayor\b
-          | city\s+of\s+albany\b
-          | \#albanyny\b
-          | \#albany_ny\b
-          | albany\s+county\b
+            \bcdpap\b
+          | consumer\s+directed\s+personal\s+assistance
+          | \bmedicaid\b
+          | health\s+department
+          | managed\s+care
+          | fiscal\s+intermediaries?
         )
         """,
         haystack,
         flags=re.IGNORECASE | re.VERBOSE,
     ):
         return False
-    return True
+    return not _albany_capitol_file_photo_local_rescue(haystack)
 
 
 def _hochul_albany_signature_season_conflict(haystack: str) -> bool:
@@ -7550,6 +7636,10 @@ def _propose_candidate(
             return MatchResult(False, 'entity_other:albany_county_wy')
         if entity.entity_id == 'watervliet_ny' and _watervliet_mi_conflict(haystack, author_handle):
             return MatchResult(False, 'entity_other:watervliet_mi')
+        if entity.entity_id == 'mechanicville_ny' and _mechanicville_rva_conflict(
+            haystack, author_handle
+        ):
+            return MatchResult(False, 'hard_negative:mechanicville_rva')
         if entity.entity_id == 'rensselaer_county_ny' and _rensselaer_roblox_conflict(haystack):
             return MatchResult(False, 'hard_negative:rensselaer_roblox')
         if entity.entity_id == 'rensselaer_county_ny' and _rensselaer_troy_mo_conflict(
@@ -7574,6 +7664,8 @@ def _propose_candidate(
             return MatchResult(False, 'entity_other:albany_county_wy')
         if _watervliet_mi_conflict(haystack, author_handle):
             return MatchResult(False, 'entity_other:watervliet_mi')
+        if _mechanicville_rva_conflict(haystack, author_handle):
+            return MatchResult(False, 'hard_negative:mechanicville_rva')
         if _rensselaer_roblox_conflict(haystack):
             return MatchResult(False, 'hard_negative:rensselaer_roblox')
         if _rensselaer_troy_mo_conflict(haystack, author_handle):
@@ -7710,6 +7802,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:hochul_albany_statewide')
         if _hochul_albany_capitol_file_photo_conflict(haystack):
             return MatchResult(False, 'hard_negative:hochul_albany_capitol_file_photo')
+        if _albany_capitol_file_photo_medicaid_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_capitol_file_photo_medicaid')
         if _hochul_albany_signature_season_conflict(haystack):
             return MatchResult(False, 'hard_negative:hochul_albany_signature_season')
         if _delveinsight_albany_conflict(haystack):
@@ -7891,6 +7985,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:hochul_albany_statewide')
             if _hochul_albany_capitol_file_photo_conflict(haystack):
                 return MatchResult(False, 'hard_negative:hochul_albany_capitol_file_photo')
+            if _albany_capitol_file_photo_medicaid_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_capitol_file_photo_medicaid')
             if _hochul_albany_signature_season_conflict(haystack):
                 return MatchResult(False, 'hard_negative:hochul_albany_signature_season')
             if _albany_bandscan_conflict(haystack):
