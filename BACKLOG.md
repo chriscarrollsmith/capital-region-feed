@@ -538,6 +538,26 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-184 — Daily feed audit: RVA Mechanicville TPKE / Capitol CDPAP; Grafton Lakes + mounted unit
+- **Status:** in progress
+- **Why:** 2026-12-16 audit of last-24h AppView feed (~60 posts) found matcher
+  FPs: Richmond VA `MECHANICVILLE TPKE` / `#rva` scanner bots kept via bare
+  `mechanicville` strong positive; statewide CDPAP / Medicaid managed-care wire
+  kept via Capitol file-photo `albany_with_ny_context`. Planned FN AppView
+  slate (8) surfaced one Cap Region floor miss on `Saratoga Springs` (police
+  mounted unit); `#Saratoga` blocked. Exploratory `Grafton Lakes` and
+  `Green Island bridge` confirmed park / bridge floor misses. Folds unmerged
+  #165 onto tip.
+- **Work:**
+  - Mechanicville RVA gate: TPKE / `#rva` / RPD / Richmond / scanner handles.
+  - Capitol file-photo Medicaid / CDPAP / Health Department statewide gate.
+  - Strong positives: Grafton Lakes State Park; Green Island bridge;
+    Saratoga Springs police mounted unit.
+  - Grow eval + fn_search log/strategies; fold #165 onto tip.
+- **Done when:** Audited FPs drop; Grafton Lakes / Green Island bridge /
+  mounted-unit FNs keep; Mechanicville NY and civic rescues keep; eval P/R
+  stay 1.000; unit tests cover the new gates.
+
 ### B-183 — Daily feed audit: ALB UUA PIREPs / Latham gym / Holiday on the Avenue
 - **Status:** done ([#165](https://github.com/chriscarrollsmith/capital-region-feed/pull/165))
 - **Why:** 2026-12-15 audit of last-24h AppView feed (~47 posts) found no new

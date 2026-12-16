@@ -16937,5 +16937,77 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-15 TN counterpart: generic holiday shopping on the avenue stays out"
+  },
+  {
+    "id": "fp-mechanicville-rva-tpke-1216",
+    "text": "12/15/2026 13:21  / RPD  Precinct 1  794  / ASSIST - OTHER AGENCY OR CALLER , CITIZEN  - 1300-BLK MECHANICVILLE TPKE  Dispatched   #rva",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "rva-active-calls.bsky.social",
+    "note": "2026-12-16 audit FP: Richmond VA Mechanicville Turnpike scanner"
+  },
+  {
+    "id": "tp-mechanicville-ny-fire-1216",
+    "text": "Fire on Main Street in Mechanicville, NY this morning",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-16 TP counterpart: Mechanicville NY keeps"
+  },
+  {
+    "id": "fp-albany-capitol-file-photo-cdpap-1216",
+    "text": "New York Appeals Court Strikes Down State’s CDPAP Payment Change\n\nFile photo: The New York State Capitol in Albany, 2019. A New York appeals court has struck down a 2024 state Health Department change to how Medicaid managed care plans pay the fiscal intermediaries.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-16 audit FP: statewide CDPAP wire with Capitol file photo"
+  },
+  {
+    "id": "tp-cdpap-common-council-rescue-1216",
+    "text": "CDPAP advocates meet Albany Common Council about local fiscal intermediaries near Lark Street.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-16 TP counterpart: CDPAP + Common Council / Lark Street rescue"
+  },
+  {
+    "id": "tp-grafton-lakes-state-park-1216",
+    "text": "Moon Giant // Grafton Lakes State Park",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-16 audit FN: Grafton Lakes State Park photo card"
+  },
+  {
+    "id": "tp-green-island-bridge-alt-1216",
+    "text": "a warm grey day sea smoke on the river",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Hudson River at Green Island bridge 12/15/26",
+    "note": "2026-12-16 audit FN: Green Island bridge alt text"
+  },
+  {
+    "id": "tp-saratoga-police-mounted-unit-1216",
+    "text": "Saratoga Springs is ending its police mounted unit after 26 years. Meet the horses who served. #SaratogaSprings #PoliceHorses",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-16 audit FN: Spa City police mounted unit without , NY"
   }
 ]
