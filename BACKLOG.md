@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-185 — Daily feed audit: Oregon South Albany basketball / Capitol suicide veto / bills in Albany
-- **Status:** in progress
+- **Status:** done ([#167](https://github.com/chriscarrollsmith/capital-region-feed/pull/167))
 - **Why:** 2026-12-17 audit of last-24h AppView feed (~71 posts) found matcher
   FPs: Oregon Democrat-Herald `South Albany girl's basketball` / RedHawks via
   bare `south albany` strong; statewide rural suicide-prevention veto wire via
