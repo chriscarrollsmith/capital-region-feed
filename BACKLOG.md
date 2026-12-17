@@ -538,6 +538,23 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-185 — Daily feed audit: Oregon South Albany basketball / Capitol suicide veto / bills in Albany
+- **Status:** in progress
+- **Why:** 2026-12-17 audit of last-24h AppView feed (~71 posts) found matcher
+  FPs: Oregon Democrat-Herald `South Albany girl's basketball` / RedHawks via
+  bare `south albany` strong; statewide rural suicide-prevention veto wire via
+  Capitol file photo + Hochul; ArchPaper `AI transparency bills in Albany`
+  capital-lobbying metonym via `albany_with_ny_context`. Planned FN AppView
+  slate (8) found no Cap Region floor misses (`SPAC` 403; `#CapitalRegion` /
+  `#TroyNY` blocked). Folds unmerged #166 onto tip.
+- **Work:**
+  - Widen Oregon South Albany gate for windowed RedHawks / girls basketball.
+  - Extend Hochul×Capitol file-photo topics for suicide prevention / veto.
+  - Statehouse metonym for `bills in Albany`.
+  - Grow eval + fn_search log; fold #166 onto tip.
+- **Done when:** Audited FPs drop; South Albany airport / plaza / Common Council
+  rescues keep; eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-184 — Daily feed audit: RVA Mechanicville TPKE / Capitol CDPAP; Grafton Lakes + mounted unit
 - **Status:** done ([#166](https://github.com/chriscarrollsmith/capital-region-feed/pull/166))
 - **Why:** 2026-12-16 audit of last-24h AppView feed (~60 posts) found matcher

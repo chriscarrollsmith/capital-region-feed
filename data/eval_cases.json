@@ -17009,5 +17009,75 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-16 audit FN: Spa City police mounted unit without , NY"
+  },
+  {
+    "id": "fp-oregon-south-albany-girls-basketball-1217",
+    "text": "After three straight state semifinal appearances, these young and inexperienced RedHawks are building a new foundation.\n\nAfter successful four-year run, South Albany girl's basketball begins a new era",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-17 audit FP: Oregon Democrat-Herald South Albany girl's basketball / RedHawks via bare south albany strong"
+  },
+  {
+    "id": "fp-oregon-south-albany-girls-basketball-short-1217",
+    "text": "South Albany girl's basketball begins a new era",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-17 audit FP: bare Oregon South Albany girls basketball without High School token"
+  },
+  {
+    "id": "tp-south-albany-airport-construction-1217",
+    "text": "Construction starts in South Albany near the airport.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-17 audit TP counterpart: Cap Region South Albany airport corridor keeps"
+  },
+  {
+    "id": "fp-capitol-file-photo-suicide-prevention-1217",
+    "text": "New York Lawmakers Seek Rural Suicide Prevention Council in Budget After Veto\n\nFile photo: New York State Capitol in Albany, 2009. Matt H. Wade / Wikimedia Commons, CC BY 3.0 (cropped). New York lawmakers said Wednesday that Gov. Kathy Hochul vetoed a bill to create a Rural Suicide Prevention Council after both houses passed it unanimously.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-17 audit FP: statewide suicide-prevention veto wire via Capitol file photo + Hochul"
+  },
+  {
+    "id": "tp-suicide-prevention-plaza-rescue-1217",
+    "text": "Hochul discussed rural suicide prevention with Albany Common Council at Empire State Plaza.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-17 audit TP counterpart: Capitol suicide-prevention copy with plaza / Common Council rescue"
+  },
+  {
+    "id": "fp-bills-in-albany-ai-transparency-1217",
+    "text": "Architectural Workers United is advocating for new AI transparency bills in Albany\n\nAWU is advocating four new AI transparency bills with SAG-AFTRA, AIGA NY. Coalition for AI & Creative Labor at The New School sent a letter to Governor Kathy Hochul.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-17 audit FP: statewide AI transparency bills in Albany capital-lobbying metonym"
+  },
+  {
+    "id": "tp-bills-in-albany-common-council-rescue-1217",
+    "text": "Transparency bills in Albany Common Council get a Lark Street hearing next week.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-17 audit TP counterpart: bills in Albany with Common Council / Lark Street rescue"
   }
 ]
