@@ -1341,6 +1341,11 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       # Oregon HS nicknames / dual-school cards omit "High School" and Oregon.
       | south\s+albany\s+redhawks\b
       | west\s+albany\s+bulldogs\b
+      # Democrat-Herald cards separate "South Albany girl's basketball" from "RedHawks".
+      | south\s+albany\b[\s\S]{0,220}redhawks\b
+      | redhawks\b[\s\S]{0,220}south\s+albany\b
+      | south\s+albany\b[\s\S]{0,160}(?:girl['\u2019]?s|girls'?)\s+basketball\b
+      | (?:girl['\u2019]?s|girls'?)\s+basketball\b[\s\S]{0,160}south\s+albany\b
       | south\s+albany\b[\s\S]{0,160}west\s+albany\b
       | west\s+albany\b[\s\S]{0,160}south\s+albany\b
       | (?:south|west)\s+albany\b[\s\S]{0,200}(?:
@@ -3698,6 +3703,11 @@ _HARD_NEGATIVE = re.compile(
       # Oregon HS nicknames / dual-school cards omit "High School" and Oregon.
       | south\s+albany\s+redhawks\b
       | west\s+albany\s+bulldogs\b
+      # Democrat-Herald cards separate "South Albany girl's basketball" from "RedHawks".
+      | south\s+albany\b[\s\S]{0,220}redhawks\b
+      | redhawks\b[\s\S]{0,220}south\s+albany\b
+      | south\s+albany\b[\s\S]{0,160}(?:girl['\u2019]?s|girls'?)\s+basketball\b
+      | (?:girl['\u2019]?s|girls'?)\s+basketball\b[\s\S]{0,160}south\s+albany\b
       | south\s+albany\b[\s\S]{0,160}west\s+albany\b
       | west\s+albany\b[\s\S]{0,160}south\s+albany\b
       | (?:south|west)\s+albany\b[\s\S]{0,200}(?:
@@ -6271,7 +6281,9 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     place news, and "Albany's hottest controversies" / "hottest controversy
     in Albany" cards about public campaign finance / publicly funded elections
     use the capital as the statewide politics beat without Cap Region place
-    news.
+    news, and "bills in Albany" / "bill in Albany" capital-lobbying destination
+    copy (AI transparency / creative-labor coalitions writing Hochul) uses the
+    legislature without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6475,7 +6487,9 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r')\b|'
         r'\b(?:'
         r'public\s+campaign\s+finance|publicly\s+funded\s+elections?'
-        r')\b[\s\S]{0,160}\balbany\b',
+        r')\b[\s\S]{0,160}\balbany\b|'
+        # Capital-lobbying destination ("AI transparency bills in Albany").
+        r'\bbills?\s+in\s+albany\b',
         haystack,
         flags=re.IGNORECASE,
     ):
@@ -6530,7 +6544,8 @@ def _albany_capitol_file_photo_local_rescue(haystack: str) -> bool:
 def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
     """True when Hochul×Albany is only a State Capitol file photo on a statewide bill.
 
-    Pharmacy / PBM / "push Hochul to sign bill" wires caption
+    Pharmacy / PBM / "push Hochul to sign bill" wires and rural suicide-
+    prevention / post-veto budget cards caption
     ``File photo: New York State Capitol, Albany`` without Cap Region place
     news. The bare ``hochul … albany`` strong cue otherwise keeps. Plaza /
     Common Council / wire-local rescues still keep — do not treat the Capitol
@@ -6553,6 +6568,9 @@ def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
           | sign\s+bill
           | waiting\s+on\s+gov(?:ernor)?\b
           | patient\s+access\s+to\s+pharmacy
+          | suicide\s+prevention
+          | rural\s+suicide
+          | vetoed\s+a\s+bill
         )
         """,
         haystack,

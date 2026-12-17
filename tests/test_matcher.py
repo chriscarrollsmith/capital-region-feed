@@ -8602,3 +8602,60 @@ def test_grafton_lakes_green_island_bridge_mounted_unit_recall() -> None:
     )
     assert mounted.matched
     assert mounted.reason == 'strong_positive'
+
+
+def test_oregon_south_albany_girls_basketball_precision() -> None:
+    """2026-12-17 audit FP: Oregon South Albany girl's basketball / RedHawks card."""
+    oregon = match_post(
+        'After three straight state semifinal appearances, these young and '
+        'inexperienced RedHawks are building a new foundation.',
+        alt_text=(
+            "After successful four-year run, South Albany girl's basketball begins a new era"
+        ),
+        author_handle='democratherald.com',
+    )
+    assert not oregon.matched
+    assert oregon.reason == 'hard_negative'
+
+    girls = match_post("South Albany girl's basketball begins a new era")
+    assert not girls.matched
+    assert girls.reason == 'hard_negative'
+
+    # Cap Region South Albany airport / construction still keeps.
+    assert match_post('Construction starts in South Albany near the airport.').matched
+    assert match_post("Kathy Hochul's Sikorsky just touched down at 4B0 (South Albany).").matched
+
+
+def test_capitol_suicide_prevention_and_bills_in_albany_precision() -> None:
+    """2026-12-17 audit FPs: Capitol file-photo suicide veto; bills in Albany."""
+    suicide = match_post(
+        'New York Lawmakers Seek Rural Suicide Prevention Council in Budget '
+        'After Veto\n\n'
+        'File photo: New York State Capitol in Albany, 2009. Matt H. Wade / '
+        'Wikimedia Commons, CC BY 3.0 (cropped). New York lawmakers said '
+        'Wednesday that Gov. Kathy Hochul vetoed a bill to create a Rural '
+        'Suicide Prevention Council after both houses passed it unanimously.'
+    )
+    assert not suicide.matched
+    assert suicide.reason == 'hard_negative:hochul_albany_capitol_file_photo'
+
+    rescued = match_post(
+        'Hochul discussed rural suicide prevention with Albany Common Council '
+        'at Empire State Plaza.'
+    )
+    assert rescued.matched
+
+    bills = match_post(
+        'Architectural Workers United is advocating for new AI transparency '
+        'bills in Albany\n\n'
+        'AWU is advocating four new AI transparency bills with SAG-AFTRA, '
+        'AIGA NY. Coalition for AI & Creative Labor at The New School sent a '
+        'letter to Governor Kathy Hochul.'
+    )
+    assert not bills.matched
+    assert bills.reason == 'hard_negative:albany_statehouse_metonym'
+
+    civic = match_post(
+        'Transparency bills in Albany Common Council get a Lark Street hearing next week.'
+    )
+    assert civic.matched
