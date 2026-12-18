@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-186 — Daily feed audit: Banner MoCo DID capital-region; Grafton Lakes hashtag
-- **Status:** in progress
+- **Status:** done ([#168](https://github.com/chriscarrollsmith/capital-region-feed/pull/168))
 - **Why:** 2026-12-18 audit of last-24h AppView feed (~39 posts) found a matcher
   FP: Maryland Banner MoCo `Things to do in the capital region` kept via bare
   `capital region` strong positive because Jetstream is DID-only and the existing
