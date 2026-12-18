@@ -514,18 +514,32 @@ def test_maryland_banner_capital_region_is_hard_negative() -> None:
         ),
         author_handle='bannerpgcounty.bsky.social',
     )
-    assert olney.matched is False
+    assert not olney.matched
     assert olney.reason == 'hard_negative:md_dc_capital_region'
 
     handle_only = match_post(
         '7 things to do in the capital region this weekend.',
         author_handle='bannermoco.bsky.social',
     )
-    assert handle_only.matched is False
+    assert not handle_only.matched
     assert handle_only.reason == 'hard_negative:md_dc_capital_region'
 
+    # Jetstream supplies DIDs only — handle gates never fire at ingest.
+    did_only = match_post(
+        'Things to do in the capital region, including Christmas jazz and '
+        'last-minute gift shopping',
+        alt_text=(
+            'Here’s what to do in the capital region in the week leading up to '
+            'Christmas, including festive holiday activities, last-minute shopping '
+            'and a basketball showcase.'
+        ),
+        author_did='did:plc:h2iawbdcehlhmqjrs7ekmnwu',
+    )
+    assert not did_only.matched
+    assert did_only.reason == 'hard_negative:md_dc_capital_region'
+
     keep = match_post('Capital Region exporters shipped goods through Maryland to #AlbanyNY.')
-    assert keep.matched is True
+    assert keep.matched
 
 
 def test_cfax_canadian_capital_region_long_window() -> None:
@@ -8024,3 +8038,646 @@ def test_troy_victorian_stroll_recall() -> None:
     )
     assert cocoa.matched
     assert cocoa.reason == 'strong_positive'
+
+
+def test_watervliet_mi_i94_traffic_cam_precision() -> None:
+    """2026-12-08 audit FP: MDOT I-94 Watervliet RA cams are Michigan, not NY."""
+    cam = match_post(
+        'I-94 @ Watervliet RA\n🕒 3:07 AM - 3:30 AM ET\n🌡️ 32°F | Clear\n\n📍: 42.180508,-86.239240',
+        author_handle='mitrafficcams.bsky.social',
+        alt_text='Traffic camera footage of I-94 @ Watervliet RA, recorded 3:07 AM-3:30 AM ET.',
+    )
+    assert not cam.matched
+    assert cam.reason == 'entity_other:watervliet_mi'
+
+    bare = match_post('I-94 @ Watervliet RA')
+    assert not bare.matched
+    assert bare.reason == 'entity_other:watervliet_mi'
+
+    keep = match_post('An Italian restaurant in Watervliet, NY joined the historic registry.')
+    assert keep.matched
+
+
+def test_albany_updates_and_city_list_statehouse_precision() -> None:
+    """2026-12-08 audit FPs: Albany updates / Albany-Buffalo-Rochester lists."""
+    updates = match_post(
+        'Join us for our monthly New York Statewide Criminal Justice Reform Call. '
+        'Our lobbyist will provide Albany updates and you will hear from '
+        'organizers working on campaigns across the state.'
+    )
+    assert not updates.matched
+    assert updates.reason == 'hard_negative:albany_statehouse_metonym'
+
+    city_list = match_post(
+        'NYS faces a $3B deficit. NYC faces a $6B deficit. '
+        'Albany, Buffalo, Rochester, Syracuse also face deficits.\n\n'
+        "Hochul's proposal would leave us net-negative."
+    )
+    assert not city_list.matched
+    assert city_list.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    plaza = match_post(
+        'Our lobbyist will provide Albany updates after the Empire State Plaza rally.'
+    )
+    assert plaza.matched
+
+
+def test_agenda_in_albany_statehouse_precision() -> None:
+    """2026-12-09 audit FP: statewide poll 'on the agenda in Albany' metonym."""
+    agenda = match_post(
+        'Siena Poll of New Yorkers out today finds strong support for raising '
+        'taxes on the wealthiest New Yorkers. 65% said it should be a priority, '
+        "compared to 28% who didn't think it should be on the agenda in Albany."
+    )
+    assert not agenda.matched
+    assert agenda.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    plaza = match_post(
+        "Neighbors didn't think it should be on the agenda in Albany until "
+        'the Empire State Plaza hearing.'
+    )
+    assert plaza.matched
+
+
+def test_albany_wire_statewide_bridges_precision() -> None:
+    """2026-12-08 audit FP: Albany dateline statewide bridge rankings drop."""
+    bridges = match_post(
+        'New York Ranks Among the Worst in the Nation for Bridge Conditions\n\n'
+        'ALBANY, N.Y. - Rebuild New York Now today released a comprehensive, '
+        'region-by-region analysis of federal bridge inspection data.'
+    )
+    assert not bridges.matched
+    assert bridges.reason == 'hard_negative:albany_wire_statewide_bridges'
+
+    local = match_post('ALBANY, N.Y. - The Albany Common Council debated the tax rate.')
+    assert local.matched
+
+
+def test_putnam_place_and_anderon_recall() -> None:
+    """2026-12-08 audit FNs: Putnam Place + Saratoga; bare Anderon foundry cards."""
+    putnam = match_post(
+        'Putnam Place is the Place for Live Music in Saratoga Springs this Winter\n\n'
+        "Saratoga Springs' Putnam Place has an exciting lineup for this winter."
+    )
+    assert putnam.matched
+    assert putnam.reason == 'strong_positive'
+
+    anderon = match_post(
+        'Anderon and Rigetti Computing Sign Manufacturing Agreement to '
+        'Accelerate Commercial Production of Quantum Processors'
+    )
+    assert anderon.matched
+    assert anderon.reason == 'strong_positive'
+
+    hashtag = match_post(
+        'Anderon and Rigetti Team Up to Revolutionize Quantum Processor '
+        'Manufacturing #USA #Quantum_Computing #Albany #Anderon #Rigetti'
+    )
+    assert hashtag.matched
+    assert hashtag.reason == 'strong_positive'
+
+    # Putnam County street without Spa City still drops.
+    putnam_county = match_post(
+        'Discover peaceful living at 298 Old Albany Post Road in beautiful '
+        'Garrison, NY! #PutnamCounty #HudsonValley'
+    )
+    assert not putnam_county.matched
+
+
+def test_golden_leaf_books_waterford_recall() -> None:
+    """2026-12-09 audit FN: Golden Leaf Books in Waterford rescue event cards."""
+    event = match_post(
+        'Come see us at Golden Leaf Books in Waterford this Saturday! '
+        'Meet Dodger, one of our adoptable dogs.'
+    )
+    assert event.matched
+    assert event.reason == 'strong_positive'
+
+    bare = match_post('Holiday gift shopping at Golden Leaf Books this weekend.')
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    # Bare Waterford without the bookstore still needs NY / local context.
+    bare_waterford = match_post('Come see us in Waterford this Saturday!')
+    assert not bare_waterford.matched
+    assert bare_waterford.reason == 'ambiguous_no_context:waterford'
+
+
+def test_pressure_albany_and_court_of_appeals_precision() -> None:
+    """2026-12-10 audit FPs: pressure-Albany lobbying; Albany-based Court of Appeals."""
+    pressure = match_post(
+        'Zohran Mamdani rallied supporters to pressure Albany for higher taxes '
+        'on wealthy New Yorkers and corporations.'
+    )
+    assert not pressure.matched
+    assert pressure.reason == 'hard_negative:albany_statehouse_metonym'
+
+    court = match_post(
+        'The Albany-based Court of Appeals said the four lawsuits fail to '
+        "establish that the shooter's actions were foreseeable.",
+        alt_text=("Social media firms not liable for Buffalo mass shooting, N.Y.'s top court says"),
+    )
+    assert not court.matched
+    assert court.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    rescued_pressure = match_post(
+        'Activists pressure Albany Common Council over Lark Street snow routes.'
+    )
+    assert rescued_pressure.matched
+    rescued_court = match_post('Court of Appeals in Albany calendar on Lark Street opens Monday.')
+    assert rescued_court.matched
+
+
+def test_hochul_albany_capitol_file_photo_precision() -> None:
+    """2026-12-10 audit FP: Hochul×Capitol file photo on statewide pharmacy bill."""
+    pharmacy = match_post(
+        'NY Pharmacies Push Hochul to Sign Bill on Drug Middleman Pay\n\n'
+        'File photo: New York State Capitol, Albany, 2018. A.S. / Wikimedia '
+        'Commons / CC0 A bill that would force the companies that manage '
+        'prescription drug benefits to pay pharmacies at least what the drugs '
+        "cost is waiting on Gov. Kathy Hochul's decision."
+    )
+    assert not pharmacy.matched
+    assert pharmacy.reason == 'hard_negative:hochul_albany_capitol_file_photo'
+
+    # Plaza / local civic cue still keeps Hochul×Albany pharmacy copy.
+    plaza = match_post(
+        'Hochul met pharmacy owners at Empire State Plaza in Albany about '
+        'local prescription access.'
+    )
+    assert plaza.matched
+
+
+def test_albany_symphony_and_albany_brooklyn_shows_recall() -> None:
+    """2026-12-10 audit FNs: Albany Symphony; Albany and Brooklyn tour shows."""
+    symphony = match_post('Albany Symphony Celebrates 20 Years of Holiday Classics')
+    assert symphony.matched
+    assert symphony.reason == 'strong_positive'
+
+    beck = match_post(
+        'Beck 2027 Tour Kicks Off with Albany and Brooklyn Shows\n\n'
+        'Genre-bending artist Beck has announced April performances in '
+        'Albany and Brooklyn.'
+    )
+    assert beck.matched
+    assert beck.reason == 'strong_positive'
+
+    performances = match_post('performances in Albany and Brooklyn next April')
+    assert performances.matched
+    assert performances.reason == 'strong_positive'
+
+
+def test_albany_suffolk_seo_and_albany_office_precision() -> None:
+    """2026-12-11 audit FPs: Albany & Suffolk SEO; legislator Albany office."""
+    estate = match_post(
+        'When Was Your Estate Plan Last Reviewed?\n\n'
+        'Explore insights from an estate planning attorney in Albany.\n\n'
+        '#EstatePlanningAttornyAlbany #AlbanyNY',
+        alt_text=(
+            'Estate Planning Lawyer Albany & Suffolk | Wills & Trusts — '
+            'Top Rated Estate Planning Lawyers in Albany & Suffolk.'
+        ),
+    )
+    assert not estate.matched
+    assert estate.reason == 'hard_negative'
+
+    office = match_post(
+        'On Human Rights Day, this photograph of Eleanor Roosevelt in our '
+        "Albany office reminds me why we championed New York State's Equal "
+        'Rights Amendment.'
+    )
+    assert not office.matched
+    assert office.reason == 'hard_negative:albany_statehouse_metonym'
+
+    # Cap Region civic rescues still keep.
+    rescued_office = match_post(
+        'Our Albany office on Lark Street is hiring for the spring Common Council session.'
+    )
+    assert rescued_office.matched
+    rescued_suffolk = match_post(
+        'Albany Common Council and Suffolk Street neighbors meet at Empire State Plaza.'
+    )
+    assert rescued_suffolk.matched
+
+
+def test_city_of_albany_and_tin_lint_recall() -> None:
+    """2026-12-11 audit FNs: City of Albany municipal; Tin & Lint bar lore."""
+    city = match_post('City of Albany launches new overtime rules in bid to drive down costs')
+    assert city.matched
+    assert city.reason == 'strong_positive'
+
+    tin_and = match_post(
+        'Inside the Tin and Lint, a bar in my home town of Saratoga Springs, '
+        'Don McLean scribbled American Pie.'
+    )
+    assert tin_and.matched
+    assert tin_and.reason == 'strong_positive'
+
+    tin_amp = match_post('Pour one out at the Tin & Lint — historic Saratoga Springs bar lore.')
+    assert tin_amp.matched
+    assert tin_amp.reason == 'strong_positive'
+
+    # Off-region City of Albany namesakes stay dropped.
+    oregon = match_post('City of Albany, Oregon council approved the budget Tuesday.')
+    assert not oregon.matched
+    georgia = match_post('The City of Albany GA opened a new park downtown.')
+    assert not georgia.matched
+
+
+def test_us_attorney_albany_las_vegas_precision() -> None:
+    """2026-12-12 audit FP: U.S. Attorney's Offices in Albany and Las Vegas."""
+    usao = match_post(
+        "The case, which involves figures installed to lead the U.S. Attorney's "
+        'Offices in Albany and Las Vegas, involves the legality of the Trump '
+        "administration's mechanism for installing temporary top prosecutors.",
+        alt_text=(
+            "Supreme Court agrees to look at Trump's acting U.S. attorney "
+            'appointments. The Supreme Court will review cases involving '
+            'acting U.S. attorneys in New York and Nevada.'
+        ),
+    )
+    assert not usao.matched
+    assert usao.reason == 'hard_negative:albany_statehouse_metonym'
+
+    rescued = match_post(
+        "U.S. Attorney's Office in Albany announced charges against a Troy man "
+        'for wire fraud on Lark Street.'
+    )
+    assert rescued.matched
+
+
+def test_rensselaer_county_nassau_zelle_precision() -> None:
+    """2026-12-12 audit FP: Rensselaer County tag on Nassau/Manhattan scam."""
+    remote = match_post(
+        '**Developing: Manhattan man arrested in Zelle scam of 72-year-old '
+        'Nassau woman, police say**\n\n#RensselaerCountyNY #US',
+        alt_text=(
+            'Manhattan Man Arrested In Zelle Scam Of 72-Year-Old Nassau Woman, '
+            'Police Say Report in Rensselaer County, New York.'
+        ),
+    )
+    assert not remote.matched
+    assert remote.reason == 'hard_negative:rensselaer_county_remote'
+
+    local = match_post(
+        'Rensselaer County lawmakers in Troy approved the 2027 budget after a '
+        'hearing at the county office building.'
+    )
+    assert local.matched
+
+
+def test_hochul_albany_signature_season_precision() -> None:
+    """2026-12-12 audit FP: Hochul signature-season PFAS lobbying in Albany."""
+    pfas = match_post(
+        "It's signature season in #Albany! Governor Hochul has until Dec 18 "
+        "to sign two critical bills: Protect NY's drinking water from PFAS "
+        'forever chemicals.'
+    )
+    assert not pfas.matched
+    assert pfas.reason == 'hard_negative:hochul_albany_signature_season'
+
+    plaza = match_post(
+        'Hochul signed PFAS drinking-water protections after a rally at '
+        'Empire State Plaza in Albany.'
+    )
+    assert plaza.matched
+
+
+def test_madison_theatre_albany_recall() -> None:
+    """2026-12-12 audit FN: Madison Theatre Albany vandalism card."""
+    vandalism = match_post(
+        "Last week it was the local used bookstore. This week it's the local "
+        'movie theater currently being restored.',
+        alt_text=(
+            'Madison Theatre targeted in two break-ins, vandalism The damage '
+            "to the Madison's biggest screen, doors and more come amid a "
+            "restoration of Albany's neighborhood movie theater."
+        ),
+    )
+    assert vandalism.matched
+    assert vandalism.reason == 'strong_positive'
+
+    theater = match_post('Madison Theater restoration continues in Albany after weekend vandalism.')
+    assert theater.matched
+    assert theater.reason == 'strong_positive'
+
+    # Long body: Albany in text, Madison Theatre only in the GoFundMe card.
+    gofundme = match_post(
+        'This is the theatre my buddy Jordan and his partner Dayva are '
+        'restoring in Albany. Some dipshit broke in this week (twice!) and '
+        'destroyed the movie screen and a $5,000 fire door. There is a '
+        'GoFundMe to cover some of the losses, if you are able to give.',
+        alt_text=(
+            'Donate to Help the Madison Theatre Recover from Vandalism '
+            '(TWICE), organized by Dayva Weiss Hi everyone - Dayva from the '
+            'Madison Theatre here.'
+        ),
+    )
+    assert gofundme.matched
+    assert gofundme.reason == 'strong_positive'
+
+    # Bare Madison Theatre without Albany stays out (other cities share the name).
+    bare = match_post('Madison Theatre restoration fundraiser this weekend')
+    assert not bare.matched
+
+
+def test_common_roots_brewery_albany_recall() -> None:
+    """2026-12-13 audit FN: Common Roots Brewery / Big Gay Market Albany cards."""
+    brewery = match_post(
+        'My last market for the year is from noon to 4 today at Common Roots '
+        'Brewery in Albany! Come out and check out what I and all the other '
+        'vendors have to offer.'
+    )
+    assert brewery.matched
+    assert brewery.reason == 'strong_positive'
+
+    possessive = match_post(
+        "All set up at Big Gay Market in Albany's Common Roots Brewery from 12-4 today!"
+    )
+    assert possessive.matched
+    assert possessive.reason == 'strong_positive'
+
+    market_at = match_post(
+        'today I had my first market for a loss. Sold just four prints, so '
+        'today will likely be the first and last time I do a market at '
+        'Common Roots.'
+    )
+    assert market_at.matched
+    assert market_at.reason == 'strong_positive'
+
+    # Geological / ancestry "common roots" without brewery or Albany stays out.
+    geology = match_post('Antarctic Mountains Share Ancient Geological Roots with Texas')
+    assert not geology.matched
+
+
+def test_albany_for_all_recall() -> None:
+    """2026-12-13 audit FN: Albany for All municipal grant cards."""
+    grants = match_post(
+        'www.timesunion.com/news/article...',
+        alt_text=(
+            'Albany moves millions to pay groups awarded money from troubled '
+            'COVID-19 program The $2 million transfer is only a fraction of '
+            'the millions the city may still have to pay to recipients of '
+            'grants from Albany for All initiative.'
+        ),
+    )
+    assert grants.matched
+    assert grants.reason == 'strong_positive'
+
+
+def test_newtonville_cooper_center_not_colonie() -> None:
+    """2026-12-14 audit FP: Newton MA Cooper Center / Walnut Street Newtonville."""
+    social = match_post(
+        'Dec 16: LGBTQIA+ Social, bring your lunch, invite a friend and join '
+        'the conversation! Location is Cooper Center for Active Living, '
+        '345 Walnut Street, Newtonville … second floor, Activity Room #3.'
+    )
+    assert not social.matched
+    assert social.reason == 'hard_negative:newtonville_ma'
+
+    trivia = match_post(
+        'Trivia Monday at Cooper Center for Active Living, 345 Walnut Street, '
+        'Newtonville. Pay when you arrive.'
+    )
+    assert not trivia.matched
+    assert trivia.reason == 'hard_negative:newtonville_ma'
+
+    colonie = match_post('Road work on Newtonville Avenue in Colonie near #AlbanyNY.')
+    assert colonie.matched
+
+
+def test_albany_hottest_controversies_campaign_finance_precision() -> None:
+    """2026-12-14 audit FP: Albany hottest-controversies campaign-finance metonym."""
+    finance = match_post(
+        '#vote',
+        alt_text=(
+            'New Yorkers sour on public campaign finance A battle over '
+            "publicly funded elections may be one of Albany's hottest "
+            'controversies in 2027.'
+        ),
+    )
+    assert not finance.matched
+    assert finance.reason == 'hard_negative:albany_statehouse_metonym'
+
+    rescue = match_post(
+        'Public campaign finance hearing at Albany Common Council chambers '
+        'on Lark Street near #AlbanyNY.'
+    )
+    assert rescue.matched
+
+
+def test_saratoga_spa_state_park_and_mineral_springs_recall() -> None:
+    """2026-12-14 audit FNs: Spa State Park; Saratoga Springs mineral springs."""
+    park = match_post(
+        'In 1908 the state passed laws against the pumping, and the springs '
+        'were taken into a state reservation, now Saratoga Spa State Park.'
+    )
+    assert park.matched
+    assert park.reason == 'strong_positive'
+
+    springs = match_post(
+        'Saratoga Springs, whose mineral springs the Mohawk had used long '
+        "before European settlement, was by then the country's grandest spa."
+    )
+    assert springs.matched
+    assert springs.reason == 'strong_positive'
+
+    utah = match_post('Saratoga Springs UT mineral springs spa opens near Utah Lake')
+    assert not utah.matched
+
+
+def test_proctors_mighty_wurlitzer_recall() -> None:
+    """2026-12-14 audit FN: Proctors' Mighty Wurlitzer / organ Goldie cards."""
+    organ = match_post(
+        'The nearly 95-year-old instrument is getting a high-tech makeover',
+        alt_text=(
+            "The next act for Proctors' Mighty Wurlitzer organ, Goldie "
+            'The nearly 95-year-old instrument is getting a high-tech makeover'
+        ),
+    )
+    assert organ.matched
+    assert organ.reason == 'strong_positive'
+
+    bare = match_post("Proctors' Mighty Wurlitzer restoration fundraiser")
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    academic = match_post('Please email proctors before the exam tomorrow at 3pm')
+    assert not academic.matched
+
+
+def test_alb_uua_pirep_and_latham_gym_holiday_avenue_recall() -> None:
+    """2026-12-15 audit FNs: ALB PIREPs; Latham gym / New Loudon; Holiday Avenue."""
+    pirep_kalb = match_post(
+        'Urgent pilot report at 0021Z: ALB UUA /OV ALB010005/TM 0021/FL020/'
+        'TP BCS3/TB LGT-MOD/RM LLWS +/- 10 KTS DURD RY 19 KALB'
+    )
+    assert pirep_kalb.matched
+    assert pirep_kalb.reason == 'strong_positive'
+
+    pirep_ry = match_post(
+        'Urgent pilot report at 2324Z: ALB UUA /OV ALB010005/TM 2324/FL20/'
+        'TP CRJ9/RM +/-10KTS FINAL RY19'
+    )
+    assert pirep_ry.matched
+    assert pirep_ry.reason == 'strong_positive'
+
+    kalb_tv = match_post(
+        'KALB News at 6: Alexandria city council approved the budget tonight in Louisiana.'
+    )
+    assert not kalb_tv.matched
+
+    gym = match_post(
+        'A kickboxing gym in Latham has temporarily canceled in-person classes '
+        'after a car crashed into the side of their building Sunday.'
+    )
+    assert gym.matched
+    assert gym.reason == 'strong_positive'
+
+    loudon = match_post(
+        'Girl Flight Fitness, located on New Loudon Road, will be offering '
+        'zoom classes while the wall is repaired.'
+    )
+    assert loudon.matched
+    assert loudon.reason == 'strong_positive'
+
+    watkins = match_post(
+        'Latham & Watkins opens a fitness wellness suite for associates in Manhattan.'
+    )
+    assert not watkins.matched
+
+    holiday = match_post(
+        'Were you Seen at the 30th annual Holiday on the Avenue on Dec. 13, 2026, in Scotia?'
+    )
+    assert holiday.matched
+    assert holiday.reason == 'strong_positive'
+
+    indiana = match_post('Holiday shopping on the avenue in Griffith, Indiana tonight.')
+    assert not indiana.matched
+
+
+def test_mechanicville_rva_and_capitol_medicaid_precision() -> None:
+    """2026-12-16 audit FPs: RVA Mechanicville TPKE; Capitol file-photo CDPAP."""
+    rva = match_post(
+        '12/15/2026 13:21  / RPD  Precinct 1  794  / ASSIST - OTHER AGENCY OR '
+        'CALLER , CITIZEN  - 1300-BLK MECHANICVILLE TPKE  Dispatched   #rva',
+        author_handle='rva-active-calls.bsky.social',
+    )
+    assert not rva.matched
+    assert rva.reason == 'hard_negative:mechanicville_rva'
+
+    local = match_post('Fire on Main Street in Mechanicville, NY this morning')
+    assert local.matched
+    assert local.reason == 'strong_positive'
+
+    bare = match_post('Lunch in Mechanicville today')
+    assert bare.matched
+    assert bare.reason == 'strong_positive'
+
+    cdpap = match_post(
+        'New York Appeals Court Strikes Down State’s CDPAP Payment Change\n\n'
+        'File photo: The New York State Capitol in Albany, 2019. A New York '
+        'appeals court has struck down a 2024 state Health Department change '
+        'to how Medicaid managed care plans pay the fiscal intermediaries.'
+    )
+    assert not cdpap.matched
+    assert cdpap.reason == 'hard_negative:albany_capitol_file_photo_medicaid'
+
+    rescued = match_post(
+        'CDPAP advocates meet Albany Common Council about local fiscal '
+        'intermediaries near Lark Street.'
+    )
+    assert rescued.matched
+
+
+def test_grafton_lakes_green_island_bridge_mounted_unit_recall() -> None:
+    """2026-12-16 audit FNs: Grafton Lakes; Green Island bridge; mounted unit."""
+    grafton = match_post('Moon Giant // Grafton Lakes State Park')
+    assert grafton.matched
+    assert grafton.reason == 'strong_positive'
+
+    grafton_short = match_post('Hiking Grafton Lakes this weekend with the kids')
+    assert grafton_short.matched
+    assert grafton_short.reason == 'strong_positive'
+
+    # Compact hashtag form from park photo posts (no spaces in the tag).
+    grafton_hash = match_post(
+        'And the day after. No signs of snow down in the valley. '
+        '#GraftonLakesStatePark #Photography'
+    )
+    assert grafton_hash.matched
+    assert grafton_hash.reason == 'strong_positive'
+
+    green = match_post(
+        'a warm grey day sea smoke on the river',
+        alt_text='Hudson River at Green Island bridge 12/15/26',
+    )
+    assert green.matched
+    assert green.reason == 'strong_positive'
+
+    mounted = match_post(
+        'Saratoga Springs is ending its police mounted unit after 26 years. '
+        'Meet the horses who served. #SaratogaSprings #PoliceHorses'
+    )
+    assert mounted.matched
+    assert mounted.reason == 'strong_positive'
+
+
+def test_oregon_south_albany_girls_basketball_precision() -> None:
+    """2026-12-17 audit FP: Oregon South Albany girl's basketball / RedHawks card."""
+    oregon = match_post(
+        'After three straight state semifinal appearances, these young and '
+        'inexperienced RedHawks are building a new foundation.',
+        alt_text=(
+            "After successful four-year run, South Albany girl's basketball begins a new era"
+        ),
+        author_handle='democratherald.com',
+    )
+    assert not oregon.matched
+    assert oregon.reason == 'hard_negative'
+
+    girls = match_post("South Albany girl's basketball begins a new era")
+    assert not girls.matched
+    assert girls.reason == 'hard_negative'
+
+    # Cap Region South Albany airport / construction still keeps.
+    assert match_post('Construction starts in South Albany near the airport.').matched
+    assert match_post("Kathy Hochul's Sikorsky just touched down at 4B0 (South Albany).").matched
+
+
+def test_capitol_suicide_prevention_and_bills_in_albany_precision() -> None:
+    """2026-12-17 audit FPs: Capitol file-photo suicide veto; bills in Albany."""
+    suicide = match_post(
+        'New York Lawmakers Seek Rural Suicide Prevention Council in Budget '
+        'After Veto\n\n'
+        'File photo: New York State Capitol in Albany, 2009. Matt H. Wade / '
+        'Wikimedia Commons, CC BY 3.0 (cropped). New York lawmakers said '
+        'Wednesday that Gov. Kathy Hochul vetoed a bill to create a Rural '
+        'Suicide Prevention Council after both houses passed it unanimously.'
+    )
+    assert not suicide.matched
+    assert suicide.reason == 'hard_negative:hochul_albany_capitol_file_photo'
+
+    rescued = match_post(
+        'Hochul discussed rural suicide prevention with Albany Common Council '
+        'at Empire State Plaza.'
+    )
+    assert rescued.matched
+
+    bills = match_post(
+        'Architectural Workers United is advocating for new AI transparency '
+        'bills in Albany\n\n'
+        'AWU is advocating four new AI transparency bills with SAG-AFTRA, '
+        'AIGA NY. Coalition for AI & Creative Labor at The New School sent a '
+        'letter to Governor Kathy Hochul.'
+    )
+    assert not bills.matched
+    assert bills.reason == 'hard_negative:albany_statehouse_metonym'
+
+    civic = match_post(
+        'Transparency bills in Albany Common Council get a Lark Street hearing next week.'
+    )
+    assert civic.matched
