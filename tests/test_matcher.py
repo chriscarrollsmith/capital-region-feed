@@ -514,18 +514,32 @@ def test_maryland_banner_capital_region_is_hard_negative() -> None:
         ),
         author_handle='bannerpgcounty.bsky.social',
     )
-    assert olney.matched is False
+    assert not olney.matched
     assert olney.reason == 'hard_negative:md_dc_capital_region'
 
     handle_only = match_post(
         '7 things to do in the capital region this weekend.',
         author_handle='bannermoco.bsky.social',
     )
-    assert handle_only.matched is False
+    assert not handle_only.matched
     assert handle_only.reason == 'hard_negative:md_dc_capital_region'
 
+    # Jetstream supplies DIDs only — handle gates never fire at ingest.
+    did_only = match_post(
+        'Things to do in the capital region, including Christmas jazz and '
+        'last-minute gift shopping',
+        alt_text=(
+            'Here’s what to do in the capital region in the week leading up to '
+            'Christmas, including festive holiday activities, last-minute shopping '
+            'and a basketball showcase.'
+        ),
+        author_did='did:plc:h2iawbdcehlhmqjrs7ekmnwu',
+    )
+    assert not did_only.matched
+    assert did_only.reason == 'hard_negative:md_dc_capital_region'
+
     keep = match_post('Capital Region exporters shipped goods through Maryland to #AlbanyNY.')
-    assert keep.matched is True
+    assert keep.matched
 
 
 def test_cfax_canadian_capital_region_long_window() -> None:
@@ -8588,6 +8602,14 @@ def test_grafton_lakes_green_island_bridge_mounted_unit_recall() -> None:
     grafton_short = match_post('Hiking Grafton Lakes this weekend with the kids')
     assert grafton_short.matched
     assert grafton_short.reason == 'strong_positive'
+
+    # Compact hashtag form from park photo posts (no spaces in the tag).
+    grafton_hash = match_post(
+        'And the day after. No signs of snow down in the valley. '
+        '#GraftonLakesStatePark #Photography'
+    )
+    assert grafton_hash.matched
+    assert grafton_hash.reason == 'strong_positive'
 
     green = match_post(
         'a warm grey day sea smoke on the river',

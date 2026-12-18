@@ -515,6 +515,8 @@ _STRONG_POSITIVE = re.compile(
       # Grafton Lakes State Park (Rensselaer County) photo cards often omit ", NY".
       # Prefer the park name so Grafton County NH / Grafton MA stay out.
       | grafton\s+lakes(?:\s+state\s+park)?\b
+      # Compact hashtag form (no spaces) from park photo posts.
+      | \#graftonlakes(?:statepark)?\b
       # Revolutionary War anniversary / tourism often omits ", NY".
       | \#saratoga250\b
       | \bburgoyne\b[\s\S]{0,120}\bsaratoga\b
@@ -4092,17 +4094,36 @@ def _saratoga_springs_utah_conflict(haystack: str, author_handle: str | None = N
     return False
 
 
-def _md_dc_capital_region_conflict(haystack: str, author_handle: str | None = None) -> bool:
+# Maryland Banner / MoCo community publishers. Jetstream supplies DIDs only, so
+# handle-based gates never fire at ingest — keep these DIDs in sync with the
+# handle patterns below (resolve via AppView getProfile when an account rotates).
+_MD_DC_BANNER_DIDS = frozenset(
+    {
+        'did:plc:h2iawbdcehlhmqjrs7ekmnwu',  # bannermoco.bsky.social
+        'did:plc:e6kjirxudk7cbmmgmlrvgg7o',  # bannerpgcounty.bsky.social
+        'did:plc:6ehrv6uovbq25tbsxlok2djk',  # mymcmedia.bsky.social
+    }
+)
+
+
+def _md_dc_capital_region_conflict(
+    haystack: str,
+    author_handle: str | None = None,
+    author_did: str | None = None,
+) -> bool:
     """True when 'capital region/district' refers to MD/DC metro, not NY."""
     if _ny_capital_region_context(haystack):
         return False
     if _MD_DC_CAPITAL_REGION.search(haystack):
         return True
+    if not re.search(r'capital\s+(?:region|district)\b', haystack, flags=re.IGNORECASE):
+        return False
     # Maryland Banner / MoCo community media often omit "Maryland" in the body.
     handle = (author_handle or '').strip().lower()
-    if re.search(r'banner(?:moco|pgcounty)|marylandbanner|\bmymcmedia\b', handle) and re.search(
-        r'capital\s+(?:region|district)\b', haystack, flags=re.IGNORECASE
-    ):
+    if re.search(r'banner(?:moco|pgcounty)|marylandbanner|\bmymcmedia\b', handle):
+        return True
+    did = (author_did or '').strip()
+    if did in _MD_DC_BANNER_DIDS:
         return True
     return False
 
@@ -7698,7 +7719,7 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:schenectady_avenue')
         if _canadian_capital_region_conflict(haystack, author_handle):
             return MatchResult(False, 'hard_negative:canadian_capital_region')
-        if _md_dc_capital_region_conflict(haystack, author_handle):
+        if _md_dc_capital_region_conflict(haystack, author_handle, author_did):
             return MatchResult(False, 'hard_negative:md_dc_capital_region')
         if _louisiana_capital_region_conflict(haystack, author_handle):
             return MatchResult(False, 'hard_negative:louisiana_capital_region')

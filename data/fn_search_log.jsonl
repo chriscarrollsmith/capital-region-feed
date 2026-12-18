@@ -709,3 +709,13 @@
 {"used_at": "2026-12-17T09:06:49Z", "query": "peppermint pig", "family": "nickname", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "planned explore; no last-24h hits"}
 {"used_at": "2026-12-17T09:06:49Z", "query": "#CapitalRegion", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "hashtag searchPosts returns 400"}
 {"used_at": "2026-12-17T09:06:49Z", "query": "#TroyNY", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "hashtag searchPosts returns 400"}
+{"used_at": "2026-12-18T09:05:14Z", "query": "Ethan Allen Express", "family": "institution", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-18T09:05:14Z", "query": "Dotty Lou's BBQ", "family": "venue", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-18T09:05:14Z", "query": "Caffe Lena", "family": "venue", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-18T09:05:14Z", "query": "Saratoga Springs", "family": "bare_place", "status": "ok", "hits": 2, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-18T09:05:14Z", "query": "Queensbury", "family": "bare_place", "status": "ok", "hits": 2, "false_negatives": 0, "false_negative_ids": [], "notes": "London NW9 Queensbury junction RSS; not Cap Region"}
+{"used_at": "2026-12-18T09:05:14Z", "query": "peppermint pig", "family": "nickname", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-18T09:05:14Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 7, "false_negatives": 0, "false_negative_ids": [], "notes": "German Kalb / De Kalb IL / surname; not Albany airport"}
+{"used_at": "2026-12-18T09:05:14Z", "query": "#Saratoga", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "hashtag searchPosts returns 400"}
+{"used_at": "2026-12-18T09:05:14Z", "query": "Grafton Lakes", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 1, "false_negative_ids": ["at://did:plc:7mpjyz7fvucpzmkeoerg2vbd/app.bsky.feed.post/3n4v2yktzy22f"], "notes": ""}
+{"used_at": "2026-12-18T09:05:14Z", "query": "Grafton Lakes State Park", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 1, "false_negative_ids": ["at://did:plc:7mpjyz7fvucpzmkeoerg2vbd/app.bsky.feed.post/3n4v2yktzy22f"], "notes": ""}

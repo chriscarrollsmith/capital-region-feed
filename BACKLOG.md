@@ -538,6 +538,23 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-186 — Daily feed audit: Banner MoCo DID capital-region; Grafton Lakes hashtag
+- **Status:** in progress
+- **Why:** 2026-12-18 audit of last-24h AppView feed (~39 posts) found a matcher
+  FP: Maryland Banner MoCo `Things to do in the capital region` kept via bare
+  `capital region` strong positive because Jetstream is DID-only and the existing
+  `bannermoco` handle gate never fires at ingest. Floor also missed
+  `#GraftonLakesStatePark` compact hashtag (spaced `Grafton Lakes` already
+  folded from #166/#167). Planned FN AppView slate (8) found no Cap Region floor
+  misses (`#Saratoga` blocked; Queensbury/KALB off-region). Exploratory
+  `Grafton Lakes` confirmed the park FN. Folds unmerged #167 onto tip.
+- **Work:**
+  - DID set for Banner MoCo / PG / MyMCMedia on capital-region conflict.
+  - Strong positive compact `#GraftonLakesStatePark` / `#GraftonLakes`.
+  - Grow eval + fn_search log; fold #167 onto tip.
+- **Done when:** Audited FP drops on DID-only path; Grafton Lakes hashtag keeps;
+  Grafton County NH stays out; eval P/R stay 1.000; unit tests cover the gates.
+
 ### B-185 — Daily feed audit: Oregon South Albany basketball / Capitol suicide veto / bills in Albany
 - **Status:** done ([#167](https://github.com/chriscarrollsmith/capital-region-feed/pull/167))
 - **Why:** 2026-12-17 audit of last-24h AppView feed (~71 posts) found matcher

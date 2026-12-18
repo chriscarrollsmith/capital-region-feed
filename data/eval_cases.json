@@ -17079,5 +17079,48 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-17 audit TP counterpart: bills in Albany with Common Council / Lark Street rescue"
+  },
+  {
+    "id": "fp-bannermoco-did-capital-region-1218",
+    "text": "Things to do in the capital region, including Christmas jazz and last-minute gift shopping",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "author_did": "did:plc:h2iawbdcehlhmqjrs7ekmnwu",
+    "alt_text": "Here’s what to do in the capital region in the week leading up to Christmas, including festive holiday activities, last-minute shopping and a basketball showcase.",
+    "note": "2026-12-18 audit FP: Maryland Banner MoCo capital-region listing; Jetstream DID-only path"
+  },
+  {
+    "id": "tp-capital-region-maryland-passing-did-rescue-1218",
+    "text": "Capital Region exporters shipped goods through Maryland ports toward #AlbanyNY.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-18 audit TP counterpart: NY Capital Region with Maryland in passing"
+  },
+  {
+    "id": "tp-grafton-lakes-hashtag-1218",
+    "text": "And the day after. No signs of snow down in the valley. #GraftonLakesStatePark #Photography",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Second Pond, Grafton lakes State Park.",
+    "note": "2026-12-18 audit FN: Grafton Lakes State Park compact hashtag + alt"
+  },
+  {
+    "id": "tn-grafton-county-nh-1218",
+    "text": "Bird's eye view of Bethlehem, Grafton County, N.H. historic map reprint",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-18 audit TN counterpart: Grafton County NH must stay out"
   }
 ]
