@@ -538,6 +538,24 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-187 — Daily feed audit: Capitol vaccine / Senate podium / year-end / 100-foot rule
+- **Status:** in progress
+- **Why:** 2026-12-19 audit of last-24h AppView feed (~48 posts) found matcher
+  FPs: statewide vaccine-provider liability wire via Capitol file photo + Hochul;
+  Bushwick Daily statewide surcharge with `State Senate podium in Albany` alt;
+  WNYC `left for Albany to accomplish` / Albany Year-End Roundup legislature
+  metonym; Renewable Heat Now `ALBANY, NY` dateline on statewide 100-foot rule /
+  natural-gas energy copy. Planned FN AppView slate (8) found no Cap Region
+  floor misses (`#TroyNY` blocked; Glenville/North Broadway/KALB off-region).
+  Folds unmerged #168 onto tip.
+- **Work:**
+  - Extend Hochul×Capitol file-photo topics for vaccine / liability protections.
+  - Statehouse metonym for year-end / to-accomplish and Senate podium captions.
+  - Albany wire statewide energy gate for 100-foot rule / utility gas datelines.
+  - Grow eval + fn_search log; fold #168 onto tip.
+- **Done when:** Audited FPs drop; plaza / Common Council / Lark Street rescues
+  keep; eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-186 — Daily feed audit: Banner MoCo DID capital-region; Grafton Lakes hashtag
 - **Status:** done ([#168](https://github.com/chriscarrollsmith/capital-region-feed/pull/168))
 - **Why:** 2026-12-18 audit of last-24h AppView feed (~39 posts) found a matcher

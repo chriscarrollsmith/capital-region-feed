@@ -17122,5 +17122,88 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-18 audit TN counterpart: Grafton County NH must stay out"
+  },
+  {
+    "id": "fp-capitol-file-photo-vaccine-liability-1219",
+    "text": "New York Adds Liability Protections for Providers Who Vaccinate Children\n\nFile photo: New York State Capitol in Albany (2018). Carol M. Highsmith Archive. New York has added legal protections for health care providers who give vaccines to children. Gov. Kathy Hochul's office announced the law Friday.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-19 audit FP: Capitol file photo + Hochul on statewide vaccine-provider liability"
+  },
+  {
+    "id": "tp-capitol-file-photo-vaccine-plaza-rescue-1219",
+    "text": "Hochul discussed vaccine-provider liability with Albany Common Council at Empire State Plaza.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-19 audit TP counterpart: plaza / Common Council rescue for vaccine liability"
+  },
+  {
+    "id": "fp-senate-podium-albany-surcharge-1219",
+    "text": "A felony conviction in New York carries a mandatory $300 surcharge. State Sen. Julia Salazar's bill to end that has sat in committee since 2021.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "State Sen. Julia Salazar speaking at a State Senate podium in Albany in May 2025, with supporters holding Communities Not Cages signs",
+    "note": "2026-12-19 audit FP: statewide surcharge wire with State Senate podium in Albany caption"
+  },
+  {
+    "id": "tp-senate-podium-albany-lark-rescue-1219",
+    "text": "State Senate podium in Albany photos hang in the Lark Street campaign office ahead of Common Council night.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-19 audit TP counterpart: podium caption with Lark Street / Common Council rescue"
+  },
+  {
+    "id": "fp-albany-year-end-roundup-1219",
+    "text": "What's left for Albany to accomplish before the year's out?",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Albany Year-End Roundup | WNYC Rebecca Lewis, state bureau chief at City & State New York, talks about the bills passed by the legislature still awaiting Gov.",
+    "note": "2026-12-19 audit FP: WNYC Albany year-end legislature roundup metonym"
+  },
+  {
+    "id": "tp-albany-year-end-common-council-1219",
+    "text": "What's left for Albany Common Council to accomplish on Lark Street before the year's out?",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-19 audit TP counterpart: year-end with Common Council / Lark Street"
+  },
+  {
+    "id": "fp-albany-wire-100-foot-rule-1219",
+    "text": "Celebrating a BIG win for affordability and climate! On December 19, New York will end the 100-foot rule, saving gas customers $600 million a year! It happened because people across the state pushed for it, the legislature passed it, and Governor Hochul signed it.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "New Yorkers to save $600 million annually in energy bills thanks to new legislation - Renewable Heat Now ALBANY, NY — New York households will save $600 million annually on energy bills thanks to new legislation that curbs the unnecessary expansion of the utility natural gas system. The law ends the 100-foot rule.",
+    "note": "2026-12-19 audit FP: ALBANY NY dateline on statewide 100-foot rule energy wire"
+  },
+  {
+    "id": "tp-albany-wire-100-foot-plaza-rescue-1219",
+    "text": "ALBANY, NY — National Grid ends the 100-foot rule after testimony at Empire State Plaza.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-19 audit TP counterpart: energy wire with Empire State Plaza rescue"
   }
 ]
