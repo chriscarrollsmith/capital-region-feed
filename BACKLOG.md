@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-187 — Daily feed audit: Capitol vaccine / Senate podium / year-end / 100-foot rule
-- **Status:** in progress
+- **Status:** done ([#169](https://github.com/chriscarrollsmith/capital-region-feed/pull/169))
 - **Why:** 2026-12-19 audit of last-24h AppView feed (~48 posts) found matcher
   FPs: statewide vaccine-provider liability wire via Capitol file photo + Hochul;
   Bushwick Daily statewide surcharge with `State Senate podium in Albany` alt;
