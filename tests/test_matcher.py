@@ -8681,3 +8681,78 @@ def test_capitol_suicide_prevention_and_bills_in_albany_precision() -> None:
         'Transparency bills in Albany Common Council get a Lark Street hearing next week.'
     )
     assert civic.matched
+
+
+def test_capitol_vaccine_podium_year_end_energy_precision() -> None:
+    """2026-12-19 audit FPs: vaccine Capitol file photo / podium / year-end / energy."""
+    vaccine = match_post(
+        'New York Adds Liability Protections for Providers Who Vaccinate Children\n\n'
+        'File photo: New York State Capitol in Albany (2018). Carol M. Highsmith '
+        'Archive. New York has added legal protections for health care providers '
+        "who give vaccines to children. Gov. Kathy Hochul's office announced the "
+        'law Friday.'
+    )
+    assert not vaccine.matched
+    assert vaccine.reason == 'hard_negative:hochul_albany_capitol_file_photo'
+
+    vaccine_rescue = match_post(
+        'Hochul discussed vaccine-provider liability with Albany Common Council '
+        'at Empire State Plaza.'
+    )
+    assert vaccine_rescue.matched
+
+    podium = match_post(
+        'A felony conviction in New York carries a mandatory $300 surcharge. '
+        "State Sen. Julia Salazar's bill to end that has sat in committee "
+        'since 2021.',
+        alt_text=(
+            'State Sen. Julia Salazar speaking at a State Senate podium in '
+            'Albany in May 2025, with supporters holding Communities Not Cages '
+            'signs'
+        ),
+    )
+    assert not podium.matched
+    assert podium.reason == 'hard_negative:albany_statehouse_metonym'
+
+    podium_rescue = match_post(
+        'State Senate podium in Albany photos hang in the Lark Street campaign '
+        'office ahead of Common Council night.'
+    )
+    assert podium_rescue.matched
+
+    year_end = match_post(
+        "What's left for Albany to accomplish before the year's out?",
+        alt_text=(
+            'Albany Year-End Roundup | WNYC Rebecca Lewis, state bureau chief '
+            'at City & State New York, talks about the bills passed by the '
+            'legislature still awaiting Gov.'
+        ),
+    )
+    assert not year_end.matched
+    assert year_end.reason == 'hard_negative:albany_statehouse_metonym'
+
+    year_end_rescue = match_post(
+        "What's left for Albany Common Council to accomplish on Lark Street before the year's out?"
+    )
+    assert year_end_rescue.matched
+
+    energy = match_post(
+        'Celebrating a BIG win for affordability and climate! On December 19, '
+        'New York will end the 100-foot rule, saving gas customers $600 million '
+        'a year! It happened because people across the state pushed for it, the '
+        'legislature passed it, and Governor Hochul signed it.',
+        alt_text=(
+            'New Yorkers to save $600 million annually in energy bills thanks to '
+            'new legislation - Renewable Heat Now ALBANY, NY — New York '
+            'households will save $600 million annually on energy bills thanks '
+            'to new legislation that curbs the unnecessary expansion of the '
+            'utility natural gas system. The law ends the 100-foot rule.'
+        ),
+    )
+    assert not energy.matched
+    assert energy.reason == 'hard_negative:albany_wire_statewide_energy'
+
+    energy_rescue = match_post(
+        'ALBANY, NY — National Grid ends the 100-foot rule after testimony at Empire State Plaza.'
+    )
+    assert energy_rescue.matched

@@ -6304,7 +6304,11 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     use the capital as the statewide politics beat without Cap Region place
     news, and "bills in Albany" / "bill in Albany" capital-lobbying destination
     copy (AI transparency / creative-labor coalitions writing Hochul) uses the
-    legislature without Cap Region place news.
+    legislature without Cap Region place news, "left for Albany to accomplish" /
+    "Albany Year-End Roundup" legislature to-do cards use the capital as the
+    statehouse without Cap Region place news, and "State Senate podium in
+    Albany" capital-venue photo captions on statewide surcharge / chamber
+    wires use the capital as venue without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6510,7 +6514,17 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         r'public\s+campaign\s+finance|publicly\s+funded\s+elections?'
         r')\b[\s\S]{0,160}\balbany\b|'
         # Capital-lobbying destination ("AI transparency bills in Albany").
-        r'\bbills?\s+in\s+albany\b',
+        r'\bbills?\s+in\s+albany\b|'
+        # Legislature year-end / to-do metonym ("What's left for Albany to
+        # accomplish" / "Albany Year-End Roundup" WNYC cards).
+        r'\balbany\s+to\s+accomplish\b|'
+        r'\bleft\s+for\s+albany\b|'
+        r'\balbany\s+year[-\s]?end\b|'
+        r'\byear[-\s]?end\s+roundup\b[\s\S]{0,100}\balbany\b|'
+        r'\balbany\b[\s\S]{0,100}\byear[-\s]?end\s+roundup\b|'
+        # Capital-venue photo captions ("State Senate podium in Albany").
+        r'\b(?:state\s+)?senate\s+podium\s+in\s+albany\b|'
+        r'\bpodium\s+in\s+albany\b',
         haystack,
         flags=re.IGNORECASE,
     ):
@@ -6565,12 +6579,12 @@ def _albany_capitol_file_photo_local_rescue(haystack: str) -> bool:
 def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
     """True when Hochul×Albany is only a State Capitol file photo on a statewide bill.
 
-    Pharmacy / PBM / "push Hochul to sign bill" wires and rural suicide-
-    prevention / post-veto budget cards caption
-    ``File photo: New York State Capitol, Albany`` without Cap Region place
-    news. The bare ``hochul … albany`` strong cue otherwise keeps. Plaza /
-    Common Council / wire-local rescues still keep — do not treat the Capitol
-    stock caption itself as a rescue.
+    Pharmacy / PBM / "push Hochul to sign bill" wires, rural suicide-
+    prevention / post-veto budget cards, and statewide vaccine-provider
+    liability cards caption ``File photo: New York State Capitol, Albany``
+    without Cap Region place news. The bare ``hochul … albany`` strong cue
+    otherwise keeps. Plaza / Common Council / wire-local rescues still keep —
+    do not treat the Capitol stock caption itself as a rescue.
     """
     if not re.search(r'\bhochul\b', haystack, flags=re.IGNORECASE):
         return False
@@ -6592,6 +6606,9 @@ def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
           | suicide\s+prevention
           | rural\s+suicide
           | vetoed\s+a\s+bill
+          | \bvaccin(?:e|ates?|ating|ation)\b
+          | liability\s+protections?
+          | providers?\s+who\s+vaccinat
         )
         """,
         haystack,
@@ -6733,6 +6750,42 @@ def _rensselaer_county_remote_conflict(haystack: str) -> bool:
         haystack,
         flags=re.IGNORECASE | re.VERBOSE,
     ):
+        return False
+    return True
+
+
+def _albany_wire_statewide_energy_conflict(haystack: str) -> bool:
+    """True when an Albany dateline fronts statewide energy / gas-rule copy.
+
+    Advocacy cards stamp ``ALBANY, NY —`` on the statewide 100-foot rule /
+    utility natural-gas expansion / energy-bill savings wires without Cap
+    Region place news. Plaza / Common Council / wire-local rescues still keep.
+    """
+    if not re.search(
+        r'\balbany,?\s*(?:n\.?\s*y\.?|new\s+york)\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            100[-\s]?foot\s+rule\b
+          | hundred[-\s]?foot\s+rule\b
+          | natural\s+gas\s+(?:system|pipelines?|customers?)\b
+          | utility\s+natural\s+gas\b
+          | gas\s+customers?\b[\s\S]{0,120}\b(?:energy\s+bills?|million)\b
+          | energy\s+bills?\b[\s\S]{0,120}\b(?:gas\s+customers?|million)\b
+          | expansion\s+of\s+(?:the\s+)?(?:utility\s+)?(?:natural\s+)?gas\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    # Wire-local rescues only — ``_ALBANY_LOCAL_RESCUE`` includes the Albany, NY
+    # dateline itself and would never let this gate fire.
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
         return False
     return True
 
@@ -7833,6 +7886,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_wire_statewide_prisons')
         if _albany_wire_statewide_bridges_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_statewide_bridges')
+        if _albany_wire_statewide_energy_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_wire_statewide_energy')
         if _albany_wire_stewart_cousins_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
         if _albany_hochul_binghamton_conflict(haystack):
@@ -8016,6 +8071,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_prisons')
             if _albany_wire_statewide_bridges_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_bridges')
+            if _albany_wire_statewide_energy_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_wire_statewide_energy')
             if _albany_wire_stewart_cousins_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
             if _albany_hochul_binghamton_conflict(haystack):
