@@ -17205,5 +17205,89 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-19 audit TP counterpart: energy wire with Empire State Plaza rescue"
+  },
+  {
+    "id": "fp-albany-abc-affiliate-rochester-1220",
+    "text": "Two NY Municipalities Sue WH Over \"Lake America\"...",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Two NY Municipalities Sue WH Over “Lake America” Albany's ABC affiliate reports: Monroe County Executive Adam Bello and Rochester Mayor Malik Evans announced Friday they filed a joint federal lawsuit challenging the Trump administration's renaming of Lake Ontario.",
+    "note": "2026-12-20 audit FP: Albany's ABC affiliate attribution on Rochester/Monroe Lake Ontario suit"
+  },
+  {
+    "id": "tp-albany-abc-affiliate-troy-rescue-1220",
+    "text": "Albany's ABC affiliate reports: Troy Common Council passed a Lark Street budget.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-20 audit TP counterpart: ABC affiliate with Troy / Lark Street rescue"
+  },
+  {
+    "id": "fp-times-union-constantino-north-country-1220",
+    "text": "North Country GOP to seek 2028 challenger after Constantino’s latest outburst",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "The latest episode was a profanity-laden phone call between Constantino and an Albany Times Union reporter.",
+    "note": "2026-12-20 audit FP: Albany Times Union masthead on North Country Constantino wire"
+  },
+  {
+    "id": "fp-times-union-constantino-reporter-only-1220",
+    "text": "He seems nice",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Congressman-elect Constantino swears at and insults reporter Constantino called the Times Union reporter creepy",
+    "note": "2026-12-20 audit FP: bare Times Union reporter cue on Constantino North Country card"
+  },
+  {
+    "id": "tp-times-union-constantino-troy-rescue-1220",
+    "text": "Times Union: Constantino visits Troy for a downtown forum.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-20 audit TP counterpart: Times Union + Constantino with Troy rescue"
+  },
+  {
+    "id": "tp-times-union-constantino-plaza-rescue-1220",
+    "text": "Constantino yelled at a Times Union reporter outside Empire State Plaza.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-20 audit TP counterpart: Times Union + Constantino with Empire State Plaza rescue"
+  },
+  {
+    "id": "tp-caffelena-saratoga-springs-1220",
+    "text": "January 2nd in Saratoga Springs at our beloved @caffelena! Come early for the kids and family show at 3pm, or catch our full set at 8pm.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-20 audit FN: compact @caffelena / in Saratoga Springs at venue card"
+  },
+  {
+    "id": "tp-broadway-deli-saratoga-springs-1220",
+    "text": "So we’ve been at this Deli about an hour. Way better than Xmas shopping",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Map of classic Arcade style video games Broadway Deli in Saratoga Springs",
+    "note": "2026-12-20 audit FN: Broadway Deli arcade card in Saratoga Springs"
   }
 ]

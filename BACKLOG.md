@@ -538,6 +538,25 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-188 — Daily feed audit: Albany ABC Rochester / TU Constantino; Caffe Lena + Broadway Deli
+- **Status:** in progress
+- **Why:** 2026-12-20 audit of last-24h AppView feed (~41 posts) found matcher
+  FPs: `Albany's ABC affiliate reports` attribution under Rochester / Monroe /
+  Lake Ontario suit (`albany_with_ny_context`); bare `Times Union` /
+  `Albany Times Union` masthead on North Country Constantino cards. Planned FN
+  AppView slate (8) found 2 Cap Region floor misses on `Saratoga Springs`
+  (`@caffelena` compact handle; Broadway Deli arcade alt); three hashtag queries
+  blocked. Soft-prior residuals (Town of Webb; Bushwick Daily podium already
+  gated in #169) not counted as new matcher FPs. Folds unmerged #169 onto tip.
+- **Work:**
+  - Albany ABC-affiliate remote gate for Rochester / Monroe / Lake Ontario.
+  - Times Union × North Country / Constantino gate with Cap Region rescues.
+  - Compact `caffelena` / `in Saratoga Springs at` / Broadway Deli strong cues.
+  - Grow eval + fn_search log; fold #169 onto tip.
+- **Done when:** Audited FPs drop; Troy / Plaza / Lark Street rescues keep;
+  Caffe Lena + Broadway Deli keep; eval P/R stay 1.000; unit tests cover the
+  new gates.
+
 ### B-187 — Daily feed audit: Capitol vaccine / Senate podium / year-end / 100-foot rule
 - **Status:** done ([#169](https://github.com/chriscarrollsmith/capital-region-feed/pull/169))
 - **Why:** 2026-12-19 audit of last-24h AppView feed (~48 posts) found matcher
