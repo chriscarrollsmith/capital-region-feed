@@ -538,7 +538,8 @@ _STRONG_POSITIVE = re.compile(
       | rensselaer\s+polytechnic
       # Distinctive Saratoga Springs venues (often omit ", NY").
       # Accented "Caffè" is common in venue branding.
-      | caff[eèé]\s+lena\b
+      # Compact @caffelena / caffelena handles omit the space.
+      | caff[eèé]?\s*lena\b
       # South Troy house-concert venue — name is distinctive without ", NY".
       | troy\s+listening\s+room\b
       | high\s+rock\s+park\s+pavilions?\b
@@ -887,6 +888,9 @@ _STRONG_POSITIVE = re.compile(
       # Conversational "in Saratoga Springs with …" travel posts often omit ", NY".
       # Avoid "charged in Saratoga Springs crash" (UT) by requiring "with".
       | \bin\s+saratoga\s+springs\s+with\b
+      # Venue / show cards say "in Saratoga Springs at …" without ", NY".
+      # Utah crash wires use "in Saratoga Springs crash", not "at".
+      | \bin\s+saratoga\s+springs\s+at\b
       # Farmers' market / filming cards often omit ", NY".
       # Possessive ``farmers' market`` / typoed ``filming a move`` included.
       | saratoga\s+springs\s+farmers?['\u2019]?\s*markets?\b
@@ -920,6 +924,9 @@ _STRONG_POSITIVE = re.compile(
       # use this street name, and Utah tokens still hard-negative first.
       | north\s+broadway[\s\S]{0,80}saratoga\s+springs\b
       | saratoga\s+springs[\s\S]{0,80}north\s+broadway\b
+      # Broadway Deli arcade / dining cards often omit ", NY".
+      | broadway\s+deli[\s\S]{0,80}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?[\s\S]{0,80}broadway\s+deli\b
       # South Broadway CRE / apartment cards often say bare "in Saratoga".
       | south\s+broadway[\s\S]{0,100}\bsaratoga(?:\s+springs)?\b
       | \bsaratoga(?:\s+springs)?\b[\s\S]{0,100}south\s+broadway\b
@@ -3846,7 +3853,7 @@ _LOCAL_EVENT_VENUE = re.compile(
       | troy\s+savings\s+bank\s+music\s+hall
       | troy\s+music\s+hall
       | cohoes\s+music\s+hall
-      | caff[eèé]?\s+lena
+      | caff[eèé]?\s*lena
       # Negative lookahead: egg festival / egg farm are not Albany's The Egg.
       | \bat\s+the\s+egg\b(?!\s+(?:festival|farm)\b)
       | \bthe\s+egg\s+presents\b
@@ -5202,6 +5209,86 @@ def _times_union_aggregator_source_conflict(haystack: str) -> bool:
     if _STRONG_POSITIVE.search(scrubbed):
         return False
     if _COLONIE_LOCAL.search(scrubbed):
+        return False
+    return True
+
+
+# North Country / NY-21 desk copy that only names Times Union as the reporter
+# being insulted — not Cap Region place news.
+_TIMES_UNION_NORTH_COUNTRY = re.compile(
+    r"""
+    (?:
+        north\s+country\b
+      | \#ny21\b
+      | \bny[\s\-]?21\b
+      | \bconstantino\b
+      | \bwwny\b
+      | \bwcax\b
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+def _times_union_north_country_conflict(haystack: str) -> bool:
+    """True when Times Union is only cited on North Country / NY-21 copy.
+
+    Constantino / WCAX / WWNY cards keep via bare ``Times Union`` (or
+    ``Albany Times Union``) when the body is North Country politics with no
+    Cap Region place news. Scrub the masthead; Cap Region anchors still rescue.
+    """
+    if not _TIMES_UNION_TOKEN.search(haystack):
+        return False
+    if not _TIMES_UNION_NORTH_COUNTRY.search(haystack):
+        return False
+    scrubbed = _TIMES_UNION_TOKEN.sub(' ', haystack)
+    if _TIMES_UNION_CAP_REGION_RESCUE.search(scrubbed):
+        return False
+    if _ALBANY_LOCAL_RESCUE.search(scrubbed) or _ALBANY_WIRE_LOCAL_RESCUE.search(scrubbed):
+        return False
+    return True
+
+
+# Aggregator ``Albany's ABC affiliate reports:`` under Rochester / Monroe /
+# Lake Ontario copy — not Cap Region place news.
+_ALBANY_ABC_AFFILIATE = re.compile(
+    r"albany['\u2019]?s?\s+abc\s+affiliate\b",
+    re.IGNORECASE,
+)
+
+_ALBANY_ABC_REMOTE = re.compile(
+    r"""
+    (?:
+        monroe\s+county\b
+      | \brochester\b
+      | lake\s+ontario\b
+      | lake\s+america\b
+      | western\s+new\s+york\b
+      | \bwny\b
+      | \bbuffalo\b
+      | \bsyracuse\b
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+def _albany_abc_affiliate_remote_conflict(haystack: str) -> bool:
+    """True when Albany is only an ABC-affiliate attribution on remote NY news.
+
+    Cards say ``Albany's ABC affiliate reports:`` under Monroe County /
+    Rochester / Lake Ontario lawsuits. Cap Region body anchors still rescue.
+    """
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not _ALBANY_ABC_AFFILIATE.search(haystack):
+        return False
+    if not _ALBANY_ABC_REMOTE.search(haystack):
+        return False
+    scrubbed = _ALBANY_ABC_AFFILIATE.sub(' ', haystack)
+    if _TIMES_UNION_CAP_REGION_RESCUE.search(scrubbed):
+        return False
+    if _ALBANY_LOCAL_RESCUE.search(scrubbed) or _ALBANY_WIRE_LOCAL_RESCUE.search(scrubbed):
         return False
     return True
 
@@ -7850,8 +7937,12 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:times_union_mid_hudson')
         if _times_union_aggregator_source_conflict(haystack):
             return MatchResult(False, 'hard_negative:times_union_aggregator_source')
+        if _times_union_north_country_conflict(haystack):
+            return MatchResult(False, 'hard_negative:times_union_north_country')
         if _albany_mid_hudson_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_mid_hudson')
+        if _albany_abc_affiliate_remote_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_abc_affiliate_remote')
         if _local_tv_albany_national_source_conflict(haystack):
             return MatchResult(False, 'hard_negative:local_tv_albany_national_source')
         if _route_787_md_conflict(haystack, author_handle):
@@ -8099,6 +8190,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:hochul_albany_nyc_mta')
             if _albany_mid_hudson_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_mid_hudson')
+            if _albany_abc_affiliate_remote_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_abc_affiliate_remote')
             if _albany_suny_roster_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_suny_roster')
             if _albany_hashtag_geotag_conflict(haystack):

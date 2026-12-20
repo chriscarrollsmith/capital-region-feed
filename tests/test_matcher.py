@@ -8756,3 +8756,78 @@ def test_capitol_vaccine_podium_year_end_energy_precision() -> None:
         'ALBANY, NY — National Grid ends the 100-foot rule after testimony at Empire State Plaza.'
     )
     assert energy_rescue.matched
+
+
+def test_albany_abc_affiliate_remote_and_times_union_north_country_1220() -> None:
+    """2026-12-20 audit: Rochester ABC attribution / Constantino×Times Union drop."""
+    rochester = match_post(
+        'Two NY Municipalities Sue WH Over "Lake America"...',
+        alt_text=(
+            "Two NY Municipalities Sue WH Over “Lake America” Albany's ABC "
+            'affiliate reports: Monroe County Executive Adam Bello and Rochester '
+            'Mayor Malik Evans announced Friday they filed a joint federal '
+            "lawsuit challenging the Trump administration's renaming of Lake "
+            'Ontario.'
+        ),
+    )
+    assert not rochester.matched
+    assert rochester.reason == 'hard_negative:albany_abc_affiliate_remote'
+
+    abc_rescue = match_post(
+        "Albany's ABC affiliate reports: Troy Common Council passed a Lark Street budget."
+    )
+    assert abc_rescue.matched
+
+    constantino = match_post(
+        'North Country GOP to seek 2028 challenger after Constantino’s latest outburst',
+        alt_text=(
+            'The latest episode was a profanity-laden phone call between '
+            'Constantino and an Albany Times Union reporter.'
+        ),
+    )
+    assert not constantino.matched
+    assert constantino.reason == 'hard_negative:times_union_north_country'
+
+    tu_only = match_post(
+        'He seems nice',
+        alt_text=(
+            'Congressman-elect Constantino swears at and insults reporter '
+            'Constantino called the Times Union reporter creepy'
+        ),
+    )
+    assert not tu_only.matched
+    assert tu_only.reason == 'hard_negative:times_union_north_country'
+
+    tu_rescue = match_post('Times Union: Constantino visits Troy for a downtown forum.')
+    assert tu_rescue.matched
+
+    plaza_rescue = match_post(
+        'Constantino yelled at a Times Union reporter outside Empire State Plaza.'
+    )
+    assert plaza_rescue.matched
+
+
+def test_caffelena_and_broadway_deli_saratoga_1220() -> None:
+    """2026-12-20 audit FNs: compact @caffelena / Broadway Deli Spa City cards."""
+    caffe = match_post(
+        'January 2nd in Saratoga Springs at our beloved @caffelena! Come early '
+        'for the kids and family show at 3pm, or catch our full set at 8pm.'
+    )
+    assert caffe.matched
+    assert caffe.reason == 'strong_positive'
+
+    compact = match_post('January 2nd in Saratoga Springs at our beloved caffelena!')
+    assert compact.matched
+
+    deli = match_post(
+        'So we’ve been at this Deli about an hour. Way better than Xmas shopping',
+        alt_text='Map of classic Arcade style video games Broadway Deli in Saratoga Springs',
+    )
+    assert deli.matched
+    assert deli.reason == 'strong_positive'
+
+    utah = match_post(
+        'Via KSL 5 News: Semi-tractor driver charged in Saratoga Springs crash '
+        'that killed 13-year-old boy #Utah'
+    )
+    assert not utah.matched
