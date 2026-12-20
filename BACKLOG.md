@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-188 — Daily feed audit: Albany ABC Rochester / TU Constantino; Caffe Lena + Broadway Deli
-- **Status:** in progress
+- **Status:** done ([#170](https://github.com/chriscarrollsmith/capital-region-feed/pull/170))
 - **Why:** 2026-12-20 audit of last-24h AppView feed (~41 posts) found matcher
   FPs: `Albany's ABC affiliate reports` attribution under Rochester / Monroe /
   Lake Ontario suit (`albany_with_ny_context`); bare `Times Union` /
