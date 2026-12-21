@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-189 — Daily feed audit: Capitol search warrants / Troy Tribune / Albany officials energy
-- **Status:** in progress
+- **Status:** done ([#171](https://github.com/chriscarrollsmith/capital-region-feed/pull/171))
 - **Why:** 2026-12-21 audit of last-24h AppView feed (~39 posts) found matcher
   FPs: Hochul×Capitol file photo on statewide online-platform search-warrant
   deadline; `Troy Times Tribune` masthead on phishing aggregator card
