@@ -6667,11 +6667,12 @@ def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
     """True when Hochul×Albany is only a State Capitol file photo on a statewide bill.
 
     Pharmacy / PBM / "push Hochul to sign bill" wires, rural suicide-
-    prevention / post-veto budget cards, and statewide vaccine-provider
-    liability cards caption ``File photo: New York State Capitol, Albany``
-    without Cap Region place news. The bare ``hochul … albany`` strong cue
-    otherwise keeps. Plaza / Common Council / wire-local rescues still keep —
-    do not treat the Capitol stock caption itself as a rescue.
+    prevention / post-veto budget cards, statewide vaccine-provider
+    liability cards, and statewide online-platform search-warrant deadline
+    cards caption ``File photo: New York State Capitol, Albany`` without Cap
+    Region place news. The bare ``hochul … albany`` strong cue otherwise keeps.
+    Plaza / Common Council / wire-local rescues still keep — do not treat the
+    Capitol stock caption itself as a rescue.
     """
     if not re.search(r'\bhochul\b', haystack, flags=re.IGNORECASE):
         return False
@@ -6696,6 +6697,10 @@ def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
           | \bvaccin(?:e|ates?|ating|ation)\b
           | liability\s+protections?
           | providers?\s+who\s+vaccinat
+          | search\s+warrants?
+          | online\s+platforms?
+          | 72[-\s]?hour\s+deadline
+          | covered\s+online\s+platforms?
         )
         """,
         haystack,
@@ -6873,6 +6878,84 @@ def _albany_wire_statewide_energy_conflict(haystack: str) -> bool:
     # Wire-local rescues only — ``_ALBANY_LOCAL_RESCUE`` includes the Albany, NY
     # dateline itself and would never let this gate fire.
     if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+        return False
+    return True
+
+
+def _albany_officials_statewide_energy_conflict(haystack: str) -> bool:
+    """True when ``Albany officials`` fronts statewide energy / NYISO copy.
+
+    Advocacy cards stamp ``Albany officials`` on NYISO / Energy Crossroads /
+    State Senate and Assembly electric-cost wires without Cap Region place
+    news. ``albany_with_ny_context`` otherwise keeps via New York + Albany.
+    Plaza / Common Council / wire-local rescues still keep — City of Albany
+    utility copy with those anchors is Cap Region.
+    """
+    if not re.search(r'\balbany\s+officials?\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            \bnyiso\b
+          | energy\s+crossroads\b
+          | (?:new\s+york\s+)?state\s+senate\s+and\s+assembly\b
+          | fossil\s+fuels?\b[\s\S]{0,160}\b(?:
+                timeline|transition|statewide|lawmakers?
+              )\b
+          | lawmakers?\b[\s\S]{0,160}\bfossil\s+fuels?\b
+          | electric\s+(?:costs?|bills?)\b[\s\S]{0,200}\b(?:
+                (?:new\s+york\s+)?state\s+senate
+              | assembly\b
+              | \bnyiso\b
+              | fossil\s+fuels?
+              | mid[-\s]?term\s+elections?
+            )\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    return True
+
+
+# Aggregator ``Troy Times Tribune`` masthead — not Cap Region place news.
+_TROY_TIMES_TRIBUNE = re.compile(
+    r'\btroy\s+times\s+tribune\b',
+    re.IGNORECASE,
+)
+
+_TROY_TIMES_TRIBUNE_RESCUE = re.compile(
+    r"""
+    (?:
+        \btroy\b
+      | \brensselaer\b
+      | capital\s+(?:region|district)\b
+      | \#troy(?:ny|_ny)?\b
+      | \#rensselaer(?:ny|_ny)?\b
+      | empire\s+state\s+plaza
+      | \blark\s+street\b
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+def _troy_times_tribune_attribution_conflict(haystack: str) -> bool:
+    """True when Troy appears only as a ``Troy Times Tribune`` masthead.
+
+    Phishing / wire aggregators attribute statewide ``New York man`` cards to
+    a ``Troy Times Tribune`` byline without Cap Region place news. Scrub the
+    masthead; other Troy / Rensselaer / Capital Region anchors still rescue.
+    """
+    if not _TROY_TIMES_TRIBUNE.search(haystack):
+        return False
+    scrubbed = _TROY_TIMES_TRIBUNE.sub(' ', haystack)
+    if _TROY_TIMES_TRIBUNE_RESCUE.search(scrubbed):
+        return False
+    if _STRONG_POSITIVE.search(scrubbed):
         return False
     return True
 
@@ -7979,6 +8062,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_wire_statewide_bridges')
         if _albany_wire_statewide_energy_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_statewide_energy')
+        if _albany_officials_statewide_energy_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_officials_statewide_energy')
         if _albany_wire_stewart_cousins_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
         if _albany_hochul_binghamton_conflict(haystack):
@@ -8005,6 +8090,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:cdta_spanish_recipe')
         if _spa_city_hot_springs_conflict(haystack):
             return MatchResult(False, 'hard_negative:spa_city_hot_springs')
+        if _troy_times_tribune_attribution_conflict(haystack):
+            return MatchResult(False, 'hard_negative:troy_times_tribune')
         if _troy_ancient_conflict(haystack):
             return MatchResult(False, 'hard_negative:troy_ancient')
         if _troy_michigan_conflict(haystack):
@@ -8164,6 +8251,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_bridges')
             if _albany_wire_statewide_energy_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_energy')
+            if _albany_officials_statewide_energy_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_officials_statewide_energy')
             if _albany_wire_stewart_cousins_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
             if _albany_hochul_binghamton_conflict(haystack):
@@ -8341,6 +8430,9 @@ def _propose_candidate(
 
         if term == 'troy' and _troy_road_ithaca_conflict(haystack):
             return MatchResult(False, 'hard_negative:troy_road_ithaca')
+
+        if term == 'troy' and _troy_times_tribune_attribution_conflict(haystack):
+            return MatchResult(False, 'hard_negative:troy_times_tribune')
 
         if _NY_CONTEXT.search(place_haystack) or _STRONG_POSITIVE.search(haystack):
             return MatchResult(True, f'ambiguous_with_context:{term}')

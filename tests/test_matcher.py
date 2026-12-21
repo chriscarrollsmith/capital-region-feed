@@ -8831,3 +8831,61 @@ def test_caffelena_and_broadway_deli_saratoga_1220() -> None:
         'that killed 13-year-old boy #Utah'
     )
     assert not utah.matched
+
+
+def test_capitol_search_warrants_troy_tribune_albany_officials_1221() -> None:
+    """2026-12-21 audit FPs: Capitol search warrants / Troy Tribune / Albany officials energy."""
+    warrants = match_post(
+        'New York Sets 72-Hour Deadline for Search Warrants Served on Covered '
+        'Online Platforms\n\n'
+        'File photo: The New York State Capitol in Albany. Connor Scott '
+        "McManus/Pexels. New York Gov. Kathy Hochul's office announced Sunday "
+        'that she signed a law requiring certain large online platforms to '
+        'comply with qualifying search warrants within 72 hours.'
+    )
+    assert not warrants.matched
+    assert warrants.reason == 'hard_negative:hochul_albany_capitol_file_photo'
+
+    warrants_rescue = match_post(
+        'Hochul signed the search-warrant deadline after testimony at Empire State Plaza in Albany.'
+    )
+    assert warrants_rescue.matched
+
+    tribune = match_post(
+        '“New York man sentenced for involvement in business email phishing '
+        'scam” — The Troy Times Tribune\n\n#PhishingNews #Scam #Phishing',
+        alt_text=(
+            'White text on a dark blue background reads, “New York man '
+            'sentenced for involvement in business email phishing scam”. '
+            'Underneath, The Troy Times Tribune is listed as the source.'
+        ),
+    )
+    assert not tribune.matched
+    assert tribune.reason == 'hard_negative:troy_times_tribune'
+
+    tribune_rescue = match_post(
+        'The Troy Times Tribune covers a River Street fire in downtown Troy tonight.'
+    )
+    assert tribune_rescue.matched
+
+    energy = match_post(
+        'New York’s Energy Crossroads #NYISO #ElectricBills #EnergyCrisis '
+        '#RenewableEnergy #ClimatePolicy #PowerGrid',
+        alt_text=(
+            'New York’s Energy Crossroads - Cozzy Energy Solutions Albany '
+            'officials are facing mounting pressure to address escalating '
+            'electric costs and concerns about power reliability following the '
+            'recent mid-term elections, which saw record Democratic majorities '
+            'elected to the New York State Senate and Assembly. Acknowledging '
+            'the challenges, lawmakers are reassessing the state’s timeline for '
+            'transitioning away from fossil fuels'
+        ),
+    )
+    assert not energy.matched
+    assert energy.reason == 'hard_negative:albany_officials_statewide_energy'
+
+    energy_rescue = match_post(
+        'Albany officials toured Lark Street microgrids with Common Council '
+        'after the NYISO briefing.'
+    )
+    assert energy_rescue.matched
