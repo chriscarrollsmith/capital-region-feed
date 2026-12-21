@@ -17289,5 +17289,67 @@
     "regression": true,
     "alt_text": "Map of classic Arcade style video games Broadway Deli in Saratoga Springs",
     "note": "2026-12-20 audit FN: Broadway Deli arcade card in Saratoga Springs"
+  },
+  {
+    "id": "fp-capitol-file-photo-search-warrants-1221",
+    "text": "New York Sets 72-Hour Deadline for Search Warrants Served on Covered Online Platforms\n\nFile photo: The New York State Capitol in Albany. Connor Scott McManus/Pexels. New York Gov. Kathy Hochul's office announced Sunday that she signed a law requiring certain large online platforms to comply with qualifying search warrants within 72 hours.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-21 audit FP: Hochul×Capitol file photo on statewide online-platform search-warrant deadline"
+  },
+  {
+    "id": "tp-capitol-search-warrants-plaza-rescue-1221",
+    "text": "Hochul signed the search-warrant deadline after testimony at Empire State Plaza in Albany.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-21 audit TP counterpart: search-warrant deadline with Empire State Plaza rescue"
+  },
+  {
+    "id": "fp-troy-times-tribune-phishing-1221",
+    "text": "“New York man sentenced for involvement in business email phishing scam” — The Troy Times Tribune\n\n#PhishingNews #Scam #Phishing",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "White text on a dark blue background reads, “New York man sentenced for involvement in business email phishing scam”. Underneath, The Troy Times Tribune is listed as the source.",
+    "note": "2026-12-21 audit FP: Troy Times Tribune masthead on statewide phishing aggregator card"
+  },
+  {
+    "id": "tp-troy-times-tribune-downtown-rescue-1221",
+    "text": "The Troy Times Tribune covers a River Street fire in downtown Troy tonight.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-21 audit TP counterpart: Troy Times Tribune with downtown Troy rescue"
+  },
+  {
+    "id": "fp-albany-officials-energy-crossroads-1221",
+    "text": "New York’s Energy Crossroads #NYISO #ElectricBills #EnergyCrisis #RenewableEnergy #ClimatePolicy #PowerGrid",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "New York’s Energy Crossroads - Cozzy Energy Solutions Albany officials are facing mounting pressure to address escalating electric costs and concerns about power reliability following the recent mid-term elections, which saw record Democratic majorities elected to the New York State Senate and Assembly. Acknowledging the challenges, lawmakers are reassessing the state’s timeline for transitioning away from fossil fuels",
+    "note": "2026-12-21 audit FP: Albany officials + NYISO / State Senate energy crossroads statewide metonym"
+  },
+  {
+    "id": "tp-albany-officials-lark-street-rescue-1221",
+    "text": "Albany officials toured Lark Street microgrids with Common Council after the NYISO briefing.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-21 audit TP counterpart: Albany officials with Lark Street / Common Council rescue"
   }
 ]

@@ -538,6 +538,25 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-189 — Daily feed audit: Capitol search warrants / Troy Tribune / Albany officials energy
+- **Status:** in progress
+- **Why:** 2026-12-21 audit of last-24h AppView feed (~39 posts) found matcher
+  FPs: Hochul×Capitol file photo on statewide online-platform search-warrant
+  deadline; `Troy Times Tribune` masthead on phishing aggregator card
+  (`ambiguous_with_context:troy`); `Albany officials` + NYISO / State Senate
+  Energy Crossroads statewide metonym (`albany_with_ny_context`). Planned FN
+  AppView slate (8) found 0 Cap Region floor misses (`#CapitalRegion` blocked;
+  Saratoga Springs / upstateny / Caroline Street / KALB off-region or empty).
+  Soft-prior residuals (Essex Almanack; Town of Russia; troyrewind Krampus)
+  not counted as new matcher FPs. Folds unmerged #170 onto tip.
+- **Work:**
+  - Extend Hochul×Capitol file-photo topics for search warrants / online platforms.
+  - Troy Times Tribune masthead attribution gate with Cap Region rescues.
+  - Albany officials × statewide energy / NYISO gate with civic rescues.
+  - Grow eval + fn_search log; fold #170 onto tip.
+- **Done when:** Audited FPs drop; Plaza / downtown Troy / Lark Street rescues
+  keep; eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-188 — Daily feed audit: Albany ABC Rochester / TU Constantino; Caffe Lena + Broadway Deli
 - **Status:** done ([#170](https://github.com/chriscarrollsmith/capital-region-feed/pull/170))
 - **Why:** 2026-12-20 audit of last-24h AppView feed (~41 posts) found matcher
