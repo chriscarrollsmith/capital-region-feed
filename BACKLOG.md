@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-190 — Daily feed audit: Capitol Dignity / dateline Hochul policy / WRGB / metonym
-- **Status:** in progress
+- **Status:** done ([#172](https://github.com/chriscarrollsmith/capital-region-feed/pull/172))
 - **Why:** 2026-12-22 audit of last-24h AppView feed (~67 posts) found matcher
   FPs: Hochul×Capitol file photo on Traveling With Dignity Act; State Street
   government-buildings file photo on Medicaid social adult day care; Capitol
