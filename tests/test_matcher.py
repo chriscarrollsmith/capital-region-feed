@@ -8889,3 +8889,148 @@ def test_capitol_search_warrants_troy_tribune_albany_officials_1221() -> None:
         'after the NYISO briefing.'
     )
     assert energy_rescue.matched
+
+
+def test_capitol_dignity_dateline_wrgb_metonym_1222() -> None:
+    """2026-12-22 audit FPs: Capitol Dignity / dateline policy / WRGB / metonym."""
+    dignity = match_post(
+        'Hochul Signs Traveling With Dignity Act, With Changes Still Ahead\n\n'
+        'New York State Capitol, Albany, file photo: Carol M. Highsmith / '
+        'Library of Congress (cropped). New York Gov. Kathy Hochul signed the '
+        'Traveling With Dignity Act on Dec. 19. It calls for adult-sized '
+        'changing tables at certain public venues.'
+    )
+    assert not dignity.matched
+    assert dignity.reason == 'hard_negative:hochul_albany_capitol_file_photo'
+
+    medicaid = match_post(
+        'Federal Medicaid Funding for New York Social Adult Day Care Ends '
+        'March 19\n\n'
+        'File photo: New York state government buildings on State Street in '
+        "Albany, May 2022. Federal Medicaid funding under New York's waiver "
+        'for social adult day care will end March 19, 2027.'
+    )
+    assert not medicaid.matched
+    assert medicaid.reason == 'hard_negative:albany_capitol_file_photo_medicaid'
+
+    grants = match_post(
+        'New York Awards $72.4 Million to 268 Local Law Enforcement Agencies\n\n'
+        'File photo: The New York State Capitol in Albany. New York awarded '
+        '$72.4 million Monday to help 268 local law enforcement agencies '
+        'outside New York City buy technology.'
+    )
+    assert not grants.matched
+    assert grants.reason == 'hard_negative:albany_capitol_file_photo_law_enforcement'
+
+    senate = match_post(
+        'Moderate suburban and upstate Democrats pushed back against a bid by '
+        'Mayor Zohran Mamdani and DSA allies to elevate State Sen. Julia '
+        'Salazar to New York State Senate leadership.',
+        alt_text=(
+            'New York State Capitol in Albany with inset portraits of state '
+            'Sen. Julia Salazar and Senate Majority Leader Shelley Mayer'
+        ),
+    )
+    assert not senate.matched
+    assert senate.reason == 'hard_negative:albany_capitol_file_photo_senate_leadership'
+
+    shake = match_post(
+        'amsterdamnews.com/news/2026/12...',
+        alt_text=(
+            'How state assemblymember Phara Souffrant Forrest is looking to '
+            'shake up Albany in her new term'
+        ),
+    )
+    assert not shake.matched
+    assert shake.reason == 'hard_negative:albany_statehouse_metonym'
+
+    lobby = match_post(
+        'Waymo wants New York. Cab drivers, Uber, and a task force stand in '
+        'the way. #Waymo #Robotaxis',
+        alt_text=(
+            'Waymo is lobbying Albany to legalize robotaxis statewide while '
+            'New York City launches its own task force.'
+        ),
+    )
+    assert not lobby.matched
+    assert lobby.reason == 'hard_negative:albany_statehouse_metonym'
+
+    fair_price = match_post(
+        'A returning customer receives a special offer from their favorite local business.',
+        alt_text=(
+            "3C Statement on Governor Hochul's Veto of the One Fair Price "
+            'Act - Connected Commerce Council ALBANY, N.Y. (December 19, '
+            '2026) — Connected Commerce Council (3C) Executive Director '
+            "released the following statement in response to Governor Hochul's "
+            'veto of the One Fair Price Act.'
+        ),
+    )
+    assert not fair_price.matched
+    assert fair_price.reason == 'hard_negative:albany_wire_statewide_hochul_policy'
+
+    data_centers = match_post(
+        'ICYMI: How NY Gov. Hochul Can Protect New Yorkers from Data Centers\n\n'
+        'Albany, N.Y. — Over the weekend, a new op-ed outlined how Governor '
+        'Hochul can protect New Yorkers from rising energy bills tied to '
+        'data centers.'
+    )
+    assert not data_centers.matched
+    assert data_centers.reason == 'hard_negative:albany_wire_statewide_hochul_policy'
+
+    veterans = match_post(
+        "Our veterans and their families shouldn't have to struggle to find "
+        'out what care options are available for them at home.',
+        alt_text=(
+            "Bill to expand notice of veterans' home care services "
+            'signed into law - The River Reporter Albany, NY – Governor '
+            'Hochul signed bill A7627B/S7786B into law to authorize the '
+            'Department of Veterans’ Services to collaborate with relevant '
+            'offices.'
+        ),
+    )
+    assert not veterans.matched
+    assert veterans.reason == 'hard_negative:albany_wire_statewide_hochul_policy'
+
+    aoc = match_post(
+        'New York Gov. Kathy Hochul Endorses AOC to Replace Chuck Schumer in Senate',
+        alt_text=(
+            'ALBANY, NEW YORK — New York Democratic Gov. Kathy Hochul '
+            'endorsed Rep. Alexandria Ocasio-Cortez for U.S. Senate.'
+        ),
+    )
+    assert not aoc.matched
+    assert aoc.reason == 'hard_negative:albany_wire_statewide_hochul_policy'
+
+    wrgb = match_post(
+        '“Our law ensures that law enforcement gets timely access to the '
+        'evidence they need from these platforms.” – Senator Michelle Hinchey '
+        'cbs6albany.com/news/local/n...',
+        alt_text=(
+            'New law sets 72-hour deadline for social media platforms to '
+            'respond to search warrants WRGB CBS 6 provides local news, '
+            'weather forecasts, traffic updates, notices of events and items '
+            'of interest in the community, sports and entertainment '
+            'programming for Albany, New York and nearby towns.'
+        ),
+    )
+    assert not wrgb.matched
+    assert wrgb.reason == 'hard_negative:wrgb_about_boilerplate'
+
+    plaza = match_post(
+        'Hochul signed the Traveling With Dignity Act after a briefing at '
+        'Empire State Plaza in Albany.'
+    )
+    assert plaza.matched
+
+    climate = match_post(
+        'Albany releases first draft climate action plan in 15 years, mayor '
+        'says\n\n'
+        "ALBANY, N.Y. (WRGB) — Albany's mayor says her city has developed a "
+        'draft climate action plan for the first time in 15 years.'
+    )
+    assert climate.matched
+
+    lark = match_post(
+        'Waymo is lobbying Albany after a Lark Street small-business forum with the Common Council.'
+    )
+    assert lark.matched
