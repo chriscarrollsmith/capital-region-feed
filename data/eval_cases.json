@@ -17351,5 +17351,152 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-21 audit TP counterpart: Albany officials with Lark Street / Common Council rescue"
+  },
+  {
+    "id": "fp-capitol-file-photo-traveling-dignity-1222",
+    "text": "Hochul Signs Traveling With Dignity Act, With Changes Still Ahead\n\nNew York State Capitol, Albany, file photo: Carol M. Highsmith / Library of Congress (cropped). New York Gov. Kathy Hochul signed the Traveling With Dignity Act on Dec. 19. It calls for adult-sized changing tables at certain public venues.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-22 audit FP: Hochul×Capitol file photo on Traveling With Dignity Act"
+  },
+  {
+    "id": "tp-capitol-dignity-plaza-rescue-1222",
+    "text": "Hochul signed the Traveling With Dignity Act after a briefing at Empire State Plaza in Albany.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-22 audit TP counterpart: Dignity Act with Empire State Plaza rescue"
+  },
+  {
+    "id": "fp-capitol-state-street-medicaid-sadc-1222",
+    "text": "Federal Medicaid Funding for New York Social Adult Day Care Ends March 19\n\nFile photo: New York state government buildings on State Street in Albany, May 2022. Federal Medicaid funding under New York's waiver for social adult day care will end March 19, 2027.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-22 audit FP: State Street government buildings file photo on statewide Medicaid SADC"
+  },
+  {
+    "id": "fp-capitol-file-photo-le-grants-1222",
+    "text": "New York Awards $72.4 Million to 268 Local Law Enforcement Agencies\n\nFile photo: The New York State Capitol in Albany. New York awarded $72.4 million Monday to help 268 local law enforcement agencies outside New York City buy technology.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-22 audit FP: Capitol file photo on statewide law-enforcement grants"
+  },
+  {
+    "id": "fp-capitol-senate-leadership-mamdani-1222",
+    "text": "Moderate suburban and upstate Democrats pushed back against a bid by Mayor Zohran Mamdani and DSA allies to elevate State Sen. Julia Salazar to New York State Senate leadership.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "New York State Capitol in Albany with inset portraits of state Sen. Julia Salazar and Senate Majority Leader Shelley Mayer",
+    "note": "2026-12-22 audit FP: Capitol-in-Albany photo on statewide Senate leadership"
+  },
+  {
+    "id": "fp-shake-up-albany-assembly-1222",
+    "text": "amsterdamnews.com/news/2026/12...",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "How state assemblymember Phara Souffrant Forrest is looking to shake up Albany in her new term",
+    "note": "2026-12-22 audit FP: shake up Albany capital metonym for Brooklyn Assemblymember"
+  },
+  {
+    "id": "fp-lobbying-albany-waymo-1222",
+    "text": "Waymo wants New York. Cab drivers, Uber, and a task force stand in the way. #Waymo #Robotaxis",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Waymo is lobbying Albany to legalize robotaxis statewide while New York City launches its own task force.",
+    "note": "2026-12-22 audit FP: lobbying Albany robotaxi capital metonym"
+  },
+  {
+    "id": "tp-lobbying-albany-lark-street-rescue-1222",
+    "text": "Waymo is lobbying Albany after a Lark Street small-business forum with the Common Council.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-22 audit TP counterpart: lobbying Albany with Lark Street / Common Council rescue"
+  },
+  {
+    "id": "fp-albany-dateline-one-fair-price-1222",
+    "text": "A returning customer receives a special offer from their favorite local business.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "3C Statement on Governor Hochul's Veto of the One Fair Price Act - Connected Commerce Council ALBANY, N.Y. (December 19, 2026) — Connected Commerce Council (3C) Executive Director released the following statement in response to Governor Hochul's veto of the One Fair Price Act.",
+    "note": "2026-12-22 audit FP: ALBANY, N.Y. dateline on One Fair Price Act veto"
+  },
+  {
+    "id": "fp-albany-dateline-data-centers-1222",
+    "text": "ICYMI: How NY Gov. Hochul Can Protect New Yorkers from Data Centers\n\nAlbany, N.Y. — Over the weekend, a new op-ed outlined how Governor Hochul can protect New Yorkers from rising energy bills tied to data centers.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-22 audit FP: Albany dateline on statewide Hochul data-center op-ed"
+  },
+  {
+    "id": "fp-albany-dateline-veterans-home-care-1222",
+    "text": "Our veterans and their families shouldn't have to struggle to find out what care options are available for them at home.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Bill to expand notice of veterans' home care services signed into law - The River Reporter Albany, NY – Governor Hochul signed bill A7627B/S7786B into law to authorize the Department of Veterans’ Services to collaborate with relevant offices.",
+    "note": "2026-12-22 audit FP: Albany, NY dateline on statewide veterans home-care bill"
+  },
+  {
+    "id": "fp-albany-dateline-hochul-aoc-1222",
+    "text": "New York Gov. Kathy Hochul Endorses AOC to Replace Chuck Schumer in Senate",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "ALBANY, NEW YORK — New York Democratic Gov. Kathy Hochul endorsed Rep. Alexandria Ocasio-Cortez for U.S. Senate.",
+    "note": "2026-12-22 audit FP: ALBANY, NEW YORK dateline on Hochul×AOC endorsement"
+  },
+  {
+    "id": "fp-wrgb-boilerplate-search-warrants-1222",
+    "text": "“Our law ensures that law enforcement gets timely access to the evidence they need from these platforms.” – Senator Michelle Hinchey cbs6albany.com/news/local/n...",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "New law sets 72-hour deadline for social media platforms to respond to search warrants WRGB CBS 6 provides local news, weather forecasts, traffic updates, notices of events and items of interest in the community, sports and entertainment programming for Albany, New York and nearby towns.",
+    "note": "2026-12-22 audit FP: WRGB about-boilerplate Albany, New York under statewide search-warrant card"
+  },
+  {
+    "id": "tp-albany-climate-action-plan-mayor-1222",
+    "text": "Albany releases first draft climate action plan in 15 years, mayor says\n\nALBANY, N.Y. (WRGB) — Albany's mayor says her city has developed a draft climate action plan for the first time in 15 years.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-22 audit TP: City of Albany mayor climate action plan keeps"
   }
 ]

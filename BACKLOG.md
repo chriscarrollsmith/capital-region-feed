@@ -538,6 +538,27 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-190 — Daily feed audit: Capitol Dignity / dateline Hochul policy / WRGB / metonym
+- **Status:** in progress
+- **Why:** 2026-12-22 audit of last-24h AppView feed (~67 posts) found matcher
+  FPs: Hochul×Capitol file photo on Traveling With Dignity Act; State Street
+  government-buildings file photo on Medicaid social adult day care; Capitol
+  file photo on statewide LE technology grants; Capitol-in-Albany photo on
+  Mamdani/Salazar Senate leadership; `shake up Albany` / `lobbying Albany`
+  statehouse metonyms; `ALBANY, N.Y.` / `ALBANY, NEW YORK` datelines on One
+  Fair Price veto, data-center op-ed, veterans home-care signing, and
+  Hochul×AOC endorsement; WRGB about-boilerplate `Albany, New York` under a
+  statewide search-warrant card. Planned FN AppView slate (8) found 0 Cap
+  Region floor misses (`#TroyNY` blocked; Saratoga Springs / GlobalFoundries /
+  Price Chopper / KALB off-region or already kept). Soft-prior residuals
+  (Cooperstown; Almanack wood frog) not counted. Folds unmerged #171 onto tip.
+- **Work:**
+  - Extend Capitol file-photo topics / captions; LE-grant and Senate-leadership gates.
+  - Albany dateline × Hochul statewide policy gate; WRGB boilerplate scrub gate.
+  - Statehouse metonym: shake up / lobbying Albany; grow eval + fn_search log.
+- **Done when:** Audited FPs drop; Plaza / Lark Street / City of Albany rescues
+  keep; eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-189 — Daily feed audit: Capitol search warrants / Troy Tribune / Albany officials energy
 - **Status:** done ([#171](https://github.com/chriscarrollsmith/capital-region-feed/pull/171))
 - **Why:** 2026-12-21 audit of last-24h AppView feed (~39 posts) found matcher
