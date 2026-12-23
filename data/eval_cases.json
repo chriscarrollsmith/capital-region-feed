@@ -17498,5 +17498,109 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-22 audit TP: City of Albany mayor climate action plan keeps"
+  },
+  {
+    "id": "fp-albany-dateline-measles-outbreak-1223",
+    "text": "New York measles cases pass 500 as outbreak grows, with two deaths this year\n\nAlbany, Dec 22 (SocialNews.XYZ) — New York's measles outbreak passed 500 cases on Tuesday, the state health department reported, as the highly contagious disease continues to spread across the country.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-23 audit FP: Albany dateline on statewide measles outbreak"
+  },
+  {
+    "id": "fp-albany-dateline-hochul-stalking-laws-1223",
+    "text": "#NewYork Gov. Kathy #Hochul signed 4 laws expanding protections for #stalking, #harassment & domestic violence.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Hochul Signs Four Laws Expanding Protections For Stalking, Domestic Violence Victims ALBANY, N.Y. (VINnews) — New York Gov. Kathy Hochul signed four bills Monday aimed at strengthening protections for victims of stalking, harassment, domestic violence and other crimes.",
+    "note": "2026-12-23 audit FP: ALBANY, N.Y. dateline on Hochul stalking/DV package"
+  },
+  {
+    "id": "fp-albany-dash-hochul-period-products-1223",
+    "text": "“Period products should be as commonly accessible in public restrooms as soap and toilet paper.” — Senator Michelle Hinchey",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "New law requires free period products in state-owned public buildings ALBANY – Governor Kathy Hochul has signed legislation requiring public buildings owned and operated by the state Office of General Services to provide free period products.",
+    "note": "2026-12-23 audit FP: ALBANY – Hochul statewide period-products mandate"
+  },
+  {
+    "id": "fp-albany-dateline-journalism-tax-credit-1223",
+    "text": "Strong local news depends on journalists. New York's $30M-a-year tax credit helps outlets keep them and hire more.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Local News Organizations Across New York Celebrate Historic Investment in Local Journalism ALBANY, N.Y. — The Empire State Local News Coalition celebrated New York’s nation-leading journalism tax credit.",
+    "note": "2026-12-23 audit FP: ALBANY, N.Y. dateline on statewide journalism tax credit"
+  },
+  {
+    "id": "fp-albany-dateline-dec-fishing-troy-record-1223",
+    "text": "NY sets new freshwater fishing rules for walleye, northern pike – Troy Record\n\nALBANY, N.Y. — The New York State Department of Environmental Conservation adopted northern pike and walleye fishing regulations.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-23 audit FP: ALBANY, N.Y. + Troy Record masthead on statewide DEC fishing rules"
+  },
+  {
+    "id": "fp-times-union-upstate-refugees-1223",
+    "text": "New York is built on the strength of immigrants and refugees. Over the past decade, refugee arrivals have contributed to population and economic growth across upstate New York.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Refugees contribute to population growth in upstate cities In an analysis of state and federal data, the Times Union found most refugees resettled in five upstate counties, supporting population growth.",
+    "note": "2026-12-23 audit FP: bare Times Union on statewide upstate refugee copy"
+  },
+  {
+    "id": "tp-from-saratoga-springs-travel-1223",
+    "text": "Drove down to Croton in Westchester County from Saratoga Springs and back today for the Christmas Cassoulet Quest.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-23 audit TP/FN: from Saratoga Springs travel keep"
+  },
+  {
+    "id": "tp-capital-region-measles-dashboard-1223",
+    "text": "Two cases of measles have been reported in the Capital Region for the first time this season.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-23 audit TP: Capital Region measles dashboard keeps"
+  },
+  {
+    "id": "tp-plaza-period-products-briefing-1223",
+    "text": "Hochul signed a period products bill after a briefing at Empire State Plaza in Albany.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-23 audit TP: Plaza rescue on period-products signing"
+  },
+  {
+    "id": "tp-times-union-albany-county-refugees-1223",
+    "text": "The Times Union covers refugee resettlement at Albany County’s welcome center on Lark Street.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-23 audit TP: Times Union + Albany County / Lark Street refugee keep"
   }
 ]

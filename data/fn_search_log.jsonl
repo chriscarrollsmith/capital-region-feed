@@ -751,3 +751,11 @@
 {"used_at": "2026-12-22T09:05:17Z", "query": "peppermint pig", "family": "nickname", "status": "ok", "hits": 2, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-22 audit: Philly candy / Cocteau Twins song; no Cap Region FNs"}
 {"used_at": "2026-12-22T09:05:17Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 12, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-22 audit: De Kalb NWS / ACARS / German Kalb noise; no Cap Region FNs"}
 {"used_at": "2026-12-22T09:05:17Z", "query": "#TroyNY", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-22 audit: searchPosts returns 400 for hashtag queries"}
+{"used_at": "2026-12-23T09:02:46Z", "query": "Palace Theatre", "family": "venue", "status": "ok", "hits": 8, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-23T09:02:46Z", "query": "ScotlandShop", "family": "institution", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-23T09:02:47Z", "query": "Saratoga Springs", "family": "bare_place", "status": "ok", "hits": 10, "false_negatives": 1, "false_negative_ids": ["at://did:plc:iffxsfvhj6nh6ll6zrvda6b5/app.bsky.feed.post/3n5c6jszucc2b"], "notes": ""}
+{"used_at": "2026-12-23T09:02:47Z", "query": "Rensselaer waterfront", "family": "neighborhood", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-23T09:02:47Z", "query": "this weekend Albany", "family": "event_phrase", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-23T09:02:47Z", "query": "peppermint pig", "family": "nickname", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-23T09:02:47Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 13, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-23T09:02:47Z", "query": "#CapitalRegion", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}

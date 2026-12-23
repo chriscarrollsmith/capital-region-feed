@@ -538,6 +538,25 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-191 — Daily feed audit: measles / stalking / period products / journalism tax / DEC fishing / TU upstate; keep from Saratoga Springs
+- **Status:** in progress
+- **Why:** 2026-12-23 audit of last-24h AppView feed (~54 posts) found matcher
+  FPs: Albany dateline on statewide measles outbreak; `ALBANY, N.Y.` / `ALBANY –`
+  Hochul stalking/DV and period-products packages; `ALBANY, N.Y.` journalism tax
+  credit; `ALBANY, N.Y.` + Troy Record masthead on statewide DEC fishing rules;
+  bare Times Union on statewide upstate refugee copy. Planned FN AppView slate
+  (8) found 1 Cap Region floor miss (`from Saratoga Springs` travel;
+  `#CapitalRegion` blocked; Palace Theatre / KALB / others off-region or empty).
+  Salazar Capitol / Waymo lobbying Albany already gated on #172 tip. Soft-prior
+  residuals (Empire Report Albany to-do; CREEP Act) not counted. Folds unmerged
+  #172 onto tip.
+- **Work:**
+  - Albany dateline measles / journalism-tax / DEC-fishing gates; Hochul policy
+    topics for stalking / period products; Times Union upstate-refugee gate.
+  - Strong cue `from Saratoga Springs`; grow eval + fn_search log; fold #172.
+- **Done when:** Audited FPs drop; Plaza / Lark Street / Capital Region measles
+  rescues keep; eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-190 — Daily feed audit: Capitol Dignity / dateline Hochul policy / WRGB / metonym
 - **Status:** done ([#172](https://github.com/chriscarrollsmith/capital-region-feed/pull/172))
 - **Why:** 2026-12-22 audit of last-24h AppView feed (~67 posts) found matcher
