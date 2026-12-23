@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-191 — Daily feed audit: measles / stalking / period products / journalism tax / DEC fishing / TU upstate; keep from Saratoga Springs
-- **Status:** in progress
+- **Status:** done ([#173](https://github.com/chriscarrollsmith/capital-region-feed/pull/173))
 - **Why:** 2026-12-23 audit of last-24h AppView feed (~54 posts) found matcher
   FPs: Albany dateline on statewide measles outbreak; `ALBANY, N.Y.` / `ALBANY –`
   Hochul stalking/DV and period-products packages; `ALBANY, N.Y.` journalism tax
