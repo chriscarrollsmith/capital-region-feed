@@ -891,6 +891,9 @@ _STRONG_POSITIVE = re.compile(
       # Venue / show cards say "in Saratoga Springs at …" without ", NY".
       # Utah crash wires use "in Saratoga Springs crash", not "at".
       | \bin\s+saratoga\s+springs\s+at\b
+      # Travel posts say "from Saratoga Springs" / "drove … from Saratoga Springs"
+      # without ", NY". Utah / Disney tokens still hard-negative first.
+      | \bfrom\s+saratoga\s+springs\b
       # Farmers' market / filming cards often omit ", NY".
       # Possessive ``farmers' market`` / typoed ``filming a move`` included.
       | saratoga\s+springs\s+farmers?['\u2019]?\s*markets?\b
@@ -6966,18 +6969,24 @@ def _albany_wire_statewide_energy_conflict(haystack: str) -> bool:
 def _albany_wire_statewide_hochul_policy_conflict(haystack: str) -> bool:
     """True when an Albany dateline fronts statewide Hochul policy copy.
 
-    Cards stamp ``ALBANY, N.Y.`` / ``ALBANY, NEW YORK`` on One Fair Price Act
-    vetoes, statewide data-center energy op-eds, veterans home-care bill
-    signings, and Hochul×AOC/Schumer endorsement wires without Cap Region
-    place news. Plaza / Lark Street / wire-local rescues still keep — do not
-    use ``_ALBANY_LOCAL_RESCUE`` (it matches the dateline). Malta /
-    GlobalFoundries / Clifton Park anchors keep real Cap Region data-center
-    copy.
+    Cards stamp ``ALBANY, N.Y.`` / ``ALBANY, NEW YORK`` / ``ALBANY –`` on One
+    Fair Price Act vetoes, statewide data-center energy op-eds, veterans
+    home-care bill signings, Hochul×AOC/Schumer endorsement wires, stalking /
+    domestic-violence protection packages, and statewide period-product mandates
+    without Cap Region place news. Plaza / Lark Street / wire-local rescues
+    still keep — do not use ``_ALBANY_LOCAL_RESCUE`` (it matches the dateline).
+    Malta / GlobalFoundries / Clifton Park anchors keep real Cap Region
+    data-center copy.
     """
     if not re.search(
-        r'\balbany,?\s*(?:n\.?\s*y\.?|new\s+york)\b',
+        r"""
+        (?:
+            \balbany,?\s*(?:n\.?\s*y\.?|new\s+york)\b
+          | \balbany\s*[–—\-:]\s*(?:gov(?:ernor)?\s+)?(?:kathy\s+)?hochul\b
+        )
+        """,
         haystack,
-        flags=re.IGNORECASE,
+        flags=re.IGNORECASE | re.VERBOSE,
     ):
         return False
     if not re.search(r'\bhochul\b', haystack, flags=re.IGNORECASE):
@@ -6995,6 +7004,10 @@ def _albany_wire_statewide_hochul_policy_conflict(haystack: str) -> bool:
             )\b
           | \b(?:\baoc\b|ocasio[-\s]?cortez|schumer)\b[\s\S]{0,160}
             endors(?:es|ed|ing)\b
+          | \bstalking\b
+          | domestic\s+violence\b
+          | period\s+products?\b
+          | menstrual\s+products?\b
         )
         """,
         haystack,
@@ -7017,6 +7030,178 @@ def _albany_wire_statewide_hochul_policy_conflict(haystack: str) -> bool:
         haystack,
         flags=re.IGNORECASE | re.VERBOSE,
     ):
+        return False
+    return True
+
+
+def _albany_wire_statewide_measles_conflict(haystack: str) -> bool:
+    """True when Albany is only an HQ dateline for statewide measles wires.
+
+    Aggregator cards stamp ``Albany, Dec …`` / ``ALBANY, N.Y.`` on New York
+    measles outbreak / state-health case counts without Cap Region place news.
+    Capital Region measles dashboard copy and civic / plaza rescues still keep.
+    """
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(r'\bmeasles\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            measles\s+outbreak\b
+          | measles\s+cases?\b
+          | state\s+health\s+department\b[\s\S]{0,120}\bmeasles\b
+          | \bmeasles\b[\s\S]{0,120}state\s+health\s+department\b
+          | new\s+york['\u2019]?s?\s+measles\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            capital\s+(?:region|district)\b
+          | \#albanyny\b
+          | albany\s+common\s+council\b
+          | empire\s+state\s+plaza
+          | \blark\s+street\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _albany_wire_statewide_journalism_tax_conflict(haystack: str) -> bool:
+    """True when an Albany dateline fronts statewide journalism tax-credit copy.
+
+    Coalition / Empire Report cards stamp ``ALBANY, N.Y.`` on New York's
+    journalism / local-news tax credit without Cap Region place news. Plaza /
+    Lark Street / wire-local rescues still keep.
+    """
+    if not re.search(
+        r'\balbany,?\s*(?:n\.?\s*y\.?|new\s+york)\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            journalism\s+tax\s+credit\b
+          | local\s+news\s+tax\s+credit\b
+          | local\s+news\s+organizations?\b[\s\S]{0,120}tax\s+credit\b
+          | tax\s+credit\b[\s\S]{0,120}local\s+(?:news|journalism)\b
+          | empire\s+state\s+local\s+news\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            \blark\s+street\b
+          | empire\s+state\s+plaza
+          | albany\s+common\s+council\b
+          | capital\s+(?:region|district)\b
+          | \#albanyny\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _albany_wire_statewide_fishing_conflict(haystack: str) -> bool:
+    """True when an Albany dateline fronts statewide DEC fishing-rule wires.
+
+    Aggregator cards stamp ``ALBANY, N.Y.`` (often with a Troy Record masthead)
+    on statewide walleye / northern-pike / freshwater fishing regulations
+    without Cap Region place news. Plaza / downtown Troy / wire-local rescues
+    still keep.
+    """
+    if not re.search(
+        r'\balbany,?\s*(?:n\.?\s*y\.?|new\s+york)\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            freshwater\s+fishing\b
+          | fishing\s+rules?\b
+          | fishing\s+regulations?\b
+          | \bwalleye\b
+          | northern\s+pike\b
+          | department\s+of\s+environmental\s+conservation\b
+          | \bdec\b[\s\S]{0,80}(?:fishing|walleye|pike)\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            downtown\s+troy\b
+          | \btroy\s*,?\s*(?:ny|n\.y\.)\b
+          | \blark\s+street\b
+          | empire\s+state\s+plaza
+          | albany\s+common\s+council\b
+          | capital\s+(?:region|district)\b
+          | \#albanyny\b
+          | \#troyny\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _times_union_statewide_upstate_conflict(haystack: str) -> bool:
+    """True when Times Union is only cited on statewide upstate refugee copy.
+
+    Advocacy cards keep via bare ``Times Union`` when the body is statewide
+    refugee resettlement / upstate-cities population growth with no Cap Region
+    place news. Scrub the masthead; Cap Region anchors still rescue.
+    """
+    if not _TIMES_UNION_TOKEN.search(haystack):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            refugees?\b[\s\S]{0,120}upstate\b
+          | upstate\b[\s\S]{0,120}refugees?\b
+          | refugees?\b[\s\S]{0,80}(?:upstate\s+)?(?:cities|counties)\b
+          | population\s+growth\b[\s\S]{0,80}upstate\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    scrubbed = _TIMES_UNION_TOKEN.sub(' ', haystack)
+    if _TIMES_UNION_CAP_REGION_RESCUE.search(scrubbed):
+        return False
+    if _ALBANY_LOCAL_RESCUE.search(scrubbed) or _ALBANY_WIRE_LOCAL_RESCUE.search(scrubbed):
         return False
     return True
 
@@ -8199,6 +8384,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:times_union_aggregator_source')
         if _times_union_north_country_conflict(haystack):
             return MatchResult(False, 'hard_negative:times_union_north_country')
+        if _times_union_statewide_upstate_conflict(haystack):
+            return MatchResult(False, 'hard_negative:times_union_statewide_upstate')
         if _albany_mid_hudson_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_mid_hudson')
         if _albany_abc_affiliate_remote_conflict(haystack):
@@ -8241,6 +8428,12 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_wire_statewide_energy')
         if _albany_wire_statewide_hochul_policy_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_statewide_hochul_policy')
+        if _albany_wire_statewide_measles_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_wire_statewide_measles')
+        if _albany_wire_statewide_journalism_tax_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_wire_statewide_journalism_tax')
+        if _albany_wire_statewide_fishing_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_wire_statewide_fishing')
         if _albany_officials_statewide_energy_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_officials_statewide_energy')
         if _albany_wire_stewart_cousins_conflict(haystack):
@@ -8438,6 +8631,12 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_energy')
             if _albany_wire_statewide_hochul_policy_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_hochul_policy')
+            if _albany_wire_statewide_measles_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_wire_statewide_measles')
+            if _albany_wire_statewide_journalism_tax_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_wire_statewide_journalism_tax')
+            if _albany_wire_statewide_fishing_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_wire_statewide_fishing')
             if _albany_officials_statewide_energy_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_officials_statewide_energy')
             if _albany_wire_stewart_cousins_conflict(haystack):
@@ -8488,6 +8687,7 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:columbia_county_albany_rensselaer')
             if _NY_CONTEXT.search(place_haystack):
                 return MatchResult(True, 'albany_with_ny_context')
+
             if _STRONG_POSITIVE.search(haystack):
                 return MatchResult(True, 'albany_with_local_cue')
             prior = _soft_prior_ambiguous(author_did, soft_prior_dids, term)

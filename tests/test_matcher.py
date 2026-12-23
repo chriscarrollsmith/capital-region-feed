@@ -9034,3 +9034,105 @@ def test_capitol_dignity_dateline_wrgb_metonym_1222() -> None:
         'Waymo is lobbying Albany after a Lark Street small-business forum with the Common Council.'
     )
     assert lark.matched
+
+
+def test_albany_wire_measles_journalism_fishing_and_from_saratoga_1223() -> None:
+    """2026-12-23 audit: statewide Albany wires drop; from Saratoga Springs keeps."""
+    measles = match_post(
+        'New York measles cases pass 500 as outbreak grows, with two deaths '
+        "this year\n\nAlbany, Dec 22 (SocialNews.XYZ) — New York's measles "
+        'outbreak passed 500 cases on Tuesday, the state health department '
+        'reported, as the highly contagious disease continues to spread '
+        'across the country.'
+    )
+    assert not measles.matched
+    assert measles.reason == 'hard_negative:albany_wire_statewide_measles'
+
+    stalking = match_post(
+        '#NewYork Gov. Kathy #Hochul signed 4 laws expanding protections for '
+        '#stalking, #harassment & domestic violence.',
+        alt_text=(
+            'Hochul Signs Four Laws Expanding Protections For Stalking, '
+            'Domestic Violence Victims ALBANY, N.Y. (VINnews) — New York '
+            'Gov. Kathy Hochul signed four bills Monday aimed at '
+            'strengthening protections for victims of stalking, harassment, '
+            'domestic violence and other crimes.'
+        ),
+    )
+    assert not stalking.matched
+    assert stalking.reason == 'hard_negative:albany_wire_statewide_hochul_policy'
+
+    period = match_post(
+        '“Period products should be as commonly accessible in public '
+        'restrooms as soap and toilet paper.” — Senator Michelle Hinchey',
+        alt_text=(
+            'New law requires free period products in state-owned public '
+            'buildings ALBANY – Governor Kathy Hochul has signed legislation '
+            'requiring public buildings owned and operated by the state '
+            'Office of General Services to provide free period products.'
+        ),
+    )
+    assert not period.matched
+    assert period.reason == 'hard_negative:albany_wire_statewide_hochul_policy'
+
+    journalism = match_post(
+        "Strong local news depends on journalists. New York's $30M-a-year "
+        'tax credit helps outlets keep them and hire more.',
+        alt_text=(
+            'Local News Organizations Across New York Celebrate Historic '
+            'Investment in Local Journalism ALBANY, N.Y. — The Empire State '
+            'Local News Coalition celebrated New York’s nation-leading '
+            'journalism tax credit.'
+        ),
+    )
+    assert not journalism.matched
+    assert journalism.reason == 'hard_negative:albany_wire_statewide_journalism_tax'
+
+    fishing = match_post(
+        'NY sets new freshwater fishing rules for walleye, northern pike – '
+        'Troy Record\n\n'
+        'ALBANY, N.Y. — The New York State Department of Environmental '
+        'Conservation adopted northern pike and walleye fishing regulations.'
+    )
+    assert not fishing.matched
+    assert fishing.reason == 'hard_negative:albany_wire_statewide_fishing'
+
+    refugees = match_post(
+        'New York is built on the strength of immigrants and refugees. Over '
+        'the past decade, refugee arrivals have contributed to population '
+        'and economic growth across upstate New York.',
+        alt_text=(
+            'Refugees contribute to population growth in upstate cities In '
+            'an analysis of state and federal data, the Times Union found '
+            'most refugees resettled in five upstate counties, supporting '
+            'population growth.'
+        ),
+    )
+    assert not refugees.matched
+    assert refugees.reason == 'hard_negative:times_union_statewide_upstate'
+
+    from_saratoga = match_post(
+        'Drove down to Croton in Westchester County from Saratoga Springs '
+        'and back today for the Christmas Cassoulet Quest.'
+    )
+    assert from_saratoga.matched
+
+    local_measles = match_post(
+        'Two cases of measles have been reported in the Capital Region for '
+        'the first time this season.'
+    )
+    assert local_measles.matched
+
+    plaza = match_post(
+        'Hochul signed a period products bill after a briefing at Empire State Plaza in Albany.'
+    )
+    assert plaza.matched
+
+    tu_local = match_post(
+        'The Times Union covers refugee resettlement at Albany County’s '
+        'welcome center on Lark Street.'
+    )
+    assert tu_local.matched
+
+    utah = match_post('Traffic backup near Saratoga Springs, UT this morning.')
+    assert not utah.matched
