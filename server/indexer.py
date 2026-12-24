@@ -19,6 +19,7 @@ from server.database import Post, db, prune_old_posts, utc_now
 from server.decider import DECISION_KEEP_PREFIX, DECISION_REJECT_PREFIX
 from server.logger import logger
 from server.matcher import extract_alt_text, match_post
+from server.weather import bulletin_key
 
 _last_prune = utc_now()
 
@@ -164,6 +165,7 @@ def handle_event(event: dict[str, Any]) -> None:
                 reply_parent=parent,
                 reply_root=root,
                 match_reason=result.reason,
+                dedup_key=bulletin_key(author, record.get('facets')),
                 created_at=created_at,
                 like_count=0,
                 repost_count=0,

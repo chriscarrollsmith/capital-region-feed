@@ -1,6 +1,8 @@
 from datetime import datetime
 from typing import Any
 
+from peewee import ModelSelect, fn
+
 from server import config
 from server.database import Post
 
@@ -10,6 +12,19 @@ CURSOR_EOF = 'eof'
 
 def _engagement_score(post: Post) -> int:
     return int(post.like_count or 0) + 2 * int(post.repost_count or 0)
+
+
+def _visible_posts() -> ModelSelect[Post]:
+    """Pick the earliest surviving copy independently of ranking and page cursors."""
+    copy = Post.alias()
+    stamp = fn.COALESCE(copy.created_at, copy.indexed_at)  # pragma: allowlist secret
+    earliest = (
+        copy.select(copy.uri)
+        .where(copy.dedup_key == Post.dedup_key)
+        .order_by(stamp, copy.uri)
+        .limit(1)
+    )
+    return Post.select().where(Post.dedup_key.is_null() | (Post.uri == earliest))
 
 
 def handler(cursor: str | None, limit: int) -> dict[str, Any]:
@@ -24,7 +39,14 @@ def handler(cursor: str | None, limit: int) -> dict[str, Any]:
 
 
 def _handler_indexed(cursor: str | None, limit: int) -> dict[str, Any]:
-    posts = Post.select().order_by(Post.indexed_at.desc(), Post.cid.desc()).limit(limit)
+    posts = (
+        _visible_posts()
+        .order_by(
+            Post.indexed_at.desc(),  # pragma: allowlist secret
+            Post.cid.desc(),
+        )
+        .limit(limit)
+    )
 
     if cursor:
         if cursor == CURSOR_EOF:
@@ -54,7 +76,7 @@ def _handler_indexed(cursor: str | None, limit: int) -> dict[str, Any]:
 def _handler_created(cursor: str | None, limit: int) -> dict[str, Any]:
     # Prefer author created_at; fall back to indexed_at for legacy/null rows.
     posts = (
-        Post.select()
+        _visible_posts()
         .order_by(
             Post.created_at.desc(nulls='LAST'),
             Post.indexed_at.desc(),
@@ -104,9 +126,8 @@ def _handler_created(cursor: str | None, limit: int) -> dict[str, Any]:
 
 def _handler_engagement(cursor: str | None, limit: int) -> dict[str, Any]:
     # SQLite expression: likes + 2 * reposts, then recency, then cid.
-    score_expr = (Post.like_count + 2 * Post.repost_count).alias('engagement_score')
     posts = (
-        Post.select(Post, score_expr)
+        _visible_posts()
         .order_by(
             (Post.like_count + 2 * Post.repost_count).desc(),
             Post.indexed_at.desc(),

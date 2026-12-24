@@ -382,3 +382,16 @@ Ranking among matches: set `RANKING_MODE` to `indexed` (default), `created`
 like/repost commits). Built-in content mutes (word-boundary) drop explicit
 `ACAB` / “all cops are bastards” assertions; optional `MUTED_KEYWORDS`
 (comma-separated substrings) skips additional phrases at index time.
+
+### Syndicated weather bulletins
+
+When `aly.weather.im` and `aly.nws-bot.us` relay the same Albany weather
+bulletin, the feed shows the earliest surviving post before ranking and
+pagination. Both copies stay in SQLite, so deleting the original reveals the
+other copy. Earliest means author time (index time if missing), then post URI.
+
+`server/weather.py` recognizes the bots by DID and uses the full Iowa
+Environmental Mesonet VTEC or product link from the post's link facets.
+Extensions, cancellations, and reports for different stations retain distinct
+keys. Other authors, generic links, and multi-link posts are not grouped.
+Existing rows have no stored facets and remain ungrouped until they age out.
