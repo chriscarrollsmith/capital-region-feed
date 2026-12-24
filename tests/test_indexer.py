@@ -66,6 +66,32 @@ def test_handle_event_skips_unknown_author_without_placename(isolated_db: None) 
     assert config.ALLOWLIST_DIDS
 
 
+def test_syndicated_warning_survives_deletion_of_original(isolated_db: None) -> None:
+    from server.algos.feed import handler
+    from server.indexer import handle_event
+
+    text = 'ALY issues Flash Flood Warning for Albany, Rensselaer, Saratoga, Schenectady [NY]'
+    original = _create_event(author='did:plc:4pe7tzu7bdwxn7ipeqg3incr', text=text + ' Link')
+    copy = _create_event(
+        author='did:plc:3bvo6hnztf6jd5gncrf7yf5w',
+        text=text + ' via IEMbot Additional Details Here.',
+    )
+    url = 'https://mesonet.agron.iastate.edu/vtec/f/2026-O-NEW-KALY-FF-W-0022_2026-07-29T18:23Z'
+    for event, minute in ((copy, 27), (original, 23)):
+        stamp = datetime(2026, 7, 29, 18, minute, tzinfo=UTC)  # pragma: allowlist secret
+        event['time_us'] = int(stamp.timestamp() * 1_000_000)
+        event['record']['createdAt'] = stamp.isoformat()
+        event['record']['facets'] = [
+            {'features': [{'$type': 'app.bsky.richtext.facet#link', 'uri': url}]}
+        ]
+        handle_event(event)
+
+    assert Post.select().where(Post.dedup_key == url).count() == 2
+    assert handler(None, 10)['feed'] == [{'post': original['uri']}]
+    handle_event({'operation': 'delete', 'uri': original['uri']})
+    assert handler(None, 10)['feed'] == [{'post': copy['uri']}]
+
+
 def test_handle_event_skips_blocklisted_author_even_with_local_text(isolated_db: None) -> None:
     from server import config
     from server.indexer import handle_event

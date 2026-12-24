@@ -47,6 +47,7 @@ class Post(BaseModel):
     reply_parent = peewee.CharField(null=True, default=None)
     reply_root = peewee.CharField(null=True, default=None)
     match_reason = peewee.CharField(null=True, default=None)
+    dedup_key = peewee.CharField(null=True)  # pragma: allowlist secret
     created_at = peewee.DateTimeField(null=True, index=True)
     indexed_at = peewee.DateTimeField(default=utc_now, index=True)
     like_count = peewee.IntegerField(default=0)
@@ -88,6 +89,12 @@ def _ensure_columns() -> None:
         db.execute_sql('ALTER TABLE "post" ADD COLUMN like_count INTEGER DEFAULT 0 NOT NULL')
     if 'repost_count' not in columns:
         db.execute_sql('ALTER TABLE "post" ADD COLUMN repost_count INTEGER DEFAULT 0 NOT NULL')
+    if 'dedup_key' not in columns:
+        db.execute_sql('ALTER TABLE "post" ADD COLUMN dedup_key TEXT')
+    # Peewee creates model indexes before legacy tables have the column.
+    db.execute_sql(
+        'CREATE INDEX IF NOT EXISTS post_dedup_key ON post (dedup_key) WHERE dedup_key IS NOT NULL'
+    )
     decision_rows = db.execute_sql('PRAGMA table_info("authordecision")').fetchall()
     decision_columns = {row[1] for row in decision_rows}
     if decision_rows and 'lane' not in decision_columns:
