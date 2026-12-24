@@ -9136,3 +9136,44 @@ def test_albany_wire_measles_journalism_fishing_and_from_saratoga_1223() -> None
 
     utah = match_post('Traffic backup near Saratoga Springs, UT this morning.')
     assert not utah.matched
+
+
+def test_albany_wire_pardon_and_today_in_albany_bills_1224() -> None:
+    """2026-12-24 audit: Albany dateline pardons and Today-in-Albany bills drop."""
+    pardon = match_post(
+        'New York governor pardons 50 Cent for 1994 drug convictions, along '
+        'with rapper Shyne\n\n'
+        'Albany, Dec 22 (SocialNews.XYZ) — New York Governor Kathy Hochul on '
+        "Tuesday pardoned rapper Curtis '50 Cent' Jackson for two drug "
+        'convictions dating back to 1994.'
+    )
+    assert not pardon.matched
+    assert pardon.reason == 'hard_negative:albany_wire_statewide_pardon'
+
+    today_bills = match_post(
+        "Today in Albany. Since yesterday's edition: 103 bills introduced. #NYleg #nypol",
+        alt_text=(
+            'New York today on Statehouse Sunshine Statehouse Sunshine · '
+            'Track your reps: who brings each bill, what they are paid, and '
+            'where it sits.'
+        ),
+    )
+    assert not today_bills.matched
+    assert today_bills.reason == 'hard_negative:albany_statehouse_metonym'
+
+    plaza = match_post(
+        'Hochul pardoned a neighborhood organizer after a briefing at Empire State Plaza in Albany.'
+    )
+    assert plaza.matched
+
+    lark = match_post(
+        'Today in Albany: twelve bills introduced at the Lark Street civic '
+        'forum with the Common Council.'
+    )
+    assert lark.matched
+
+    kennedy = match_post(
+        'In a career that spanned seven decades, William Kennedy put his '
+        'hometown of Albany, N.Y., on the literary map.'
+    )
+    assert kennedy.matched

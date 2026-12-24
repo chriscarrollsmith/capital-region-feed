@@ -6402,7 +6402,9 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     Albany" / "shaking up Albany" Assembly / lawmaker capital-reform copy, and
     "lobbying Albany" capital-lobbying destination copy (robotaxi / statewide
     legalization cards) use the capital as the legislature without Cap Region
-    place news.
+    place news, and "Today in Albany" / "bills introduced" legislature-tally
+    cards (#NYleg / Statehouse Sunshine) use the capital as the chamber without
+    Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6623,7 +6625,16 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         # Albany" for statewide Assembly / Brooklyn lawmaker cards).
         r'\bshake(?:s|ing)?\s+up\s+albany\b|'
         # Capital-lobbying destination ("lobbying Albany to legalize …").
-        r'\blobbying\s+albany\b',
+        r'\blobbying\s+albany\b|'
+        # Legislature-tally / chamber digest ("Today in Albany … 103 bills
+        # introduced" / #NYleg / Statehouse Sunshine cards).
+        r'\btoday\s+in\s+albany\b[\s\S]{0,220}\bbills?\s+introduced\b|'
+        r'\bbills?\s+introduced\b[\s\S]{0,220}\btoday\s+in\s+albany\b|'
+        r'\btoday\s+in\s+albany\b[\s\S]{0,160}\b(?:'
+        r'\#?nyleg\b|\#?nypol\b|statehouse\s+sunshine'
+        r')\b|'
+        r'\b(?:\#?nyleg\b|\#?nypol\b|statehouse\s+sunshine)\b'
+        r'[\s\S]{0,160}\btoday\s+in\s+albany\b',
         haystack,
         flags=re.IGNORECASE,
     ):
@@ -7069,6 +7080,51 @@ def _albany_wire_statewide_measles_conflict(haystack: str) -> bool:
           | albany\s+common\s+council\b
           | empire\s+state\s+plaza
           | \blark\s+street\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _albany_wire_statewide_pardon_conflict(haystack: str) -> bool:
+    """True when Albany is only an HQ dateline for statewide Hochul pardon wires.
+
+    Aggregator cards stamp ``Albany, Dec …`` / ``ALBANY, N.Y.`` on New York
+    governor / Hochul celebrity or statewide pardon copy without Cap Region
+    place news. The bare ``albany … hochul`` strong cue otherwise keeps.
+    Plaza / Lark Street / wire-local / Common Council rescues still keep.
+    """
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(r'\bpardon(?:s|ed|ing)?\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            \bhochul\b
+          | (?:new\s+york\s+)?governor\s+pardons?\b
+          | governor\s+(?:kathy\s+)?hochul\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            capital\s+(?:region|district)\b
+          | \#albanyny\b
+          | albany\s+common\s+council\b
+          | empire\s+state\s+plaza
+          | \blark\s+street\b
+          | albany\s+county\b
+          | city\s+of\s+albany\b
         )
         """,
         haystack,
@@ -8430,6 +8486,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_wire_statewide_hochul_policy')
         if _albany_wire_statewide_measles_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_statewide_measles')
+        if _albany_wire_statewide_pardon_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_wire_statewide_pardon')
         if _albany_wire_statewide_journalism_tax_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_statewide_journalism_tax')
         if _albany_wire_statewide_fishing_conflict(haystack):
@@ -8633,6 +8691,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_hochul_policy')
             if _albany_wire_statewide_measles_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_measles')
+            if _albany_wire_statewide_pardon_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_wire_statewide_pardon')
             if _albany_wire_statewide_journalism_tax_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_journalism_tax')
             if _albany_wire_statewide_fishing_conflict(haystack):
