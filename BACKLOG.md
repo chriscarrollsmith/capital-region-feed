@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-192 — Daily feed audit: Albany dateline Hochul pardon / Today-in-Albany bills metonym
-- **Status:** in progress
+- **Status:** done ([#175](https://github.com/chriscarrollsmith/capital-region-feed/pull/175))
 - **Why:** 2026-12-24 audit of last-24h AppView feed (~88 posts) found matcher
   FPs: `Albany, Dec …` SocialNews dateline on statewide Hochul celebrity pardon
   (50 Cent); `Today in Albany` + bills introduced / `#NYleg` Statehouse Sunshine
