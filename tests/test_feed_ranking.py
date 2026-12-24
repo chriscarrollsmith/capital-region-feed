@@ -82,6 +82,45 @@ def test_duplicate_cannot_reappear_beyond_cursor(isolated_db: None) -> None:
         assert handler(first['cursor'], 1)['feed'] == []
 
 
+@pytest.mark.parametrize('mode', ['indexed', 'created', 'engagement'])  # pragma: allowlist secret
+def test_cursor_preserves_distinct_bulletins_within_one_millisecond(
+    isolated_db: None, mode: str
+) -> None:
+    from server.algos.feed import handler
+
+    now = datetime(2026, 7, 29, 18, 23)
+    for key, delay in [('z', 100), ('a', 200), ('b', 300)]:
+        _insert(
+            key=key,
+            indexed_at=now + timedelta(microseconds=delay),  # pragma: allowlist secret
+            created_at=now + timedelta(microseconds=min(delay, 200)),
+            dedup_key=key,
+        )
+    with patch('server.algos.feed.config.RANKING_MODE', mode):
+        cursor = None
+        for key in ('b', 'a', 'z'):
+            page = handler(cursor, 1)
+            assert page['feed'][0]['post'].endswith('/' + key)
+            cursor = page['cursor']
+        assert handler(cursor, 1)['feed'] == []
+
+
+def test_created_cursor_uses_same_tiebreaker_as_ordering(isolated_db: None) -> None:
+    from server.algos.feed import handler
+
+    now = datetime(2026, 7, 29, 18, 23)
+    for i, key in enumerate(('z', 'a')):
+        _insert(
+            key=key,
+            indexed_at=now + timedelta(seconds=i),  # pragma: allowlist secret
+            created_at=now,
+        )
+    with patch('server.algos.feed.config.RANKING_MODE', 'created'):
+        assert handler(None, 1)['feed'][0]['post'].endswith('/z')
+        legacy = f'{int(now.timestamp() * 1000)}::cidz'
+        assert handler(legacy, 1)['feed'][0]['post'].endswith('/a')
+
+
 def test_migrate_existing_posts_without_grouping_them(isolated_db: None) -> None:
     from server.database import create_tables
 

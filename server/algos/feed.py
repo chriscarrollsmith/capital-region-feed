@@ -14,6 +14,20 @@ def _engagement_score(post: Post) -> int:
     return int(post.like_count or 0) + 2 * int(post.repost_count or 0)
 
 
+def _cursor_time(value: str) -> datetime:
+    """Read precise post timestamps and legacy Unix millisecond cursors."""
+    if 'T' in value:
+        return datetime.strptime(value, '%Y-%m-%dT%H:%M:%S.%f')
+    try:
+        return datetime.fromtimestamp(int(value) / 1000)
+    except (OverflowError, OSError) as exc:
+        raise ValueError('Malformed cursor') from exc
+
+
+def _time_cursor(stamp: datetime, cid: str) -> str:
+    return f'{stamp.isoformat(timespec="microseconds")}::{cid}'
+
+
 def _visible_posts() -> ModelSelect[Post]:
     """Pick the earliest surviving copy independently of ranking and page cursors."""
     copy = Post.alias()
@@ -54,8 +68,8 @@ def _handler_indexed(cursor: str | None, limit: int) -> dict[str, Any]:
         cursor_parts = cursor.split('::')
         if len(cursor_parts) != 2:
             raise ValueError('Malformed cursor')
-        indexed_at_ms, cid = cursor_parts
-        indexed_at = datetime.fromtimestamp(int(indexed_at_ms) / 1000)
+        stamp, cid = cursor_parts
+        indexed_at = _cursor_time(stamp)  # pragma: allowlist secret
         posts = posts.where(
             ((Post.indexed_at == indexed_at) & (Post.cid < cid)) | (Post.indexed_at < indexed_at)
         )
@@ -65,7 +79,7 @@ def _handler_indexed(cursor: str | None, limit: int) -> dict[str, Any]:
     next_cursor = CURSOR_EOF
     if post_list:
         last_post = post_list[-1]
-        next_cursor = f'{int(last_post.indexed_at.timestamp() * 1000)}::{last_post.cid}'
+        next_cursor = _time_cursor(last_post.indexed_at, last_post.cid)  # pragma: allowlist secret
 
     return {
         'cursor': next_cursor,
@@ -75,15 +89,8 @@ def _handler_indexed(cursor: str | None, limit: int) -> dict[str, Any]:
 
 def _handler_created(cursor: str | None, limit: int) -> dict[str, Any]:
     # Prefer author created_at; fall back to indexed_at for legacy/null rows.
-    posts = (
-        _visible_posts()
-        .order_by(
-            Post.created_at.desc(nulls='LAST'),
-            Post.indexed_at.desc(),
-            Post.cid.desc(),
-        )
-        .limit(limit)
-    )
+    post_time = fn.COALESCE(Post.created_at, Post.indexed_at)  # pragma: allowlist secret
+    posts = _visible_posts().order_by(post_time.desc(), Post.cid.desc()).limit(limit)
 
     if cursor:
         if cursor == CURSOR_EOF:
@@ -91,23 +98,10 @@ def _handler_created(cursor: str | None, limit: int) -> dict[str, Any]:
         cursor_parts = cursor.split('::')
         if len(cursor_parts) != 2:
             raise ValueError('Malformed cursor')
-        created_at_ms, cid = cursor_parts
-        created_at = datetime.fromtimestamp(int(created_at_ms) / 1000)
+        stamp, cid = cursor_parts
+        created_at = _cursor_time(stamp)
         posts = posts.where(
-            (
-                (Post.created_at.is_null(False))
-                & (
-                    ((Post.created_at == created_at) & (Post.cid < cid))
-                    | (Post.created_at < created_at)
-                )
-            )
-            | (
-                Post.created_at.is_null(True)
-                & (
-                    ((Post.indexed_at == created_at) & (Post.cid < cid))
-                    | (Post.indexed_at < created_at)
-                )
-            )
+            ((post_time == created_at) & (Post.cid < cid)) | (post_time < created_at)
         )
 
     post_list = list(posts)
@@ -116,7 +110,7 @@ def _handler_created(cursor: str | None, limit: int) -> dict[str, Any]:
     if post_list:
         last_post = post_list[-1]
         stamp = last_post.created_at or last_post.indexed_at
-        next_cursor = f'{int(stamp.timestamp() * 1000)}::{last_post.cid}'
+        next_cursor = _time_cursor(stamp, last_post.cid)
 
     return {
         'cursor': next_cursor,
@@ -142,9 +136,9 @@ def _handler_engagement(cursor: str | None, limit: int) -> dict[str, Any]:
         cursor_parts = cursor.split('::')
         if len(cursor_parts) != 3:
             raise ValueError('Malformed cursor')
-        score_s, indexed_at_ms, cid = cursor_parts
+        score_s, stamp, cid = cursor_parts
         score = int(score_s)
-        indexed_at = datetime.fromtimestamp(int(indexed_at_ms) / 1000)
+        indexed_at = _cursor_time(stamp)  # pragma: allowlist secret
         eng = Post.like_count + 2 * Post.repost_count
         posts = posts.where(
             (eng < score)
@@ -157,11 +151,8 @@ def _handler_engagement(cursor: str | None, limit: int) -> dict[str, Any]:
     next_cursor = CURSOR_EOF
     if post_list:
         last_post = post_list[-1]
-        next_cursor = (
-            f'{_engagement_score(last_post)}::'
-            f'{int(last_post.indexed_at.timestamp() * 1000)}::'
-            f'{last_post.cid}'
-        )
+        position = _time_cursor(last_post.indexed_at, last_post.cid)  # pragma: allowlist secret
+        next_cursor = f'{_engagement_score(last_post)}::{position}'
 
     return {
         'cursor': next_cursor,
