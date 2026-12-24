@@ -759,3 +759,11 @@
 {"used_at": "2026-12-23T09:02:47Z", "query": "peppermint pig", "family": "nickname", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
 {"used_at": "2026-12-23T09:02:47Z", "query": "KALB", "family": "nickname", "status": "ok", "hits": 13, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
 {"used_at": "2026-12-23T09:02:47Z", "query": "#CapitalRegion", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": ""}
+{"used_at": "2026-12-24T09:02:37Z", "query": "WaterfordNY", "family": "hashtag", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-24 planned; last-24h empty"}
+{"used_at": "2026-12-24T09:02:37Z", "query": "Chloe Pierce", "family": "civic", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-24 planned; last-24h empty"}
+{"used_at": "2026-12-24T09:02:37Z", "query": "Grafton Lakes", "family": "venue", "status": "ok", "hits": 1, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-24 planned; NH Lakes Region flood warning only (off-region)"}
+{"used_at": "2026-12-24T09:02:37Z", "query": "Palace Theatre Albany", "family": "venue", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-24 planned; last-24h empty"}
+{"used_at": "2026-12-24T09:02:37Z", "query": "Prospect Park Troy", "family": "neighborhood", "status": "ok", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-24 planned; last-24h empty"}
+{"used_at": "2026-12-24T09:02:37Z", "query": "#CapitalRegion", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-24 planned; searchPosts hashtag 400"}
+{"used_at": "2026-12-24T09:02:37Z", "query": "#TroyNY", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-24 planned; searchPosts hashtag 400"}
+{"used_at": "2026-12-24T09:02:37Z", "query": "#Saratoga", "family": "hashtag", "status": "blocked", "hits": 0, "false_negatives": 0, "false_negative_ids": [], "notes": "2026-12-24 planned; searchPosts hashtag 400"}

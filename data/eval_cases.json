@@ -17602,5 +17602,46 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-23 audit TP: Times Union + Albany County / Lark Street refugee keep"
+  },
+  {
+    "id": "fp-albany-wire-statewide-pardon-50-cent",
+    "text": "New York governor pardons 50 Cent for 1994 drug convictions, along with rapper Shyne\n\nAlbany, Dec 22 (SocialNews.XYZ) — New York Governor Kathy Hochul on Tuesday pardoned rapper Curtis '50 Cent' Jackson for two drug convictions dating back to 1994.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-24 audit FP: Albany aggregator dateline on statewide Hochul celebrity pardon"
+  },
+  {
+    "id": "tp-albany-plaza-hochul-pardon-local",
+    "text": "Hochul pardoned a neighborhood organizer after a briefing at Empire State Plaza in Albany.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-24 TP counterpart: Cap Region plaza rescue on Hochul pardon"
+  },
+  {
+    "id": "fp-today-in-albany-bills-introduced-nyleg",
+    "text": "Today in Albany. Since yesterday's edition: 103 bills introduced. #NYleg #nypol",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "New York today on Statehouse Sunshine Statehouse Sunshine · Track your reps: who brings each bill, what they are paid, and where it sits.",
+    "note": "2026-12-24 audit FP: Today in Albany legislature tally / Statehouse Sunshine metonym"
+  },
+  {
+    "id": "tp-today-in-albany-lark-street-common-council",
+    "text": "Today in Albany: twelve bills introduced at the Lark Street civic forum with the Common Council.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-24 TP counterpart: Lark Street / Common Council rescue on Today in Albany"
   }
 ]

@@ -538,6 +538,23 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-192 — Daily feed audit: Albany dateline Hochul pardon / Today-in-Albany bills metonym
+- **Status:** in progress
+- **Why:** 2026-12-24 audit of last-24h AppView feed (~88 posts) found matcher
+  FPs: `Albany, Dec …` SocialNews dateline on statewide Hochul celebrity pardon
+  (50 Cent); `Today in Albany` + bills introduced / `#NYleg` Statehouse Sunshine
+  legislature-tally metonym. Planned FN AppView slate (8) found 0 Cap Region
+  floor misses (`#CapitalRegion` / `#TroyNY` / `#Saratoga` blocked; Grafton Lakes
+  hit was NH flood warning; others empty). Not counted: allowlisted Times Union /
+  NEWS10 / Casey Seiler; NWS Albany intentional; Cap Region TPs (William Kennedy;
+  Schenectady missing-person listing; Empire State Plaza; Stewart’s Shops).
+  Folds unmerged #173 onto tip.
+- **Work:**
+  - Albany wire statewide pardon gate; Today-in-Albany + bills / `#NYleg`
+    statehouse-metonym patterns; grow eval + fn_search log; fold #173.
+- **Done when:** Audited FPs drop; Plaza / Lark Street / Common Council rescues
+  keep; eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-191 — Daily feed audit: measles / stalking / period products / journalism tax / DEC fishing / TU upstate; keep from Saratoga Springs
 - **Status:** done ([#173](https://github.com/chriscarrollsmith/capital-region-feed/pull/173))
 - **Why:** 2026-12-23 audit of last-24h AppView feed (~54 posts) found matcher
