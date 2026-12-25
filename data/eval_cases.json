@@ -17643,5 +17643,45 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-24 TP counterpart: Lark Street / Common Council rescue on Today in Albany"
+  },
+  {
+    "id": "fp-albany-statewide-multi-metro-nursing-hire",
+    "text": "Have a passion for nursing? Become a Nursing Home Surveyor/Complaint Investigator today!\n\nWe are looking for New York-licensed registered nurses in Syracuse, Albany, Central Islip, New Rochelle, and New York City.\n\nCheck out our open positions here: workforcenow.adp.com/mascsr/defau...",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-25 audit FP: Albany only one stop on statewide multi-metro nursing hire list"
+  },
+  {
+    "id": "tp-albany-county-nursing-hire-lark-street",
+    "text": "Albany County is hiring nursing home surveyors for positions on Lark Street near the Common Council chambers.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-25 TP counterpart: Albany County / Lark Street / Common Council nursing hire keep"
+  },
+  {
+    "id": "tp-kalb-if-not-air-to-ground-acars",
+    "text": "Air to Ground Message:\n\nWINDS R GNARLY POSSIBLE LOW VIS WHERE WOULD U HAVE US GO IF NOT KALB IFIFIFIFIF\n\nArea: Virginia, USA\nType: Bombardier CRJ900\nA: #a058dea3c82\nF: #f7b4a96c04d",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-25 audit FN: ACARS if-not KALB air-to-ground alternate keep"
+  },
+  {
+    "id": "tn-kalb-tv-alexandria-not-airport",
+    "text": "KALB News at 6: Alexandria city council approved the budget tonight in Louisiana.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-25 TN counterpart: KALB-TV Alexandria LA must stay dropped"
   }
 ]

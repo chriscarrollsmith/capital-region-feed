@@ -538,6 +538,23 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-193 — Daily feed audit: multi-metro nursing hire FP; keep if-not KALB ACARS
+- **Status:** in progress
+- **Why:** 2026-12-25 audit of last-24h AppView feed (~91 posts) found matcher
+  FP: statewide DOH nursing-home surveyor hire listing Syracuse / Albany /
+  Central Islip / New Rochelle / NYC kept via `albany_with_ny_context`. Planned
+  FN AppView slate (8) found 2 Cap Region floor misses (ACARS `if not KALB` /
+  Air to Ground alternate cards; `#CapitalRegion` blocked; Victorian Stroll hit
+  was SF travel). Not counted: allowlisted Times Union / NEWS10 / Casey Seiler;
+  NWS Albany intentional; soft-prior residuals (Herkimer / Eagle Bay); live-index
+  Albany-dateline data-center moratorium gated on #175 tip. Folds unmerged #175
+  onto tip.
+- **Work:**
+  - Statewide multi-metro hiring conflict; extend KALB ACARS `if not` / Air to
+    Ground strong cues; grow eval + fn_search log; fold #175.
+- **Done when:** Audited FP drops; Albany County / Lark Street hire rescues and
+  KALB ACARS keep; eval P/R stay 1.000; unit tests cover the new gates.
+
 ### B-192 — Daily feed audit: Albany dateline Hochul pardon / Today-in-Albany bills metonym
 - **Status:** done ([#175](https://github.com/chriscarrollsmith/capital-region-feed/pull/175))
 - **Why:** 2026-12-24 audit of last-24h AppView feed (~88 posts) found matcher
