@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-193 — Daily feed audit: multi-metro nursing hire FP; keep if-not KALB ACARS
-- **Status:** in progress
+- **Status:** done ([#176](https://github.com/chriscarrollsmith/capital-region-feed/pull/176))
 - **Why:** 2026-12-25 audit of last-24h AppView feed (~91 posts) found matcher
   FP: statewide DOH nursing-home surveyor hire listing Syracuse / Albany /
   Central Islip / New Rochelle / NYC kept via `albany_with_ny_context`. Planned
