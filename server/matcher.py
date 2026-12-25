@@ -1009,14 +1009,21 @@ _STRONG_POSITIVE = re.compile(
       # Canadian C*** so English shout-tokens like "NEWS → KALB" stay dropped.
       | (?-i:\bKALB\b)\s*[→\->]+\s*(?-i:\b[KC][A-Z0-9]{3}\b)
       | (?-i:\b[KC][A-Z0-9]{3}\b)\s*[→\->]+\s*(?-i:\bKALB\b)
-      # ACARS turbulence cards say "going up to kalb" with flight level / airframe
-      # cues and no Albany token. German Kalb / KALB-TV lack FL / Airbus / ACARS cues.
-      | (?:going\s+up\s+to|rides?\s+(?:going\s+)?(?:up\s+)?to)\s+kalb\b[\s\S]{0,160}(?:
+      # ACARS turbulence cards say "going up to kalb" / "if not kalb" with
+      # flight level / airframe cues and no Albany token. German Kalb /
+      # KALB-TV lack FL / Airbus / ACARS / Bombardier cues.
+      | (?:going\s+up\s+to|rides?\s+(?:going\s+)?(?:up\s+)?to|if\s+not)\s+kalb\b[\s\S]{0,160}(?:
             \bfl\s*\d{2,3}\b | airbus | air\s+to\s+ground | \bacars\b
+          | bombardier | \bcrj\d*\b
           )
       | (?:
             \bfl\s*\d{2,3}\b | airbus | air\s+to\s+ground | \bacars\b
-          )[\s\S]{0,160}(?:going\s+up\s+to|rides?\s+(?:going\s+)?(?:up\s+)?to)\s+kalb\b
+          | bombardier | \bcrj\d*\b
+          )[\s\S]{0,160}(?:going\s+up\s+to|rides?\s+(?:going\s+)?(?:up\s+)?to|if\s+not)\s+kalb\b
+      # ACARS "Air to Ground Message" cards name KALB as the alternate without
+      # "going up to" / "if not" phrasing.
+      | air\s+to\s+ground[\s\S]{0,400}\bkalb\b
+      | \bkalb\b[\s\S]{0,400}air\s+to\s+ground
       # ZBW / IEMbot urgent PIREPs use IATA ALB + runway / ICAO KALB without "Albany".
       # Uppercase station tokens only — not KALB-TV / surname Kalb.
       | (?-i:\bALB\s+UUA\b)
@@ -7741,6 +7748,72 @@ def _christian_brothers_wny_conflict(haystack: str) -> bool:
     return True
 
 
+def _albany_statewide_multi_metro_hiring_conflict(haystack: str) -> bool:
+    """True when Albany is only one stop on a statewide multi-metro hiring list.
+
+    Statewide DOH / workforce cards list nurses or open positions in Syracuse,
+    Albany, Central Islip, New Rochelle, and New York City (or similar remote
+    metros) without Cap Region place news. ``albany_with_ny_context`` otherwise
+    keeps via New York-licensed + Albany. Plaza / Lark Street / Common Council /
+    Capital Region rescues still keep real Cap Region hiring copy.
+    """
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    remote_metros = (
+        r'syracuse',
+        r'rochester',
+        r'buffalo',
+        r'central\s+islip',
+        r'new\s+rochelle',
+        r'new\s+york\s+city',
+        r'\bnyc\b',
+        r'binghamton',
+        r'\butica\b',
+        r'watertown',
+    )
+    remote_hits = sum(
+        1 for pattern in remote_metros if re.search(pattern, haystack, flags=re.IGNORECASE)
+    )
+    if remote_hits < 2:
+        return False
+    if not re.search(
+        r"""
+        (?:
+            nurses?
+          | nursing\s+home\s+surveyors?
+          | complaint\s+investigators?
+          | open\s+positions?
+          | looking\s+for\b[\s\S]{0,120}\b(?:nurses?|rns?|positions?)
+          | hiring\b
+          | workforce\b
+          | licensed\s+registered\s+nurses?
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            albany\s+common\s+council\b
+          | albany['\u2019]?s\s+common\s+council\b
+          | albany\s+county\b
+          | city\s+of\s+albany\b
+          | \#albanyny\b
+          | empire\s+state\s+plaza
+          | \blark\s+street\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
 def _albany_hashtag_only(haystack: str) -> bool:
     """True when Albany appears only as ``#albany``, not as a word or ``#albanyny``."""
     if not re.search(r'\#albany\b', haystack, flags=re.IGNORECASE):
@@ -8558,6 +8631,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:tonko_seec_national')
         if _albany_usny_imprint_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_usny_imprint')
+        if _albany_statewide_multi_metro_hiring_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_statewide_multi_metro_hiring')
         if _columbia_county_albany_rensselaer_conflict(haystack):
             return MatchResult(False, 'hard_negative:columbia_county_albany_rensselaer')
         if _price_chopper_offregion_conflict(haystack):
@@ -8737,6 +8812,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_abc_affiliate_remote')
             if _albany_suny_roster_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_suny_roster')
+            if _albany_statewide_multi_metro_hiring_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_statewide_multi_metro_hiring')
             if _albany_hashtag_geotag_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_hashtag_geotag')
             if _albany_international_equity_conflict(haystack):

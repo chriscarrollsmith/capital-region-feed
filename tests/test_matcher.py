@@ -9177,3 +9177,42 @@ def test_albany_wire_pardon_and_today_in_albany_bills_1224() -> None:
         'hometown of Albany, N.Y., on the literary map.'
     )
     assert kennedy.matched
+
+
+def test_multi_metro_hiring_and_kalb_if_not_1225() -> None:
+    """2026-12-25 audit: statewide nursing roster drops; if-not KALB ACARS keeps."""
+    nursing = match_post(
+        'Have a passion for nursing? Become a Nursing Home Surveyor/'
+        'Complaint Investigator today!\n\n'
+        'We are looking for New York-licensed registered nurses in Syracuse, '
+        'Albany, Central Islip, New Rochelle, and New York City.\n\n'
+        'Check out our open positions here: workforcenow.adp.com/mascsr/defau...'
+    )
+    assert not nursing.matched
+    assert nursing.reason == 'hard_negative:albany_statewide_multi_metro_hiring'
+
+    county_hire = match_post(
+        'Albany County is hiring nursing home surveyors for positions on '
+        'Lark Street near the Common Council chambers.'
+    )
+    assert county_hire.matched
+
+    kalb = match_post(
+        'Air to Ground Message:\n\n'
+        'WINDS R GNARLY POSSIBLE LOW VIS WHERE WOULD U HAVE US GO IF NOT KALB '
+        'IFIFIFIFIF\n\n'
+        'Area: Virginia, USA\n'
+        'Type: Bombardier CRJ900\n'
+        'A: #a058dea3c82\n'
+        'F: #f7b4a96c04d'
+    )
+    assert kalb.matched
+    assert kalb.reason == 'strong_positive'
+
+    kalb_tv = match_post(
+        'KALB News at 6: Alexandria city council approved the budget tonight in Louisiana.'
+    )
+    assert not kalb_tv.matched
+
+    german = match_post('Schönes Kalb!')
+    assert not german.matched
