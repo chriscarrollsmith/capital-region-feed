@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-194 — Daily feed audit: bare Northshire VT FP; keep SPAC 2004 / Troy Rewind / Hudson alt
-- **Status:** in progress
+- **Status:** done ([#177](https://github.com/chriscarrollsmith/capital-region-feed/pull/177))
 - **Why:** 2026-12-26 audit of last-24h AppView feed (~66 posts) found matcher
   FP: bare `Northshire Bookstore` hometown card (Manchester VT / no Cap Region
   co-context) kept via `\bnorthshire\b` strong positive. Planned FN AppView
