@@ -68,7 +68,8 @@
         "Latham restaurant",
         "Saratoga apartments",
         "Moreau Lake",
-        "Moreau Lake State Park"
+        "Moreau Lake State Park",
+        "New Loudon Road"
       ]
     },
     {
@@ -109,7 +110,17 @@
         "Galleria 7",
         "Dotty Lou's BBQ",
         "Dove and Hudson",
-        "Shaker Outpost"
+        "Shaker Outpost",
+        "Putnam Place",
+        "Golden Leaf Books",
+        "Albany Symphony",
+        "Tin and Lint",
+        "Tin & Lint",
+        "Madison Theater",
+        "Common Roots Brewery",
+        "Madison Theatre",
+        "market at Common Roots",
+        "Saratoga Spa State Park"
       ]
     },
     {
@@ -135,7 +146,9 @@
         "Colonie company",
         "Latham office",
         "affordable housing Saratoga",
-        "Albany Afghan"
+        "Albany Afghan",
+        "City of Albany",
+        "Albany for All"
       ]
     },
     {
@@ -163,7 +176,10 @@
         "Cosplay Night Out",
         "Saratoga Comic Con",
         "SPAC opening",
-        "Victorian Stroll"
+        "Victorian Stroll",
+        "Albany and Brooklyn Shows",
+        "Big Gay Market",
+        "Holiday on the Avenue"
       ]
     },
     {
@@ -185,7 +201,8 @@
       "id": "nickname",
       "queries": [
         "KALB",
-        "peppermint pig"
+        "peppermint pig",
+        "ALB UUA"
       ]
     },
     {
@@ -210,7 +227,9 @@
         "High NA EUV",
         "Albany NanoTech",
         "NanoFab Reflection",
-        "Albany bookshop"
+        "Albany bookshop",
+        "Anderon",
+        "Girl Flight Fitness"
       ]
     }
   ]
