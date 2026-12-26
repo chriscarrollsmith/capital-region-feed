@@ -9216,3 +9216,54 @@ def test_multi_metro_hiring_and_kalb_if_not_1225() -> None:
 
     german = match_post('Schönes Kalb!')
     assert not german.matched
+
+
+def test_northshire_spac_year_troy_rewind_1226() -> None:
+    """2026-12-26 audit: bare Northshire drops; SPAC 2004 / Troy Rewind keep."""
+    hometown = match_post(
+        'Got a gift card to my hometown bookstore (Northshire Bookstore). What should I get?'
+    )
+    assert not hometown.matched
+
+    manchester = match_post('Stopped by Northshire Bookstore in Manchester Center, Vermont.')
+    assert not manchester.matched
+
+    saratoga = match_post('Browsing Northshire Bookstore in Saratoga Springs this afternoon.')
+    assert saratoga.matched
+    assert saratoga.reason == 'strong_positive'
+
+    broadway = match_post('Met friends at Northshire on Broadway.')
+    assert broadway.matched
+    assert broadway.reason == 'strong_positive'
+
+    spac2004 = match_post(
+        'I should have just hung it up after SPAC 2004. Cause in the back of '
+        "my mind I know I'll probably never witness jams that good ever again. "
+        "But of course I'll keep on chasing."
+    )
+    assert spac2004.matched
+    assert spac2004.reason == 'strong_positive'
+
+    blank = match_post(
+        'Five years, three firms, two SPAC deals and a bankruptcy are the '
+        "hallmarks of the nominee's stint in the tech industry."
+    )
+    assert not blank.matched
+
+    troy_rewind = match_post(
+        'Merry Christmas from all of us here at Troy Rewind! We will be back '
+        'to our regular hours starting tomorrow.'
+    )
+    assert troy_rewind.matched
+    assert troy_rewind.reason == 'strong_positive'
+
+    troy_hudson = match_post(
+        'u look easy free foot wing painted scene',
+        alt_text=(
+            'late Summer mushrooms from a decade or so ago in the climbing '
+            'hills above the Hudson river where Troy bleeds into a more '
+            'rural setting'
+        ),
+    )
+    assert troy_hudson.matched
+    assert troy_hudson.reason == 'strong_positive'

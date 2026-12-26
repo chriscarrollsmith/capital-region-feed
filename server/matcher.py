@@ -990,7 +990,19 @@ _STRONG_POSITIVE = re.compile(
       | uncommon\s+grounds\b
       # Tin & Lint (Saratoga Springs) American Pie / bar lore often omits ", NY".
       | tin\s*(?:&|and)\s*lint\b
-      | \bnorthshire\b
+      # Northshire Bookstore: Saratoga Springs NY location — not Manchester VT
+      # hometown cards without Cap Region co-context.
+      | northshire\b[\s\S]{0,120}(?:
+            saratoga|broadway|\#?albanyny|capital\s+region|\#capitalregion
+          )\b
+      | (?:
+            saratoga|broadway|\#?albanyny|capital\s+region|\#capitalregion
+          )\b[\s\S]{0,120}northshire\b
+      # Troy Rewind (local arcade / family venue) holiday hours cards.
+      | \btroy\s+rewind\b
+      # Photo alt / poetry: Troy along the Hudson River without ", NY".
+      | \btroy\b[\s\S]{0,120}hudson\s+river\b
+      | hudson\s+river\b[\s\S]{0,120}\btroy\b
       # College of Saint Rose campus redevelopment wires often omit ", NY".
       | college\s+of\s+saint\s+rose\b
       | saint\s+rose\s+campus\b
@@ -1041,15 +1053,19 @@ _STRONG_POSITIVE = re.compile(
       | staying\s+near\s+\#?spac\b
       | near\s+\#?spac\b[\s\S]{0,100}(?:hotels?|inns?|concert)
       | (?:hotels?|inns?)[\s\S]{0,100}near\s+\#?spac\b
-      # Dead/Phish tape talk: "SPAC '85" / "spac 25" without Saratoga token.
+      # Dead/Phish tape talk: "SPAC '85" / "spac 25" / "SPAC 2004" without Saratoga.
       # Include U+2018 left single quote (common in AppView paste) plus ASCII / U+2019.
-      | \bspac\s*['\u2018\u2019]?\s*\d{2}\b
+      # Four-digit years are concert seasons; two-digit stays for tape slang.
+      | \bspac\s*['\u2018\u2019]?\s*(?:\d{2}|\d{4})\b
       | \bphish\b[\s\S]{0,100}\bspac\b
       | \bspac\b[\s\S]{0,100}\bphish\b
       # Concert lore: "SPAC opening for Santana" / "show was SPAC" without Saratoga.
       # Require "opening for" — bare "SPAC opening" collides with IPO / blank-check copy.
       | \#?spac\s+opening\s+for\b
       | \b(?:my\s+)?(?:first\s+)?show\s+was\s+\#?spac\b
+      # Jam-band reminiscence: "after SPAC … jams" without a year token.
+      | \bspac\b[\s\S]{0,100}\bjams?\b
+      | \bjams?\b[\s\S]{0,100}\bspac\b
       # Phish / TAB / Trey Anastasio / pre-show dinner copy names Albany without ", NY".
       | \bin\s+albany\b[\s\S]{0,160}\b(?:pre-?show|phish|trey\s+anastasio)\b
       | \b(?:pre-?show|phish|trey\s+anastasio)\b[\s\S]{0,160}\bin\s+albany\b
@@ -3854,9 +3870,11 @@ _LOCAL_EVENT_VENUE = re.compile(
       | saratoga(?:\s+springs)?\s+performing\s+arts\s+center
       | \bat\s+spac\b
       | \bspac\s+(?:season|lawn|amphitheatre|amphitheater|presents|tickets?|pavilion)
-      | \bspac\s*['\u2018\u2019]?\s*\d{2}\b
+      | \bspac\s*['\u2018\u2019]?\s*(?:\d{2}|\d{4})\b
       | \#?spac\s+opening\s+for\b
       | \b(?:my\s+)?(?:first\s+)?show\s+was\s+\#?spac\b
+      | \bspac\b[\s\S]{0,100}\bjams?\b
+      | \bjams?\b[\s\S]{0,100}\bspac\b
       | national\s+museum\s+of\s+racing
       | mvp\s+arena
       | music\s+haven
