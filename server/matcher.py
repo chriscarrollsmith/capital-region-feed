@@ -156,6 +156,9 @@ _STRONG_POSITIVE = re.compile(
       | albany\s+common\s+council\b
       | common\s+council[\s\S]{0,80}\balbany\b
       | \balbany\b[\s\S]{0,80}common\s+council\b
+      # Municipal "City of Albany" wires often omit ", NY" and otherwise fall
+      # through as bare Albany. Oregon / Georgia namesakes stay gazetteer-other.
+      | city\s+of\s+albany\b
       | university\s+at\s+albany
       | \bualbany\b
       | \balbany\.edu\b
@@ -169,6 +172,20 @@ _STRONG_POSITIVE = re.compile(
       | palace\s+(?:theatre|theater)\s+(?:albany|in\s+albany)
       | \bpalace\s+(?:theatre|theater)\b[\s\S]{0,160}\balbany\b
       | \balbany\b[\s\S]{0,160}\bpalace\s+(?:theatre|theater)\b
+      # Madison Theatre (Albany Pine Hills) restoration / vandalism cards often
+      # pair the venue with Albany without ", NY". Long GoFundMe bodies can put
+      # Albany in the post text and Madison Theatre only in the card title.
+      | madison\s+theat(?:re|er)\b[\s\S]{0,320}\balbany\b
+      | \balbany\b[\s\S]{0,320}madison\s+theat(?:re|er)\b
+      # Common Roots Brewery (Albany) — Big Gay Market / vendor cards often omit
+      # ", NY". Bare "common roots" ancestry / geology stays out unless Albany
+      # or an explicit brewery / market-at cue is present.
+      | common\s+roots\s+(?:brewery|brewing)\b
+      | market\s+at\s+common\s+roots\b
+      | common\s+roots\b[\s\S]{0,80}\balbany\b
+      | \balbany\b[\s\S]{0,80}common\s+roots\b
+      # Albany for All municipal grant program — cards often omit ", NY".
+      | albany\s+for\s+all\b
       # Curtain Call Theatre (Latham) — often omits ", NY".
       | curtain\s+call\s+(?:theatre|theater)\b
       # Capital Repertory Theatre (Albany) — hashtag #CapitalRep often omits venue cues.
@@ -180,6 +197,12 @@ _STRONG_POSITIVE = re.compile(
       | proctors\s+(?:theatre|theater)\b
       | \#?atproctorstheatre\b
       | @atproctorstheatre\b
+      # Proctors' Mighty Wurlitzer / organ Goldie cards often omit Theatre / ", NY".
+      | proctor['\u2019]?s?\s+(?:mighty\s+)?wurlitzer\b
+      | \bproctors\b[\s\S]{0,80}\b(?:mighty\s+)?wurlitzer\b
+      | \b(?:mighty\s+)?wurlitzer\b[\s\S]{0,80}\bproctors\b
+      | \bproctors\b[\s\S]{0,60}\borgan\s*,?\s*goldie\b
+      | organ\s*,?\s*goldie[\s\S]{0,60}\bproctors\b
       # Interstate 787 — require I-/interstate/route prefix. Bare "on 787" matches
       # medical PR ("Study on 787 Brain Tumor Patients"). Maryland "Route 787"
       # (Takoma Park / Flower Ave) is gated by _route_787_md_conflict.
@@ -257,9 +280,22 @@ _STRONG_POSITIVE = re.compile(
       | albany\s+nanotech\b
       | albany\s+nanofab\b
       | nanofab\s+reflection\b
+      # Anderon (IBM / NY Creates quantum foundry in Albany) partnership cards
+      # often omit ", NY" and otherwise fall through as no_match / geotag spam.
+      | \banderon\b
       # Dove & Hudson (Albany secondhand bookstore) visit / treasure cards often
       # omit ", NY" and otherwise fall through as bare Albany.
       | dove\s*(?:&|and)\s*hudson\b
+      # Golden Leaf Books (Waterford NY indie bookstore) event / rescue cards
+      # often omit ", NY" and otherwise fall through as bare Waterford.
+      | golden\s+leaf\s+books?\b
+      # Albany Symphony Orchestra holiday / concert cards often omit ", NY"
+      # and otherwise fall through as bare Albany.
+      | albany\s+symphony\b
+      # Dual-city NY tour cards ("Albany and Brooklyn Shows" / performances)
+      # name Cap Region dates without ", NY".
+      | albany\s+and\s+brooklyn\s+shows?\b
+      | performances?\s+in\s+albany\s+and\s+brooklyn\b
       # Shaker Outpost (Chatham NY gallery / general store) NYT / visit cards
       # often omit ", NY" and otherwise fall through as no_match.
       | shaker\s+outpost\b
@@ -414,8 +450,16 @@ _STRONG_POSITIVE = re.compile(
       | \blewisburg\b[\s\S]{0,100}saratoga\s+springs\b
       | saratoga\s+springs[\s\S]{0,100}\blewisburg\b
       # Spa-city etymology / mineral-water history is NY Saratoga Springs (not Utah).
-      | saratoga\s+springs[\s\S]{0,120}\b(?:mineral\s+waters?|soda\s+fountains?|belgian\s+springs)\b
-      | \b(?:mineral\s+waters?|soda\s+fountains?|belgian\s+springs)\b[\s\S]{0,120}saratoga\s+springs
+      | saratoga\s+springs[\s\S]{0,120}\b(?:
+            mineral\s+(?:waters?|springs?)|soda\s+fountains?|belgian\s+springs
+        )\b
+      | \b(?:
+            mineral\s+(?:waters?|springs?)|soda\s+fountains?|belgian\s+springs
+        )\b[\s\S]{0,120}saratoga\s+springs
+      # Saratoga Spa State Park cards often omit ", NY".
+      | saratoga\s+spa\s+state\s+park\b
+      | saratoga(?:\s+springs)?[\s\S]{0,80}\bspa\s+state\s+park\b
+      | \bspa\s+state\s+park\b[\s\S]{0,80}saratoga(?:\s+springs)?\b
       # Tourism / race-week phrasing often omits ", NY".
       | play\s+the\s+ponies[\s\S]{0,80}\bsaratoga\b
       | \bsaratoga\b[\s\S]{0,80}play\s+the\s+ponies
@@ -468,6 +512,11 @@ _STRONG_POSITIVE = re.compile(
       | wildplay\s+thacher
       # Moreau Lake State Park (Saratoga County) photo cards often omit ", NY".
       | moreau\s+lake(?:\s+state\s+park)?\b
+      # Grafton Lakes State Park (Rensselaer County) photo cards often omit ", NY".
+      # Prefer the park name so Grafton County NH / Grafton MA stay out.
+      | grafton\s+lakes(?:\s+state\s+park)?\b
+      # Compact hashtag form (no spaces) from park photo posts.
+      | \#graftonlakes(?:statepark)?\b
       # Revolutionary War anniversary / tourism often omits ", NY".
       | \#saratoga250\b
       | \bburgoyne\b[\s\S]{0,120}\bsaratoga\b
@@ -754,6 +803,10 @@ _STRONG_POSITIVE = re.compile(
       | (?:opens?|opened|opening)\s+(?:a\s+)?(?:full\s+)?
         (?:restaurant|cafe|shop(?:pe)?)\s+in\s+latham\b
       | (?:shop(?:pe)?|restaurant|cafe)\s+(?:now\s+)?open(?:s|ed)?\s+in\s+latham\b
+      # Gym / fitness studios in Town of Latham (New Loudon Road corridor).
+      | (?:gym|fitness|kickboxing|dojo|yoga)\s+in\s+latham\b
+      | \blatham\b[\s\S]{0,80}(?:gym|fitness|kickboxing|dojo)\b
+      | new\s+loudon\s+(?:road|rd)\b
       # Albany International Airport (ALB) — often omit ", NY"; not bare Albany.
       | albany\s+international\s+airport\b
       # MVP Arena (Albany) — venue-only posts often omit event cues / placename.
@@ -798,6 +851,10 @@ _STRONG_POSITIVE = re.compile(
       | saratoga(?:\s+springs)?\b[\s\S]{0,80}parting\s+glass
       | preservation\s+hall[\s\S]{0,80}saratoga(?:\s+springs)?\b
       | saratoga(?:\s+springs)?\b[\s\S]{0,80}preservation\s+hall
+      # Putnam Place (Saratoga Springs music venue) lineup cards often omit ", NY".
+      # Require Saratoga cues — Putnam County / Hudson Valley streets stay out.
+      | putnam\s+place[\s\S]{0,100}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?\b[\s\S]{0,100}putnam\s+place
       # Nine Pin Cider Works (Albany) — not nine-pin bowling.
       | nine\s+pin\s+cider(?:\s+works)?\b
       # Erie Canal corridor copy that names Albany as origin/destination.
@@ -921,6 +978,8 @@ _STRONG_POSITIVE = re.compile(
       # Saratoga Springs nickname — require word boundaries so "foot spa … City" drops.
       | \bspa\s+city\b
       | uncommon\s+grounds\b
+      # Tin & Lint (Saratoga Springs) American Pie / bar lore often omits ", NY".
+      | tin\s*(?:&|and)\s*lint\b
       | \bnorthshire\b
       # College of Saint Rose campus redevelopment wires often omit ", NY".
       | college\s+of\s+saint\s+rose\b
@@ -948,6 +1007,14 @@ _STRONG_POSITIVE = re.compile(
       | (?:
             \bfl\s*\d{2,3}\b | airbus | air\s+to\s+ground | \bacars\b
           )[\s\S]{0,160}(?:going\s+up\s+to|rides?\s+(?:going\s+)?(?:up\s+)?to)\s+kalb\b
+      # ZBW / IEMbot urgent PIREPs use IATA ALB + runway / ICAO KALB without "Albany".
+      # Uppercase station tokens only — not KALB-TV / surname Kalb.
+      | (?-i:\bALB\s+UUA\b)
+      | (?-i:\bALB\b)[\s\S]{0,120}(?-i:\b(?:FINAL\s+)?RY\s*19\b)
+      | (?-i:\b(?:FINAL\s+)?RY\s*19\b)[\s\S]{0,120}(?-i:\bALB\b)
+      | (?-i:\bRY\s*19\s+KALB\b)
+      | (?-i:\bKALB\b)[\s\S]{0,80}(?-i:\b(?:LLWS|UUA)\b)
+      | (?-i:\b(?:LLWS|UUA)\b)[\s\S]{0,80}(?-i:\bKALB\b)
       # I-90 visibility bridges in the City of Rensselaer often omit ", NY".
       | (?:bridge\s+over\s+)?i-?90[\s\S]{0,60}\brensselaer\b
       | \brensselaer\b[\s\S]{0,60}(?:bridge\s+over\s+)?i-?90
@@ -1009,6 +1076,13 @@ _STRONG_POSITIVE = re.compile(
       | \beufuria\b
       | black\s+paw-?rade
       | alive\s+at\s+5\s+after\s+party
+      # Village of Scotia winter stroll — cards often omit ", NY".
+      | holiday\s+on\s+the\s+avenue\b
+      # Green Island Bridge photo alt / captions often omit ", NY".
+      | green\s+island\s+bridge\b
+      # Spa City police mounted-unit civic cards often omit ", NY".
+      | (?:police\s+)?mounted\s+unit[\s\S]{0,80}saratoga(?:\s+springs)?\b
+      | saratoga(?:\s+springs)?\b[\s\S]{0,80}(?:police\s+)?mounted\s+unit\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1189,6 +1263,10 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       # Long Island SEO hashtag stuffing with #albany / #albanyny — not Cap Region.
       | (?:\#longisland(?:ny|newyork)?\b|\#longislandrealestate\b)[\s\S]{0,200}\#albany(?:ny|_ny)?\b
       | \#albany(?:ny|_ny)?\b[\s\S]{0,200}(?:\#longisland(?:ny|newyork)?\b|\#longislandrealestate\b)
+      # Dual-market LI / Cap Region elder-law SEO ("Albany & Suffolk") — not Cap
+      # Region place news. #AlbanyNY / attorney-in-Albany copy must not rescue.
+      | albany\s*(?:&|and)\s*suffolk\b
+      | suffolk\s*(?:&|and)\s*albany\b
       # Binghamton housing development — not Saratoga Race Course / Springs.
       | saratoga\s+terrace\b
       # Louisiana MPO — not NY Capital District Regional Planning Commission (CDRPC).
@@ -1265,6 +1343,11 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       # Oregon HS nicknames / dual-school cards omit "High School" and Oregon.
       | south\s+albany\s+redhawks\b
       | west\s+albany\s+bulldogs\b
+      # Democrat-Herald cards separate "South Albany girl's basketball" from "RedHawks".
+      | south\s+albany\b[\s\S]{0,220}redhawks\b
+      | redhawks\b[\s\S]{0,220}south\s+albany\b
+      | south\s+albany\b[\s\S]{0,160}(?:girl['\u2019]?s|girls'?)\s+basketball\b
+      | (?:girl['\u2019]?s|girls'?)\s+basketball\b[\s\S]{0,160}south\s+albany\b
       | south\s+albany\b[\s\S]{0,160}west\s+albany\b
       | west\s+albany\b[\s\S]{0,160}south\s+albany\b
       | (?:south|west)\s+albany\b[\s\S]{0,200}(?:
@@ -2020,7 +2103,10 @@ _NEWTONVILLE_MA = re.compile(
             austin\s+street|john\s+kerry|newton\s+turned\s+out|
             newtonville\s+books|langley\s+rd|newtonvillebooks\.com|
             newtonvillebooks(?:\.bsky\.social)?|
-            \bmassachusetts\b|\#massachusetts\b
+            \bmassachusetts\b|\#massachusetts\b|
+            # Newton MA senior center / village street (not Colonie Newtonville Ave).
+            cooper\s+center(?:\s+for\s+active\s+living)?|
+            walnut\s+street
         )
       | (?:
             \bboston\b|\bmbta\b|\#mbta\b|newton\s*,?\s*ma\b|newton\s+highlands|
@@ -2030,7 +2116,9 @@ _NEWTONVILLE_MA = re.compile(
             austin\s+street|john\s+kerry|newton\s+turned\s+out|
             newtonville\s+books|langley\s+rd|newtonvillebooks\.com|
             newtonvillebooks(?:\.bsky\.social)?|
-            \bmassachusetts\b|\#massachusetts\b
+            \bmassachusetts\b|\#massachusetts\b|
+            cooper\s+center(?:\s+for\s+active\s+living)?|
+            walnut\s+street
         )[\s\S]{0,220}newtonville
       | newtonville\s*,?\s*(?:nj|n\.j\.|new\s+jersey|ma|m\.a\.|massachusetts)\b
       # Job boards: "MA - Newtonville" / "Massachusetts - Newtonville".
@@ -2038,6 +2126,7 @@ _NEWTONVILLE_MA = re.compile(
       | \bmassachusetts\s*[-–—]\s*newtonville\b
       | newtonville\s+books\b
       | newtonvillebooks(?:\.bsky\.social)?\b
+      | cooper\s+center\s+for\s+active\s+living\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -2891,7 +2980,7 @@ _SCOTIA_MONTREAL = re.compile(
     re.IGNORECASE | re.VERBOSE,
 )
 
-# Watervliet, Michigan (jobs / hospital / HS ratings) — not Watervliet NY.
+# Watervliet, Michigan (jobs / hospital / HS ratings / I-94 cams) — not Watervliet NY.
 _WATERVLIET_MI = re.compile(
     r"""
     (?:
@@ -2901,6 +2990,27 @@ _WATERVLIET_MI = re.compile(
       # SW Michigan HS ratings cards often omit ", MI".
       | watervliet[\s\S]{0,160}\b(?:bridgman|buchanan|red\s+arrow|bloomingdale)\b
       | \b(?:bridgman|buchanan|red\s+arrow|bloomingdale)\b[\s\S]{0,160}watervliet
+      # MDOT I-94 rest-area traffic cams omit ", MI" but use I-94 / western lon.
+      | i-?\s*94[\s\S]{0,60}watervliet
+      | watervliet[\s\S]{0,60}i-?\s*94
+      | watervliet\s+ra\b
+      | watervliet[\s\S]{0,120}-8[4-7]\.\d
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+# Richmond VA Mechanicville Turnpike scanner bots — not Mechanicville NY.
+_MECHANICVILLE_RVA = re.compile(
+    r"""
+    (?:
+        mechanicville\s+(?:tpke|turnpike)\b
+      | \#rva\b[\s\S]{0,160}mechanicville
+      | mechanicville[\s\S]{0,160}\#rva\b
+      | \brpd\b[\s\S]{0,120}mechanicville
+      | mechanicville[\s\S]{0,120}\brpd\b
+      | \brichmond\b[\s\S]{0,160}mechanicville
+      | mechanicville[\s\S]{0,160}\brichmond\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -3528,6 +3638,10 @@ _HARD_NEGATIVE = re.compile(
       # Long Island SEO hashtag stuffing with #albany / #albanyny — not Cap Region.
       | (?:\#longisland(?:ny|newyork)?\b|\#longislandrealestate\b)[\s\S]{0,200}\#albany(?:ny|_ny)?\b
       | \#albany(?:ny|_ny)?\b[\s\S]{0,200}(?:\#longisland(?:ny|newyork)?\b|\#longislandrealestate\b)
+      # Dual-market LI / Cap Region elder-law SEO ("Albany & Suffolk") — not Cap
+      # Region place news. #AlbanyNY / attorney-in-Albany copy must not rescue.
+      | albany\s*(?:&|and)\s*suffolk\b
+      | suffolk\s*(?:&|and)\s*albany\b
       # Binghamton housing development — not Saratoga Race Course / Springs.
       | saratoga\s+terrace\b
       # Louisiana MPO — not NY Capital District Regional Planning Commission (CDRPC).
@@ -3591,6 +3705,11 @@ _HARD_NEGATIVE = re.compile(
       # Oregon HS nicknames / dual-school cards omit "High School" and Oregon.
       | south\s+albany\s+redhawks\b
       | west\s+albany\s+bulldogs\b
+      # Democrat-Herald cards separate "South Albany girl's basketball" from "RedHawks".
+      | south\s+albany\b[\s\S]{0,220}redhawks\b
+      | redhawks\b[\s\S]{0,220}south\s+albany\b
+      | south\s+albany\b[\s\S]{0,160}(?:girl['\u2019]?s|girls'?)\s+basketball\b
+      | (?:girl['\u2019]?s|girls'?)\s+basketball\b[\s\S]{0,160}south\s+albany\b
       | south\s+albany\b[\s\S]{0,160}west\s+albany\b
       | west\s+albany\b[\s\S]{0,160}south\s+albany\b
       | (?:south|west)\s+albany\b[\s\S]{0,200}(?:
@@ -3975,17 +4094,36 @@ def _saratoga_springs_utah_conflict(haystack: str, author_handle: str | None = N
     return False
 
 
-def _md_dc_capital_region_conflict(haystack: str, author_handle: str | None = None) -> bool:
+# Maryland Banner / MoCo community publishers. Jetstream supplies DIDs only, so
+# handle-based gates never fire at ingest — keep these DIDs in sync with the
+# handle patterns below (resolve via AppView getProfile when an account rotates).
+_MD_DC_BANNER_DIDS = frozenset(
+    {
+        'did:plc:h2iawbdcehlhmqjrs7ekmnwu',  # bannermoco.bsky.social
+        'did:plc:e6kjirxudk7cbmmgmlrvgg7o',  # bannerpgcounty.bsky.social
+        'did:plc:6ehrv6uovbq25tbsxlok2djk',  # mymcmedia.bsky.social
+    }
+)
+
+
+def _md_dc_capital_region_conflict(
+    haystack: str,
+    author_handle: str | None = None,
+    author_did: str | None = None,
+) -> bool:
     """True when 'capital region/district' refers to MD/DC metro, not NY."""
     if _ny_capital_region_context(haystack):
         return False
     if _MD_DC_CAPITAL_REGION.search(haystack):
         return True
+    if not re.search(r'capital\s+(?:region|district)\b', haystack, flags=re.IGNORECASE):
+        return False
     # Maryland Banner / MoCo community media often omit "Maryland" in the body.
     handle = (author_handle or '').strip().lower()
-    if re.search(r'banner(?:moco|pgcounty)|marylandbanner|\bmymcmedia\b', handle) and re.search(
-        r'capital\s+(?:region|district)\b', haystack, flags=re.IGNORECASE
-    ):
+    if re.search(r'banner(?:moco|pgcounty)|marylandbanner|\bmymcmedia\b', handle):
+        return True
+    did = (author_did or '').strip()
+    if did in _MD_DC_BANNER_DIDS:
         return True
     return False
 
@@ -4886,17 +5024,40 @@ def _scotia_montreal_conflict(haystack: str) -> bool:
     return True
 
 
-def _watervliet_mi_conflict(haystack: str) -> bool:
+def _watervliet_mi_conflict(haystack: str, author_handle: str | None = None) -> bool:
     """True when Watervliet refers to Michigan, not the city in NY."""
     if not re.search(r'\bwatervliet\b', haystack, flags=re.IGNORECASE):
         return False
-    if not _WATERVLIET_MI.search(haystack):
+    handle = (author_handle or '').strip().lower()
+    # Michigan DOT traffic-cam bots often omit MI / I-94 from short captions.
+    handle_hit = bool(re.search(r'mitrafficcams|michigan\.gov|mdot', handle))
+    if not (_WATERVLIET_MI.search(haystack) or handle_hit):
         return False
     if re.search(
         r'watervliet\s*,?\s*(?:ny|n\.y\.|new\s+york)\b',
         haystack,
         flags=re.IGNORECASE,
     ):
+        return False
+    return True
+
+
+def _mechanicville_rva_conflict(haystack: str, author_handle: str | None = None) -> bool:
+    """True when Mechanicville refers to Richmond VA's turnpike, not the NY city."""
+    if not re.search(r'\bmechanicville\b', haystack, flags=re.IGNORECASE):
+        return False
+    handle = (author_handle or '').strip().lower()
+    # Richmond scanner bots often stamp #rva / RPD without spelling Richmond.
+    handle_hit = bool(re.search(r'\brva[-_]|richmond|rpd[-_]', handle))
+    if not (_MECHANICVILLE_RVA.search(haystack) or handle_hit):
+        return False
+    if re.search(
+        r'mechanicville\s*,?\s*(?:ny|n\.y\.|new\s+york)\b|\#mechanicvilleny\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if _ny_capital_region_context(haystack):
         return False
     return True
 
@@ -6122,7 +6283,32 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
     Mamdani chamber-power copy, "Albany court" capital-venue cards for
     Riverhead / Long Island / Nassau / Suffolk cannabis or zoning challenges,
     and Hochul "school Albany's educrats" statewide education-bureaucracy
-    metonym use the capital as the state actor without Cap Region place news.
+    metonym use the capital as the state actor without Cap Region place news,
+    lobbyist "provide Albany updates" on New York Statewide reform calls,
+    statewide city-list shorthand ("Albany, Buffalo, Rochester, Syracuse")
+    for budgets / deficits use the capital as one of several upstate metros
+    without Cap Region place news, Siena / statewide poll copy that asks
+    what should be "on the agenda in Albany" use the capital as the
+    legislature without Cap Region place news, Mamdani / mayoral "pressure
+    Albany" / "pressure on Albany" tax-the-rich lobbying copy uses the capital
+    as the legislature without Cap Region place news, "Albany-based Court
+    of Appeals" / "Court of Appeals … in Albany" capital-court venue copy for
+    Buffalo / remote liability wires uses the high court seat without Cap
+    Region place news, legislator "our/my/the Albany office" capital-office
+    metonym copy (Equal Rights Amendment / New York State / Assembly /
+    Senate) uses the statehouse suite without Cap Region place news, and
+    "U.S. Attorney's Offices in Albany and Las Vegas" / acting US attorney
+    appointment wires use Albany as the NDNY federal seat without Cap Region
+    place news, and "Albany's hottest controversies" / "hottest controversy
+    in Albany" cards about public campaign finance / publicly funded elections
+    use the capital as the statewide politics beat without Cap Region place
+    news, and "bills in Albany" / "bill in Albany" capital-lobbying destination
+    copy (AI transparency / creative-labor coalitions writing Hochul) uses the
+    legislature without Cap Region place news, "left for Albany to accomplish" /
+    "Albany Year-End Roundup" legislature to-do cards use the capital as the
+    statehouse without Cap Region place news, and "State Senate podium in
+    Albany" capital-venue photo captions on statewide surcharge / chamber
+    wires use the capital as venue without Cap Region place news.
     Local party organs ("join Albany Democrats at … rally") and civic anchors
     still rescue.
     "Rest of Albany County" and bare travel ("headed to Albany this weekend")
@@ -6274,12 +6460,378 @@ def _albany_statehouse_metonym_conflict(haystack: str) -> bool:
         # Statewide education-bureaucracy metonym ("school Albany's educrats"
         # / Hochul×Albany strong cue on Empire Report-style opinion copy).
         r'\bschool\s+albany(?:[\u2019\']s)?\b|'
-        r'\balbany(?:[\u2019\']s)?\s+educrats?\b',
+        r'\balbany(?:[\u2019\']s)?\s+educrats?\b|'
+        # Statewide lobbyist / advocacy "Albany updates" (capital briefings).
+        r'\b(?:provide|provides|providing|provided)\s+albany\s+updates?\b|'
+        r'\balbany\s+updates?\b[\s\S]{0,180}\b(?:'
+        r'statewide|across\s+the\s+state|lobbyists?'
+        r')\b|'
+        r'\b(?:statewide|across\s+the\s+state|lobbyists?)\b'
+        r'[\s\S]{0,180}\balbany\s+updates?\b|'
+        # Statewide upstate city list ("Albany, Buffalo, Rochester, Syracuse").
+        r'\balbany\s*,\s*buffalo\s*,\s*rochester(?:\s*,\s*syracuse)?\b|'
+        # Statewide poll / legislative-agenda metonym ("on the agenda in Albany").
+        r'\bon\s+the\s+agenda\s+in\s+albany\b|'
+        r'\bagenda\s+in\s+albany\b|'
+        # Mayoral / statewide lobbying destination ("pressure Albany" /
+        # "to pressure Albany" / "pressure on Albany" tax-the-rich cards).
+        r'\b(?:to\s+)?pressure\s+albany\b|'
+        r'\bpressure\s+on\s+albany\b|'
+        # Capital high-court venue ("Albany-based Court of Appeals" /
+        # "Court of Appeals … in Albany") for Buffalo / remote liability wires.
+        r'\balbany[- ]based\s+court\s+of\s+appeals\b|'
+        r'\bcourt\s+of\s+appeals\b[\s\S]{0,80}\bin\s+albany\b|'
+        # Legislator capital-office metonym ("our Albany office" + ERA /
+        # New York State / Assembly / Senate). Cap Region civic rescues keep
+        # real Albany office addresses (Lark Street / Common Council / plaza).
+        r'\b(?:our|my|the)\s+albany\s+office\b[\s\S]{0,220}\b(?:'
+        r'equal\s+rights\s+amendment|new\s+york\s+state(?:[\u2019\']s)?|'
+        r'assembly(?:member|woman|man)?|state\s+senators?|legislature|'
+        r'championed'
+        r')\b|'
+        r'\b(?:'
+        r'equal\s+rights\s+amendment|new\s+york\s+state(?:[\u2019\']s)?|'
+        r'assembly(?:member|woman|man)?|state\s+senators?|legislature|'
+        r'championed'
+        r')\b[\s\S]{0,220}\b(?:our|my|the)\s+albany\s+office\b|'
+        # Federal venue dual-office wires ("U.S. Attorney's Offices in Albany
+        # and Las Vegas" / acting US attorney appointments) use Albany as the
+        # NDNY seat without Cap Region place news.
+        r'\bu\.?\s*s\.?\s+attorney(?:[\u2019\']s)?\s+offices?\b[\s\S]{0,80}'
+        r'\bin\s+albany\b|'
+        r'\boffices?\s+in\s+albany\s+and\s+las\s+vegas\b|'
+        r'\bacting\s+u\.?\s*s\.?\s+attorneys?\b[\s\S]{0,160}\balbany\b|'
+        r'\balbany\b[\s\S]{0,160}\bacting\s+u\.?\s*s\.?\s+attorneys?\b|'
+        # Statewide politics beat ("Albany's hottest controversies" / public
+        # campaign finance / publicly funded elections) — Cap Region civic
+        # rescues still keep.
+        r'\balbany(?:[\u2019\']s)?\s+hottest\s+controvers(?:y|ies)\b|'
+        r'\bhottest\s+controvers(?:y|ies)\s+in\s+albany\b|'
+        r'\balbany\b[\s\S]{0,160}\b(?:'
+        r'public\s+campaign\s+finance|publicly\s+funded\s+elections?'
+        r')\b|'
+        r'\b(?:'
+        r'public\s+campaign\s+finance|publicly\s+funded\s+elections?'
+        r')\b[\s\S]{0,160}\balbany\b|'
+        # Capital-lobbying destination ("AI transparency bills in Albany").
+        r'\bbills?\s+in\s+albany\b|'
+        # Legislature year-end / to-do metonym ("What's left for Albany to
+        # accomplish" / "Albany Year-End Roundup" WNYC cards).
+        r'\balbany\s+to\s+accomplish\b|'
+        r'\bleft\s+for\s+albany\b|'
+        r'\balbany\s+year[-\s]?end\b|'
+        r'\byear[-\s]?end\s+roundup\b[\s\S]{0,100}\balbany\b|'
+        r'\balbany\b[\s\S]{0,100}\byear[-\s]?end\s+roundup\b|'
+        # Capital-venue photo captions ("State Senate podium in Albany").
+        r'\b(?:state\s+)?senate\s+podium\s+in\s+albany\b|'
+        r'\bpodium\s+in\s+albany\b',
         haystack,
         flags=re.IGNORECASE,
     ):
         return False
     if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    return True
+
+
+def _albany_capitol_file_photo_stock_caption(haystack: str) -> bool:
+    """True when Albany appears only via a State Capitol stock / file photo caption."""
+    return bool(
+        re.search(
+            r"""
+            (?:
+                file\s+photo[\s\S]{0,160}(?:new\s+york\s+)?state\s+capitol[\s\S]{0,60}\balbany\b
+              | (?:new\s+york\s+)?state\s+capitol\s*,\s*albany\b
+              | (?:new\s+york\s+)?state\s+capitol\s+in\s+albany\b
+            )
+            """,
+            haystack,
+            flags=re.IGNORECASE | re.VERBOSE,
+        )
+    )
+
+
+def _albany_capitol_file_photo_local_rescue(haystack: str) -> bool:
+    """True when Cap Region civic anchors rescue a Capitol file-photo wire."""
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+        return True
+    return bool(
+        re.search(
+            r"""
+            (?:
+                albany\s+common\s+council\b
+              | albany['\u2019]?s\s+common\s+council\b
+              | common\s+council[\s\S]{0,80}\balbany\b
+              | \balbany\b[\s\S]{0,80}common\s+council\b
+              | albany\s+mayor\b
+              | city\s+of\s+albany\b
+              | \#albanyny\b
+              | \#albany_ny\b
+              | albany\s+county\b
+            )
+            """,
+            haystack,
+            flags=re.IGNORECASE | re.VERBOSE,
+        )
+    )
+
+
+def _hochul_albany_capitol_file_photo_conflict(haystack: str) -> bool:
+    """True when Hochul×Albany is only a State Capitol file photo on a statewide bill.
+
+    Pharmacy / PBM / "push Hochul to sign bill" wires, rural suicide-
+    prevention / post-veto budget cards, and statewide vaccine-provider
+    liability cards caption ``File photo: New York State Capitol, Albany``
+    without Cap Region place news. The bare ``hochul … albany`` strong cue
+    otherwise keeps. Plaza / Common Council / wire-local rescues still keep —
+    do not treat the Capitol stock caption itself as a rescue.
+    """
+    if not re.search(r'\bhochul\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not _albany_capitol_file_photo_stock_caption(haystack):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            \bpharmac(?:y|ies)\b
+          | prescription\s+drug
+          | drug\s+(?:middleman|benefits?)
+          | \bpbm\b
+          | push(?:es|ing)?\s+hochul\s+to\s+sign
+          | sign\s+bill
+          | waiting\s+on\s+gov(?:ernor)?\b
+          | patient\s+access\s+to\s+pharmacy
+          | suicide\s+prevention
+          | rural\s+suicide
+          | vetoed\s+a\s+bill
+          | \bvaccin(?:e|ates?|ating|ation)\b
+          | liability\s+protections?
+          | providers?\s+who\s+vaccinat
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return not _albany_capitol_file_photo_local_rescue(haystack)
+
+
+def _albany_capitol_file_photo_medicaid_conflict(haystack: str) -> bool:
+    """True when Albany is only a Capitol file photo on a statewide Medicaid wire.
+
+    CDPAP / managed-care / Health Department payment cards caption
+    ``File photo: The New York State Capitol in Albany`` without Cap Region
+    place news. ``albany_with_ny_context`` otherwise keeps via New York +
+    Capitol. Plaza / Common Council / wire-local rescues still keep.
+    """
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not _albany_capitol_file_photo_stock_caption(haystack):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            \bcdpap\b
+          | consumer\s+directed\s+personal\s+assistance
+          | \bmedicaid\b
+          | health\s+department
+          | managed\s+care
+          | fiscal\s+intermediaries?
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return not _albany_capitol_file_photo_local_rescue(haystack)
+
+
+def _hochul_albany_signature_season_conflict(haystack: str) -> bool:
+    """True when Hochul×Albany is only statewide bill-signing / PFAS lobbying.
+
+    Riverkeeper / advocacy cards stamp ``signature season in #Albany`` with
+    Hochul deadlines on statewide PFAS / drinking-water bills without Cap
+    Region place news. The bare ``hochul … albany`` strong cue otherwise keeps.
+    Plaza / Common Council / wire-local rescues still keep.
+    """
+    if not re.search(r'\bhochul\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            signature\s+season\b
+          | \bpfas\b
+          | forever\s+chemicals?\b
+          | protect\s+ny(?:['\u2019]?s)?\s+(?:drinking\s+)?water\b
+          | drinking\s+water\b[\s\S]{0,80}\bpfas\b
+          | \bpfas\b[\s\S]{0,80}drinking\s+water\b
+          | has\s+until\s+\w+\s+\d{1,2}\s+to\s+sign\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            albany\s+common\s+council\b
+          | albany['\u2019]?s\s+common\s+council\b
+          | common\s+council[\s\S]{0,80}\balbany\b
+          | \balbany\b[\s\S]{0,80}common\s+council\b
+          | albany\s+mayor\b
+          | city\s+of\s+albany\b
+          | \#albanyny\b
+          | \#albany_ny\b
+          | albany\s+county\b
+          | madison\s+theat(?:re|er)\b
+          | empire\s+state\s+plaza\b
+          | \blark\s+street\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _rensselaer_county_remote_conflict(haystack: str) -> bool:
+    """True when Rensselaer County tagging wraps remote LI/NYC crime copy.
+
+    EventMonitor / syndication cards stamp ``#RensselaerCountyNY`` on Nassau /
+    Manhattan crime blotters without Cap Region place news. Real Rensselaer
+    County local copy still keeps.
+    """
+    if not re.search(
+        r'\#rensselaercountyny\b|rensselaer\s+county',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(r'\bnassau\b', haystack, flags=re.IGNORECASE):
+        return False
+    # Require a remote LI/NYC marker so Town of Nassau (Rensselaer County)
+    # blotters are not gated by the bare place name alone.
+    if not re.search(
+        r"""
+        (?:
+            \bmanhattan\b
+          | \blong\s+island\b
+          | \bsuffolk\b
+          | nassau\s+county\b
+          | zelle\s+scam\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if re.search(
+        r"""
+        (?:
+            \btroy\b
+          | \balbany\b
+          | capital\s+(?:region|district)\b
+          | east\s+greenbush\b
+          | \bhoosick\b
+          | \bschaghticoke\b
+          | \bnassau\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
+          | town\s+of\s+nassau\b
+          | \#albanyny\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _albany_wire_statewide_energy_conflict(haystack: str) -> bool:
+    """True when an Albany dateline fronts statewide energy / gas-rule copy.
+
+    Advocacy cards stamp ``ALBANY, NY —`` on the statewide 100-foot rule /
+    utility natural-gas expansion / energy-bill savings wires without Cap
+    Region place news. Plaza / Common Council / wire-local rescues still keep.
+    """
+    if not re.search(
+        r'\balbany,?\s*(?:n\.?\s*y\.?|new\s+york)\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            100[-\s]?foot\s+rule\b
+          | hundred[-\s]?foot\s+rule\b
+          | natural\s+gas\s+(?:system|pipelines?|customers?)\b
+          | utility\s+natural\s+gas\b
+          | gas\s+customers?\b[\s\S]{0,120}\b(?:energy\s+bills?|million)\b
+          | energy\s+bills?\b[\s\S]{0,120}\b(?:gas\s+customers?|million)\b
+          | expansion\s+of\s+(?:the\s+)?(?:utility\s+)?(?:natural\s+)?gas\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    # Wire-local rescues only — ``_ALBANY_LOCAL_RESCUE`` includes the Albany, NY
+    # dateline itself and would never let this gate fire.
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+        return False
+    return True
+
+
+def _albany_wire_statewide_bridges_conflict(haystack: str) -> bool:
+    """True when Albany is only an HQ dateline for statewide bridge rankings.
+
+    Rebuild New York Now / "bridge conditions" cards stamp ``ALBANY, N.Y.`` on
+    statewide infrastructure rankings without Cap Region place news. Local
+    bridge closures and civic / plaza rescues still keep.
+    """
+    if not re.search(
+        r'\balbany,?\s*(?:n\.?\s*y\.?|new\s+york)\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            bridge\s+conditions?\b
+          | ranks?\s+among\s+the\s+worst\b[\s\S]{0,100}\bbridges?\b
+          | bridges?\b[\s\S]{0,100}ranks?\s+among\s+the\s+worst\b
+          | rebuild\s+new\s+york\s+now\b
+          | region-by-region\s+analysis\b[\s\S]{0,120}\bbridges?\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    # Cap Region local bridge incident / closure copy still keeps.
+    if re.search(
+        r"""
+        (?:
+            \b(?:route|rt\.?|i-?)\s*\d+\b[\s\S]{0,80}\bbridge\b
+          | bridge\s+(?:closed|closure|repair|reopens?)\b
+          | \b(?:troy|watervliet|cohoes|green\s+island|castleton)\b
+            [\s\S]{0,80}\bbridge\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
         return False
     return True
 
@@ -7174,14 +7726,22 @@ def _propose_candidate(
             haystack, author_handle
         ):
             return MatchResult(False, 'entity_other:albany_county_wy')
-        if entity.entity_id == 'watervliet_ny' and _watervliet_mi_conflict(haystack):
+        if entity.entity_id == 'watervliet_ny' and _watervliet_mi_conflict(haystack, author_handle):
             return MatchResult(False, 'entity_other:watervliet_mi')
+        if entity.entity_id == 'mechanicville_ny' and _mechanicville_rva_conflict(
+            haystack, author_handle
+        ):
+            return MatchResult(False, 'hard_negative:mechanicville_rva')
         if entity.entity_id == 'rensselaer_county_ny' and _rensselaer_roblox_conflict(haystack):
             return MatchResult(False, 'hard_negative:rensselaer_roblox')
         if entity.entity_id == 'rensselaer_county_ny' and _rensselaer_troy_mo_conflict(
             haystack, author_handle
         ):
             return MatchResult(False, 'hard_negative:rensselaer_troy_mo')
+        if entity.entity_id == 'rensselaer_county_ny' and _rensselaer_county_remote_conflict(
+            haystack
+        ):
+            return MatchResult(False, 'hard_negative:rensselaer_county_remote')
         if entity.entity_id == 'schenectady_ny' and _schenectady_style_conflict(haystack):
             return MatchResult(False, 'hard_negative:schenectady_style')
         if entity.entity_id == 'schenectady_ny' and _schenectady_hashtag_spam_conflict(haystack):
@@ -7194,12 +7754,16 @@ def _propose_candidate(
         # Bare "Albany County" is also a strong token; still drop WY-tagged posts.
         if _albany_county_wy_conflict(haystack, author_handle):
             return MatchResult(False, 'entity_other:albany_county_wy')
-        if _watervliet_mi_conflict(haystack):
+        if _watervliet_mi_conflict(haystack, author_handle):
             return MatchResult(False, 'entity_other:watervliet_mi')
+        if _mechanicville_rva_conflict(haystack, author_handle):
+            return MatchResult(False, 'hard_negative:mechanicville_rva')
         if _rensselaer_roblox_conflict(haystack):
             return MatchResult(False, 'hard_negative:rensselaer_roblox')
         if _rensselaer_troy_mo_conflict(haystack, author_handle):
             return MatchResult(False, 'hard_negative:rensselaer_troy_mo')
+        if _rensselaer_county_remote_conflict(haystack):
+            return MatchResult(False, 'hard_negative:rensselaer_county_remote')
         if _schenectady_style_conflict(haystack):
             return MatchResult(False, 'hard_negative:schenectady_style')
         if _schenectady_hashtag_spam_conflict(haystack):
@@ -7208,7 +7772,7 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:schenectady_avenue')
         if _canadian_capital_region_conflict(haystack, author_handle):
             return MatchResult(False, 'hard_negative:canadian_capital_region')
-        if _md_dc_capital_region_conflict(haystack, author_handle):
+        if _md_dc_capital_region_conflict(haystack, author_handle, author_did):
             return MatchResult(False, 'hard_negative:md_dc_capital_region')
         if _louisiana_capital_region_conflict(haystack, author_handle):
             return MatchResult(False, 'hard_negative:louisiana_capital_region')
@@ -7320,12 +7884,22 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_wire_statewide_hospitals')
         if _albany_wire_statewide_prisons_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_statewide_prisons')
+        if _albany_wire_statewide_bridges_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_wire_statewide_bridges')
+        if _albany_wire_statewide_energy_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_wire_statewide_energy')
         if _albany_wire_stewart_cousins_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
         if _albany_hochul_binghamton_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_hochul_binghamton')
         if _hochul_albany_statewide_conflict(haystack):
             return MatchResult(False, 'hard_negative:hochul_albany_statewide')
+        if _hochul_albany_capitol_file_photo_conflict(haystack):
+            return MatchResult(False, 'hard_negative:hochul_albany_capitol_file_photo')
+        if _albany_capitol_file_photo_medicaid_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_capitol_file_photo_medicaid')
+        if _hochul_albany_signature_season_conflict(haystack):
+            return MatchResult(False, 'hard_negative:hochul_albany_signature_season')
         if _delveinsight_albany_conflict(haystack):
             return MatchResult(False, 'hard_negative:delveinsight_albany')
         if _bethlehem_holy_land_conflict(haystack):
@@ -7495,12 +8069,22 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_hospitals')
             if _albany_wire_statewide_prisons_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_statewide_prisons')
+            if _albany_wire_statewide_bridges_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_wire_statewide_bridges')
+            if _albany_wire_statewide_energy_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_wire_statewide_energy')
             if _albany_wire_stewart_cousins_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_stewart_cousins')
             if _albany_hochul_binghamton_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_hochul_binghamton')
             if _hochul_albany_statewide_conflict(haystack):
                 return MatchResult(False, 'hard_negative:hochul_albany_statewide')
+            if _hochul_albany_capitol_file_photo_conflict(haystack):
+                return MatchResult(False, 'hard_negative:hochul_albany_capitol_file_photo')
+            if _albany_capitol_file_photo_medicaid_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_capitol_file_photo_medicaid')
+            if _hochul_albany_signature_season_conflict(haystack):
+                return MatchResult(False, 'hard_negative:hochul_albany_signature_season')
             if _albany_bandscan_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_bandscan')
             if _albany_street_cny_conflict(haystack):
