@@ -538,6 +538,27 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-194 — Daily feed audit: bare Northshire VT FP; keep SPAC 2004 / Troy Rewind / Hudson alt
+- **Status:** in progress
+- **Why:** 2026-12-26 audit of last-24h AppView feed (~66 posts) found matcher
+  FP: bare `Northshire Bookstore` hometown card (Manchester VT / no Cap Region
+  co-context) kept via `\bnorthshire\b` strong positive. Planned FN AppView
+  slate (8) found 1 Cap Region floor miss (`SPAC 2004` jam reminiscence; year
+  cue only matched two-digit seasons). Soft-prior residuals with clear text
+  cues: `Troy Rewind` holiday hours and Troy + Hudson river photo alt. Not
+  counted: allowlisted Times Union / NEWS10 / Casey Seiler / Paul Tonko; NWS
+  Albany intentional CWA keeps; Cap Region TPs (Green Island CPR, Legionnaires
+  Latham, Santa Speedo, Albany Pine Bush, Niskayuna schools). `#TroyNY`
+  blocked (searchPosts 400). Folds unmerged #176 onto tip.
+- **Work:**
+  - Narrow Northshire to Saratoga / Broadway / Cap Region co-context.
+  - Extend SPAC season years to four digits; jam-band co-occurrence cue.
+  - Strong positives: Troy Rewind; Troy ↔ Hudson river window.
+  - Grow eval + fn_search log; fold #176.
+- **Done when:** Audited FP drops; SPAC 2004 / Troy Rewind / Hudson-alt FNs
+  keep; Saratoga Northshire counterparts keep; eval P/R stay 1.000; unit tests
+  cover the new gates.
+
 ### B-193 — Daily feed audit: multi-metro nursing hire FP; keep if-not KALB ACARS
 - **Status:** done ([#176](https://github.com/chriscarrollsmith/capital-region-feed/pull/176))
 - **Why:** 2026-12-25 audit of last-24h AppView feed (~91 posts) found matcher

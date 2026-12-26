@@ -17683,5 +17683,86 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-25 TN counterpart: KALB-TV Alexandria LA must stay dropped"
+  },
+  {
+    "id": "fp-northshire-hometown-bookstore",
+    "text": "Got a gift card to my hometown bookstore (Northshire Bookstore). What should I get?",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-26 audit FP: bare Northshire without Cap Region co-context (Manchester VT hometown)"
+  },
+  {
+    "id": "fp-northshire-manchester-vermont",
+    "text": "Stopped by Northshire Bookstore in Manchester Center, Vermont.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-26 audit FP counterpart: Manchester VT Northshire"
+  },
+  {
+    "id": "tp-northshire-saratoga-springs",
+    "text": "Browsing Northshire Bookstore in Saratoga Springs this afternoon.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-26 audit TP: Northshire with Saratoga Springs rescue"
+  },
+  {
+    "id": "tp-northshire-broadway-saratoga",
+    "text": "Met friends at Northshire on Broadway.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-26 audit TP: Northshire on Broadway (Spa City)"
+  },
+  {
+    "id": "tp-spac-2004-jams",
+    "text": "I should have just hung it up after SPAC 2004. Cause in the back of my mind I know I'll probably never witness jams that good ever again. But of course I'll keep on chasing.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-26 audit FN: SPAC four-digit concert year / jam reminiscence"
+  },
+  {
+    "id": "tn-spac-blank-check-deals",
+    "text": "Five years, three firms, two SPAC deals and a bankruptcy are the hallmarks of the nominee's stint in the tech industry.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-26 audit TN: corporate SPAC deals without venue year"
+  },
+  {
+    "id": "tp-troy-rewind-holiday-hours",
+    "text": "Merry Christmas from all of us here at Troy Rewind! We will be back to our regular hours starting tomorrow.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-26 audit FN: Troy Rewind venue holiday hours soft-prior residual"
+  },
+  {
+    "id": "tp-troy-hudson-river-alt",
+    "text": "u look easy free foot wing painted scene",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "late Summer mushrooms from a decade or so ago in the climbing hills above the Hudson river where Troy bleeds into a more rural setting",
+    "note": "2026-12-26 audit FN: Troy + Hudson river photo alt soft-prior residual"
   }
 ]
