@@ -592,6 +592,8 @@ _STRONG_POSITIVE = re.compile(
       # Town of Saratoga / Schuylerville civic copy often omits ", NY".
       | \bschuylerville\b
       | saratoga\s+town\s+hall\b
+      # Fort Miller (Washington County / Knox expedition) often omits ", NY".
+      | \bfort\s+miller\b
       # Albany Riverfront Jazz Festival / Jennings Landing often omit ", NY".
       | albany\s+riverfront\s+jazz
       | jennings\s+landing\b
@@ -3500,6 +3502,13 @@ _TROY_PERSON_NAME = re.compile(
       | ancient\s+city\s+of\s+troy\b
       | archaeological[\s\S]{0,100}\btroy\b
       | \btroy\b[\s\S]{0,100}archaeological
+      | \bschliemann\b
+      | site\s+of\s+troy\b[\s\S]{0,160}(?:
+            dig(?:ging|s)?|excavati|arte?facts?|architectural\s+remains
+          )
+      | (?:
+            dig(?:ging|s)?|excavati|arte?facts?|architectural\s+remains
+          )[\s\S]{0,160}site\s+of\s+troy\b
       | \btroy\b[\s\S]{0,140}(?:
             \bturkey\b|\bt[uü]rkiye\b|\bçanakkale\b|\bcanakkale\b|
             turkish\s+ministry|2[\s,]*800[- ]year
@@ -6018,6 +6027,15 @@ def _troy_ancient_conflict(haystack: str) -> bool:
               )
           | archaeological[\s\S]{0,100}\btroy\b
           | \btroy\b[\s\S]{0,100}archaeological
+          # Heinrich Schliemann / Hisarlik dig cards often say "city of Troy"
+          # or "site of Troy" without "ancient" / Turkey tokens.
+          | \bschliemann\b
+          | site\s+of\s+troy\b[\s\S]{0,160}(?:
+                dig(?:ging|s)?|excavati|arte?facts?|architectural\s+remains
+              )
+          | (?:
+                dig(?:ging|s)?|excavati|arte?facts?|architectural\s+remains
+              )[\s\S]{0,160}site\s+of\s+troy\b
           | \btroy\b[\s\S]{0,140}(?:
                 \bturkey\b|\bt[uü]rkiye\b|\bçanakkale\b|\bcanakkale\b|
                 turkish\s+ministry|2[\s,]*800[- ]year

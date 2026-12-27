@@ -4027,13 +4027,38 @@ def test_ancient_troy_turkey_not_city_of_troy_ny() -> None:
         'Troy: 2,800-year-old market discovered. The ancient city of Troy, located in '
         'northwestern Turkey, continues to hold surprises for researchers.'
     )
-    assert ancient.matched is False
+    assert not ancient.matched
     assert ancient.reason in {
         'hard_negative:troy_person_name',
         'hard_negative:troy_ancient',
         'ambiguous_no_context:troy',
     }
-    assert match_post('City of Troy announces downtown paving for October.').matched is True
+    assert match_post('City of Troy announces downtown paving for October.').matched
+
+
+def test_schliemann_site_of_troy_not_city_of_troy_ny() -> None:
+    schliemann = match_post(
+        'He dug all the way through the city of Troy he was looking for, '
+        'he faked some treasures and stole others...',
+        alt_text=(
+            'On this day in 1890 H. Schliemann died. During his digging at the '
+            'site of Troy he obliterated countless architectural remains and '
+            'artefacts.'
+        ),
+    )
+    assert not schliemann.matched
+    assert schliemann.reason == 'hard_negative:troy_ancient'
+    assert match_post('City of Troy announces downtown paving for October.').matched
+
+
+def test_fort_miller_knox_diary_keeps() -> None:
+    fort = match_post(
+        "No Christmas in Am officer Henry Knox's diary. Snow, distance, shelter "
+        "— and a sleigh procured at William Duer's Fort Miller house. "
+        'Walk the river road.'
+    )
+    assert fort.matched
+    assert fort.reason == 'strong_positive'
 
 
 def test_drupalcon_rotterdam_not_town_ny() -> None:
