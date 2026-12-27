@@ -17764,5 +17764,46 @@
     "regression": true,
     "alt_text": "late Summer mushrooms from a decade or so ago in the climbing hills above the Hudson river where Troy bleeds into a more rural setting",
     "note": "2026-12-26 audit FN: Troy + Hudson river photo alt soft-prior residual"
+  },
+  {
+    "id": "fp-schliemann-site-of-troy",
+    "text": "He dug all the way through the city of Troy he was looking for, he faked some treasures and stole others...",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "On this day in 1890 H. Schliemann died. During his digging at the site of Troy he obliterated countless architectural remains and artefacts.",
+    "note": "2026-12-27 audit FP: Schliemann / site of Troy archaeology via city of Troy strong"
+  },
+  {
+    "id": "tp-city-of-troy-paving-schliemann-counterpart",
+    "text": "City of Troy announces downtown paving for October.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-27 counterpart: municipal City of Troy still keeps"
+  },
+  {
+    "id": "tp-fort-miller-knox-diary",
+    "text": "No Christmas in Am officer Henry Knox's diary. Snow, distance, shelter — and a sleigh procured at William Duer's Fort Miller house. Walk the river road.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-27 audit FN: Fort Miller (Washington County / Knox) without , NY"
+  },
+  {
+    "id": "tn-fort-miller-lafayette-counties-wx",
+    "text": "Severe Thunderstorm Warning is updated for Lafayette and Miller Counties as a storm near Brightstar moves east.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-27 counterpart: Miller Counties weather must not keep via Fort Miller"
   }
 ]

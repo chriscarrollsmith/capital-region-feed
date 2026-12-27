@@ -538,6 +538,25 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-195 — Daily feed audit: Schliemann site-of-Troy FP; keep Fort Miller
+- **Status:** in progress
+- **Why:** 2026-12-27 audit of last-24h AppView feed (~69 posts) found matcher
+  FP: Heinrich Schliemann / ``site of Troy`` archaeology card kept via bare
+  ``city of Troy`` strong positive (ancient Troy gate required Turkey /
+  ``ancient city`` tokens). Planned FN AppView slate (8) found 0 Cap Region
+  floor misses (`#TroyNY` blocked). Opportunistic ``Fort Miller`` search
+  surfaced 1 Cap Region floor miss (Knox diary / William Duer house). Not
+  counted: allowlisted Times Union / NEWS10; NWS Albany intentional CWA;
+  Capitol×Salazar leadership residual already gated on folded #177 tip;
+  soft-prior Speculator. Folds unmerged #177 onto tip.
+- **Work:**
+  - Extend `_troy_ancient_conflict` / Troy person-name ancient cues for
+    Schliemann and site-of-Troy dig / artefact windows.
+  - Strong positive: Fort Miller (Washington County).
+  - Grow eval + fn_search log; fold #177.
+- **Done when:** Audited Schliemann FP drops; Fort Miller FN keeps; City of
+  Troy NY counterparts keep; eval P/R stay 1.000; unit tests cover the gates.
+
 ### B-194 — Daily feed audit: bare Northshire VT FP; keep SPAC 2004 / Troy Rewind / Hudson alt
 - **Status:** done ([#177](https://github.com/chriscarrollsmith/capital-region-feed/pull/177))
 - **Why:** 2026-12-26 audit of last-24h AppView feed (~66 posts) found matcher
