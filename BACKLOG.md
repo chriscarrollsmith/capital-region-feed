@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-195 — Daily feed audit: Schliemann site-of-Troy FP; keep Fort Miller
-- **Status:** in progress
+- **Status:** done ([#178](https://github.com/chriscarrollsmith/capital-region-feed/pull/178))
 - **Why:** 2026-12-27 audit of last-24h AppView feed (~69 posts) found matcher
   FP: Heinrich Schliemann / ``site of Troy`` archaeology card kept via bare
   ``city of Troy`` strong positive (ancient Troy gate required Turkey /
