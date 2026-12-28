@@ -17805,5 +17805,65 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-27 counterpart: Miller Counties weather must not keep via Fort Miller"
+  },
+  {
+    "id": "fp-albany-nyc-travel-search-foil",
+    "text": "The hallmark of a good travel app is that, when I type \"New York\" or \"NYC\" into the search box, it figures out I want to go to the largest city in the country and doesn't suggest Albany as the first result.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-28 audit FP: Albany only as wrong NYC/New York travel-search first result"
+  },
+  {
+    "id": "tp-albany-nyc-move-outdoor-counterpart",
+    "text": "Moved from NYC to Albany for outdoor activities.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-28 counterpart: NYC→Albany move still keeps"
+  },
+  {
+    "id": "tp-albany-plaza-after-nyc-trip",
+    "text": "Booked a weekend near Empire State Plaza in Albany after a NYC trip.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-28 counterpart: Empire State Plaza Albany travel keeps"
+  },
+  {
+    "id": "fn-schoharie-creek-esperance-ny",
+    "text": "Schoharie Creek Preserve\nEsperance, NY",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-28 audit FN: Schoharie Creek Preserve / Esperance NY trail card"
+  },
+  {
+    "id": "fn-schoharie-county-winter-storm",
+    "text": "Winter Storm Warning issued for Schoharie County, New York. Hazardous conditions are expected by 7:00 AM on December 28.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-28 audit FN: Schoharie County NY weather alert"
+  },
+  {
+    "id": "tn-esperance-vie-french",
+    "text": "Depuis 2008, l'espérance de vie sans incapacité à 65 ans a augmenté.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-28 counterpart: French espérance must not keep via Esperance NY"
   }
 ]

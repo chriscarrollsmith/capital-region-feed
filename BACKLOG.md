@@ -538,6 +538,27 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-196 — Daily feed audit: Albany NYC travel-search foil FP; keep Schoharie/Esperance
+- **Status:** in progress
+- **Why:** 2026-12-28 audit of last-24h AppView feed (~62 posts) found matcher
+  FP: travel-app rant that a good ``New York`` / ``NYC`` search must not
+  ``suggest Albany as the first result`` kept via ``albany_with_ny_context``.
+  Planned FN AppView slate (8) found 0 Cap Region floor misses
+  (`#CapitalRegion` blocked). Opportunistic ``Esperance NY`` / ``Schoharie
+  Creek`` / ``Schoharie`` searches surfaced Cap Region floor misses (trail
+  card + Schoharie County weather alerts in the NWS Albany CWA). Not counted:
+  allowlisted Times Union / NEWS10; NWS Albany intentional CWA; Capitol×Salazar
+  and Times Union×Constantino residuals already gated on folded #178 tip;
+  soft-prior Speculator; Cap Region TPs (Lark Hall, Proctors, William Kennedy,
+  Price Chopper, Schenectady Hollywood, Waterford). Folds unmerged #178 onto tip.
+- **Work:**
+  - Add `_albany_nyc_search_foil_conflict` before ``albany_with_ny_context``.
+  - Strong positives: Schoharie County / Schoharie Creek / Esperance, NY.
+  - Grow eval + fn_search log; fold #178.
+- **Done when:** Audited travel-search foil FP drops; Schoharie/Esperance FNs
+  keep; NYC→Albany / plaza counterparts keep; French espérance stays out;
+  eval P/R stay 1.000; unit tests cover the gates.
+
 ### B-195 — Daily feed audit: Schliemann site-of-Troy FP; keep Fort Miller
 - **Status:** done ([#178](https://github.com/chriscarrollsmith/capital-region-feed/pull/178))
 - **Why:** 2026-12-27 audit of last-24h AppView feed (~69 posts) found matcher
