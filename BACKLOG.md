@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-196 — Daily feed audit: Albany NYC travel-search foil FP; keep Schoharie/Esperance
-- **Status:** in progress
+- **Status:** done ([#179](https://github.com/chriscarrollsmith/capital-region-feed/pull/179))
 - **Why:** 2026-12-28 audit of last-24h AppView feed (~62 posts) found matcher
   FP: travel-app rant that a good ``New York`` / ``NYC`` search must not
   ``suggest Albany as the first result`` kept via ``albany_with_ny_context``.
