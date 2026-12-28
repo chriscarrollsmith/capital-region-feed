@@ -594,6 +594,11 @@ _STRONG_POSITIVE = re.compile(
       | saratoga\s+town\s+hall\b
       # Fort Miller (Washington County / Knox expedition) often omits ", NY".
       | \bfort\s+miller\b
+      # Schoharie County / Schoharie Creek (NWS Albany CWA) trail and weather cards.
+      | schoharie\s+county\b
+      | schoharie\s+creek\b
+      # Town of Esperance (Schoharie County) — require NY; bare "espérance" is French.
+      | esperance\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
       # Albany Riverfront Jazz Festival / Jennings Landing often omit ", NY".
       | albany\s+riverfront\s+jazz
       | jennings\s+landing\b
@@ -6320,6 +6325,34 @@ def _albany_ithaca_contrast_conflict(haystack: str) -> bool:
     return True
 
 
+def _albany_nyc_search_foil_conflict(haystack: str) -> bool:
+    """True when Albany is only the wrong NYC/New York travel-search result.
+
+    Travel-app rants say a good ``New York`` / ``NYC`` search must not
+    ``suggest Albany as the first result``. That is NYC product critique, not
+    Cap Region place news. ``Albany, NY`` / Capital Region / plaza / Common
+    Council rescues still keep real Cap Region travel copy.
+    """
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            doesn['\u2019]?t\s+suggest\s+albany\b
+          | suggest(?:s|ed)?\s+albany\s+as\s+(?:the\s+)?first\s+result\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(r'albany\s*,?\s*(?:ny|n\.y\.)\b', haystack, flags=re.IGNORECASE):
+        return False
+    return True
+
+
 _ALBANY_LOCAL_RESCUE = re.compile(
     r"""
     (?:
@@ -8788,6 +8821,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:gta_albany')
             if _albany_ithaca_contrast_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_ithaca_contrast')
+            if _albany_nyc_search_foil_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_nyc_search_foil')
             if _albany_wire_remote_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_wire_remote')
             if _albany_wire_statewide_hospitals_conflict(haystack):

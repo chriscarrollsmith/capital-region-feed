@@ -9292,3 +9292,35 @@ def test_northshire_spac_year_troy_rewind_1226() -> None:
     )
     assert troy_hudson.matched
     assert troy_hudson.reason == 'strong_positive'
+
+
+def test_albany_nyc_search_foil_and_schoharie_esperance_1228() -> None:
+    """2026-12-28 audit: NYC travel-search foil drops; Schoharie/Esperance keep."""
+    foil = match_post(
+        'The hallmark of a good travel app is that, when I type “New York” or '
+        '“NYC” into the search box, it figures out I want to go to the largest '
+        'city in the country and doesn’t suggest Albany as the first result.'
+    )
+    assert not foil.matched
+    assert foil.reason == 'hard_negative:albany_nyc_search_foil'
+
+    moved = match_post('Moved from NYC to Albany for outdoor activities.')
+    assert moved.matched
+
+    plaza = match_post('Booked a weekend near Empire State Plaza in Albany after a NYC trip.')
+    assert plaza.matched
+
+    creek = match_post('Schoharie Creek Preserve\nEsperance, NY')
+    assert creek.matched
+    assert creek.reason == 'strong_positive'
+
+    county = match_post(
+        'Winter Storm Warning issued for Schoharie County, New York. '
+        'Hazardous conditions are expected by 7:00 AM on December 28.'
+    )
+    assert county.matched
+    assert county.reason == 'strong_positive'
+
+    # French "espérance" / Tunisia football must not keep via Esperance.
+    french = match_post("Depuis 2008, l'espérance de vie sans incapacité à 65 ans a augmenté.")
+    assert not french.matched
