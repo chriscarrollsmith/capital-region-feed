@@ -16289,5 +16289,411 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-07 audit: Troy Victorian Stroll cocoa vendor FN"
+  },
+  {
+    "id": "fp-watervliet-mi-i94-traffic-cam",
+    "text": "I-94 @ Watervliet RA\n🕒 3:07 AM - 3:30 AM ET\n🌡️ 32°F | Clear\n\n📍: 42.180508,-86.239240",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "mitrafficcams.bsky.social",
+    "alt_text": "Traffic camera footage of I-94 @ Watervliet RA, recorded 3:07 AM-3:30 AM ET. Weather: Clear, 32F.",
+    "note": "2026-12-08 audit FP: MDOT I-94 Watervliet RA traffic cam is Michigan, not Cap Region Watervliet"
+  },
+  {
+    "id": "fp-watervliet-mi-i94-bare",
+    "text": "I-94 @ Watervliet RA",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-08 audit: bare I-94 Watervliet rest-area cue without MI token"
+  },
+  {
+    "id": "tp-watervliet-ny-historic-restaurant",
+    "text": "An Italian restaurant in Watervliet, NY was inducted into the New York State Historic Business Preservation Registry.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-08 counterpart: Watervliet NY civic keep"
+  },
+  {
+    "id": "fp-albany-updates-statewide-lobbyist",
+    "text": "Join us for our monthly New York Statewide Criminal Justice Reform Call happening this Thursday via Zoom! Our lobbyist will provide Albany updates and you will hear from organizers working on campaigns across the state.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-08 audit FP: statewide lobbyist Albany updates capital metonym"
+  },
+  {
+    "id": "fp-albany-buffalo-rochester-syracuse-deficits",
+    "text": "NYS currently faces a $3B deficit for FY 2028. NYC currently faces a $6B deficit. Albany, Buffalo, Rochester, Syracuse also face deficits.\n\nHochul's proposal would leave us net-negative by $3B.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-08 audit FP: Albany-Buffalo-Rochester-Syracuse statewide city list + Hochul"
+  },
+  {
+    "id": "tp-albany-updates-empire-state-plaza",
+    "text": "Our lobbyist will provide Albany updates after the Empire State Plaza rally.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-08 counterpart: Albany updates + Empire State Plaza civic rescue"
+  },
+  {
+    "id": "fp-albany-dateline-statewide-bridge-conditions",
+    "text": "New York Ranks Among the Worst in the Nation for Bridge Conditions\n\nALBANY, N.Y. - Rebuild New York Now today released a comprehensive, region-by-region analysis of federal bridge inspection data revealing the magnitude of New York State's deteriorating bridge infrastructure.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-08 audit FP: Albany HQ dateline on statewide bridge ranking wire"
+  },
+  {
+    "id": "tp-albany-common-council-dateline",
+    "text": "ALBANY, N.Y. - The Albany Common Council debated the downtown tax rate tonight.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-08 counterpart: Albany dateline Cap Region civic keep"
+  },
+  {
+    "id": "tp-putnam-place-saratoga-springs",
+    "text": "Putnam Place is the Place for Live Music in Saratoga Springs this Winter\n\nSaratoga Springs' Putnam Place has an exciting lineup for this winter, with a great lineup of jam bands and indie rock.",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-08 audit FN: Putnam Place + Saratoga Springs venue card was ambiguous_no_context:saratoga springs"
+  },
+  {
+    "id": "tp-anderon-rigetti-manufacturing",
+    "text": "Anderon and Rigetti Computing Sign Manufacturing Agreement to Accelerate Commercial Production of Quantum Processors",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-08 audit FN: bare Anderon quantum foundry partnership without Albany token"
+  },
+  {
+    "id": "tp-anderon-albany-hashtag-geotag",
+    "text": "Anderon and Rigetti Team Up to Revolutionize Quantum Processor Manufacturing #USA #Quantum_Computing #Albany #Anderon #Rigetti",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-08 audit FN: Anderon + #Albany was hard_negative:albany_hashtag_geotag before Anderon strong cue"
+  },
+  {
+    "id": "fp-agenda-in-albany-siena-poll",
+    "text": "Siena Poll of New Yorkers out today finds strong support for raising taxes on the wealthiest New Yorkers. 65% said it should be a priority, compared to 28% who didn't think it should be on the agenda in Albany.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-09 audit FP: statewide Siena poll agenda-in-Albany legislature metonym"
+  },
+  {
+    "id": "tp-agenda-in-albany-plaza-rescue",
+    "text": "Neighbors didn't think it should be on the agenda in Albany until the Empire State Plaza hearing.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-09 counterpart: agenda-in-Albany phrasing with Empire State Plaza rescue"
+  },
+  {
+    "id": "tp-golden-leaf-books-waterford-event",
+    "text": "Come see us at Golden Leaf Books in Waterford this Saturday! Meet Dodger, one of our adoptable dogs.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-09 audit FN: Golden Leaf Books Waterford rescue event was ambiguous_no_context:waterford"
+  },
+  {
+    "id": "tp-golden-leaf-books-bare",
+    "text": "Holiday gift shopping at Golden Leaf Books this weekend.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-09 audit FN: bare Golden Leaf Books keeps without Waterford / NY"
+  },
+  {
+    "id": "tn-bare-waterford-no-bookstore",
+    "text": "Come see us in Waterford this Saturday!",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-09 counterpart: bare Waterford without Golden Leaf Books / NY still drops"
+  },
+  {
+    "id": "fp-pressure-albany-mamdani-tax",
+    "text": "Zohran Mamdani rallied supporters to pressure Albany for higher taxes on wealthy New Yorkers and corporations.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-10 audit FP: mayoral pressure-Albany tax lobbying kept via albany_with_ny_context"
+  },
+  {
+    "id": "tp-pressure-albany-common-council-rescue",
+    "text": "Activists pressure Albany Common Council over Lark Street snow routes.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-10 counterpart: pressure Albany with Common Council / Lark Street rescue"
+  },
+  {
+    "id": "fp-albany-based-court-of-appeals-buffalo",
+    "text": "The Albany-based Court of Appeals said the four lawsuits fail to establish that the shooter's actions were foreseeable.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-10 audit FP: Albany-based Court of Appeals capital-court venue for Buffalo / social-media liability wire"
+  },
+  {
+    "id": "tp-court-of-appeals-lark-street-rescue",
+    "text": "Court of Appeals in Albany calendar on Lark Street opens Monday.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-10 counterpart: Court of Appeals in Albany with Lark Street rescue"
+  },
+  {
+    "id": "fp-hochul-capitol-file-photo-pharmacy-bill",
+    "text": "NY Pharmacies Push Hochul to Sign Bill on Drug Middleman Pay\n\nFile photo: New York State Capitol, Albany, 2018. A bill that would force prescription drug benefit managers to pay pharmacies is waiting on Gov. Kathy Hochul.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-10 audit FP: Hochul×State Capitol file photo on statewide pharmacy/PBM bill"
+  },
+  {
+    "id": "tp-hochul-pharmacy-empire-state-plaza",
+    "text": "Hochul met pharmacy owners at Empire State Plaza in Albany about local prescription access.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-10 counterpart: Hochul×pharmacy with Empire State Plaza rescue"
+  },
+  {
+    "id": "tp-albany-symphony-holiday-classics",
+    "text": "Albany Symphony Celebrates 20 Years of Holiday Classics",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-10 audit FN: Albany Symphony holiday card was bare_albany (served via soft prior)"
+  },
+  {
+    "id": "tp-albany-and-brooklyn-shows-beck",
+    "text": "Beck 2027 Tour Kicks Off with Albany and Brooklyn Shows\n\nGenre-bending artist Beck has announced April performances in Albany and Brooklyn.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-10 audit FN: Albany and Brooklyn tour shows was bare_albany (served via soft prior)"
+  },
+  {
+    "id": "fp-albany-and-suffolk-estate-seo",
+    "text": "When Was Your Estate Plan Last Reviewed?\n\nExplore insights from an estate planning attorney in Albany.\n\n#EstatePlanningAttornyAlbany #AlbanyNY",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Estate Planning Lawyer Albany & Suffolk | Wills & Trusts — Top Rated Estate Planning Lawyers in Albany & Suffolk.",
+    "note": "2026-12-11 audit FP: dual-market Albany & Suffolk elder-law SEO kept via #AlbanyNY strong"
+  },
+  {
+    "id": "tp-albany-common-council-suffolk-street-plaza",
+    "text": "Albany Common Council and Suffolk Street neighbors meet at Empire State Plaza.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-11 counterpart: Albany & Suffolk SEO gate must not drop Cap Region civic copy"
+  },
+  {
+    "id": "fp-our-albany-office-era-metonym",
+    "text": "On Human Rights Day, this photograph of Eleanor Roosevelt in our Albany office reminds me why we championed New York State's Equal Rights Amendment.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-11 audit FP: legislator Albany office + ERA statehouse metonym kept via albany_with_ny_context"
+  },
+  {
+    "id": "tp-our-albany-office-lark-street",
+    "text": "Our Albany office on Lark Street is hiring for the spring Common Council session.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-11 counterpart: Albany office with Lark Street / Common Council rescue"
+  },
+  {
+    "id": "tp-city-of-albany-overtime-rules",
+    "text": "City of Albany launches new overtime rules in bid to drive down costs",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-11 audit FN: City of Albany municipal overtime wire was bare_albany (served via soft prior)"
+  },
+  {
+    "id": "tn-city-of-albany-oregon-council",
+    "text": "City of Albany, Oregon council approved the budget Tuesday.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-11 counterpart: Oregon City of Albany must stay dropped"
+  },
+  {
+    "id": "tp-tin-and-lint-american-pie",
+    "text": "Inside the Tin and Lint, a bar in my home town of Saratoga Springs, Don McLean scribbled American Pie.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-11 audit FN: Tin and Lint / American Pie lore was ambiguous_no_context:saratoga springs"
+  },
+  {
+    "id": "tp-tin-amp-lint-saratoga-bar",
+    "text": "Pour one out at the Tin & Lint — historic Saratoga Springs bar lore.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-11 counterpart: Tin & Lint ampersand form"
+  },
+  {
+    "id": "fp-us-attorney-offices-albany-las-vegas",
+    "text": "The case, which involves figures installed to lead the U.S. Attorney's Offices in Albany and Las Vegas, involves the legality of the Trump administration's mechanism for installing temporary top prosecutors.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Supreme Court agrees to look at Trump's acting U.S. attorney appointments. The Supreme Court will review cases involving acting U.S. attorneys in New York and Nevada.",
+    "note": "2026-12-12 audit FP: CBS Sacramento USAO Albany+Las Vegas wire kept via albany_with_ny_context"
+  },
+  {
+    "id": "tp-us-attorney-albany-troy-lark",
+    "text": "U.S. Attorney's Office in Albany announced charges against a Troy man for wire fraud on Lark Street.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-12 counterpart: Cap Region USAO / Troy / Lark Street rescue"
+  },
+  {
+    "id": "fp-rensselaer-county-nassau-zelle-scam",
+    "text": "**Developing: Manhattan man arrested in Zelle scam of 72-year-old Nassau woman, police say**\n\n#RensselaerCountyNY #US",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "Manhattan Man Arrested In Zelle Scam Of 72-Year-Old Nassau Woman, Police Say Report in Rensselaer County, New York.",
+    "note": "2026-12-12 audit FP: EventMonitor #RensselaerCountyNY wrap of Nassau/Manhattan crime"
+  },
+  {
+    "id": "tp-rensselaer-county-troy-budget",
+    "text": "Rensselaer County lawmakers in Troy approved the 2027 budget after a hearing at the county office building.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-12 counterpart: real Rensselaer County / Troy civic copy keeps"
+  },
+  {
+    "id": "fp-hochul-albany-signature-season-pfas",
+    "text": "It's signature season in #Albany! Governor Hochul has until Dec 18 to sign two critical bills: Protect NY's drinking water from PFAS forever chemicals.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-12 audit FP: Riverkeeper Hochul signature-season PFAS lobbying kept via hochul...albany strong"
+  },
+  {
+    "id": "tp-hochul-pfas-empire-state-plaza",
+    "text": "Hochul signed PFAS drinking-water protections after a rally at Empire State Plaza in Albany.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-12 counterpart: Hochul PFAS with Empire State Plaza rescue"
+  },
+  {
+    "id": "tp-madison-theatre-albany-vandalism",
+    "text": "Last week it was the local used bookstore. This week it's the local movie theater currently being restored.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Madison Theatre targeted in two break-ins, vandalism The damage to the Madison's biggest screen, doors and more come amid a restoration of Albany's neighborhood movie theater.",
+    "note": "2026-12-12 audit FN: Madison Theatre Albany vandalism card was bare_albany"
+  },
+  {
+    "id": "tp-madison-theater-albany-restoration",
+    "text": "Madison Theater restoration continues in Albany after weekend vandalism.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-12 counterpart: Madison Theater spelling with Albany"
   }
 ]
