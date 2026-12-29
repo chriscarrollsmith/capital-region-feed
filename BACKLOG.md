@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-197 — Daily feed audit: WRGB statewide dental FP; keep Tomhannock / Old Saratoga
-- **Status:** in progress
+- **Status:** done ([#180](https://github.com/chriscarrollsmith/capital-region-feed/pull/180))
 - **Why:** 2026-12-29 audit of last-24h AppView feed (~63 posts) found matcher
   FP: NewsBreak statewide dental hygienist / ``joins 40 other states`` wire kept
   solely via ``Source: WRGB`` strong positive. Planned FN AppView slate (8)
