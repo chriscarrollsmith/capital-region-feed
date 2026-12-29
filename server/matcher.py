@@ -599,6 +599,12 @@ _STRONG_POSITIVE = re.compile(
       | schoharie\s+creek\b
       # Town of Esperance (Schoharie County) — require NY; bare "espérance" is French.
       | esperance\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
+      # Tomhannock Reservoir (Pittstown / Melrose, Rensselaer County) photo cards.
+      | \btomhannock(?:\s+reservoir)?\b
+      # Historic "Old Saratoga" (Schuylerville / Town of Saratoga) campaign copy.
+      | \bold\s+saratoga\b
+      # Compact #SaratogaCounty hashtags omit the space in "Saratoga County".
+      | \#saratogacounty\b
       # Albany Riverfront Jazz Festival / Jennings Landing often omit ", NY".
       | albany\s+riverfront\s+jazz
       | jennings\s+landing\b
@@ -5419,6 +5425,19 @@ _NATIONAL_CHAMBER_CONTROL = re.compile(
     re.IGNORECASE | re.VERBOSE,
 )
 
+# Statewide professional-licensing / multi-state policy wires that only cite
+# Cap Region TV via ``Source: WRGB`` (or siblings) are not place news.
+_LOCAL_TV_STATEWIDE_POLICY = re.compile(
+    r"""
+    (?:
+        joins?\s+\d+\s+other\s+states\b
+      | dental\s+hygienists?\b[\s\S]{0,160}\bblock\s+anesthesia\b
+      | block\s+anesthesia\b[\s\S]{0,160}\bdental\s+hygienists?\b
+    )
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
 _URL_OR_BARE_SHARE = re.compile(
     r'https?://\S+|share\.google/\S+',
     re.IGNORECASE,
@@ -5426,14 +5445,16 @@ _URL_OR_BARE_SHARE = re.compile(
 
 
 def _local_tv_albany_national_source_conflict(haystack: str) -> bool:
-    """True when Cap Region TV is only a Source: line under national politics.
+    """True when Cap Region TV is only a Source: line under national/statewide copy.
 
     NewsBreak-style cards append ``Source: WNYT NewsChannel 13 Albany, NY`` (or
     WRGB / WTEN / News10 / CBS 6) under Senate/House control projection copy,
-    or under Hochul × nationwide ground-stop / Duffy resign cards. Source:
-    plus bare URL with no other Cap Region body also drops. Local crash /
-    Lark Street / Rogerson bodies still rescue after the source line is
-    scrubbed. Wire bylines like ``MALTA, N.Y. (WNYT)`` are not Source: forms.
+    Hochul × nationwide ground-stop / Duffy resign cards, or statewide
+    multi-state licensing wires (``NY joins 40 other states`` / dental hygienist
+    block anesthesia). Source: plus bare URL with no other Cap Region body also
+    drops. Local crash / Lark Street / Rogerson bodies still rescue after the
+    source line is scrubbed. Wire bylines like ``MALTA, N.Y. (WNYT)`` are not
+    Source: forms.
     """
     if not _LOCAL_TV_ALBANY_SOURCE.search(haystack):
         return False
@@ -5445,6 +5466,8 @@ def _local_tv_albany_national_source_conflict(haystack: str) -> bool:
     if _STRONG_POSITIVE.search(scrubbed):
         return False
     if _NATIONAL_CHAMBER_CONTROL.search(haystack):
+        return True
+    if _LOCAL_TV_STATEWIDE_POLICY.search(haystack):
         return True
     # Aggregator cards that are only ``Source: NEWS10`` + a short link.
     remainder = _URL_OR_BARE_SHARE.sub(' ', scrubbed)

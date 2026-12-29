@@ -6175,13 +6175,13 @@ def test_local_tv_albany_national_source_not_local() -> None:
         'Democrats win control of Senate, House, NBC projects \n'
         'Source: WNYT NewsChannel 13 Albany, NY'
     )
-    assert wnyt.matched is False
+    assert not wnyt.matched
     assert wnyt.reason == 'hard_negative:local_tv_albany_national_source'
 
     news10 = match_post(
         'Republicans win control of the House, AP projects\nSource: News10 Albany, NY'
     )
-    assert news10.matched is False
+    assert not news10.matched
     assert news10.reason == 'hard_negative:local_tv_albany_national_source'
 
     # Hochul × nationwide ground-stop / Duffy resign under Source: NEWS10.
@@ -6194,22 +6194,61 @@ def test_local_tv_albany_national_source_not_local() -> None:
             'a nationwide ground stop on Friday.'
         ),
     )
-    assert hochul.matched is False
+    assert not hochul.matched
     assert hochul.reason == 'hard_negative:local_tv_albany_national_source'
 
     # Source: line plus bare short-link with no Cap Region body.
     url_only = match_post('Source: NEWS10 ABC share.google/lHe0WFpwY46N...')
-    assert url_only.matched is False
+    assert not url_only.matched
     assert url_only.reason == 'hard_negative:local_tv_albany_national_source'
 
     # Cap Region body after the source line still keeps.
     lark = match_post('Fire on Lark Street. Source: WNYT NewsChannel 13 Albany, NY')
-    assert lark.matched is True
+    assert lark.matched
     assert lark.reason == 'strong_positive'
 
     # Wire byline form is not a Source: aggregator card.
     malta = match_post('MALTA, N.Y. (WNYT) – Deputies tracked a missing person.')
-    assert malta.matched is True
+    assert malta.matched
+
+
+def test_local_tv_wrgb_statewide_dental_and_tomhannock_1229() -> None:
+    """2026-12-29 audit: WRGB statewide dental drops; Tomhannock / Old Saratoga keep."""
+    dental = match_post(
+        'NY joins 40 other states as dental hygienists gain authority to give '
+        'block anesthesia\nSource: WRGB\nshare.newsbreak.com/kjp20agv'
+    )
+    assert not dental.matched
+    assert dental.reason == 'hard_negative:local_tv_albany_national_source'
+
+    # Cap Region body still rescues after the Source: line is scrubbed.
+    lark = match_post('Fire on Lark Street downtown. Source: WRGB')
+    assert lark.matched
+    assert lark.reason == 'strong_positive'
+
+    troy = match_post('Kitchen fire on 3rd Avenue in Troy, NY. Source: WRGB')
+    assert troy.matched
+
+    reservoir = match_post('Moonlight over the Tomhannock Reservoir in Melrose, New York.')
+    assert reservoir.matched
+    assert reservoir.reason == 'strong_positive'
+
+    old = match_post(
+        'Knox was 25. Winter artillery does not move itself. Old Saratoga, '
+        'late 1775: #SaratogaCounty #RevolutionaryWarHistory'
+    )
+    assert old.matched
+    assert old.reason == 'strong_positive'
+
+    county_tag = match_post('School delays posted for #SaratogaCounty this morning.')
+    assert county_tag.matched
+    assert county_tag.reason == 'strong_positive'
+
+    # Bronx Melrose / bare Melrose NY must not keep without Tomhannock.
+    bronx = match_post('Walking through Melrose, New York near the elevated tracks.')
+    assert not bronx.matched
+    bare = match_post('Melrose, NY is lovely in winter.')
+    assert not bare.matched
 
 
 def test_albany_art_institute_new_netherland_ny21_queensbury_recall() -> None:
