@@ -538,6 +538,27 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-197 — Daily feed audit: WRGB statewide dental FP; keep Tomhannock / Old Saratoga
+- **Status:** in progress
+- **Why:** 2026-12-29 audit of last-24h AppView feed (~63 posts) found matcher
+  FP: NewsBreak statewide dental hygienist / ``joins 40 other states`` wire kept
+  solely via ``Source: WRGB`` strong positive. Planned FN AppView slate (8)
+  found 0 Cap Region floor misses (three hashtag queries blocked). Opportunistic
+  ``Tomhannock`` / ``Old Saratoga`` searches surfaced Cap Region floor misses
+  (Rensselaer County reservoir photo; Knox campaign / ``#SaratogaCounty``).
+  Not counted: allowlisted Times Union / NEWS10; NWS Albany intentional CWA;
+  soft-prior Herkimer / Philip Schuyler author residuals; Cap Region TPs
+  (Garelick Farms East Greenbush, Verdile's Lansingburgh, Canfield Casino,
+  Guilderland / Westmere protests, Caffé Lena). Folds unmerged #179 onto tip.
+- **Work:**
+  - Extend `_local_tv_albany_national_source_conflict` for statewide
+    multi-state / dental hygienist block-anesthesia wires under Source: local TV.
+  - Strong positives: Tomhannock Reservoir; Old Saratoga; ``#SaratogaCounty``.
+  - Grow eval + fn_search log/strategies; fold #179.
+- **Done when:** Audited WRGB statewide dental FP drops; Tomhannock / Old
+  Saratoga FNs keep; Lark Street / Troy Source: WRGB counterparts keep; Bronx
+  Melrose stays out; eval P/R stay 1.000; unit tests cover the gates.
+
 ### B-196 — Daily feed audit: Albany NYC travel-search foil FP; keep Schoharie/Esperance
 - **Status:** done ([#179](https://github.com/chriscarrollsmith/capital-region-feed/pull/179))
 - **Why:** 2026-12-28 audit of last-24h AppView feed (~62 posts) found matcher

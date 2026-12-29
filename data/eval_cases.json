@@ -17865,5 +17865,65 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-28 counterpart: French espérance must not keep via Esperance NY"
+  },
+  {
+    "id": "fp-wrgb-source-statewide-dental-hygienist",
+    "text": "NY joins 40 other states as dental hygienists gain authority to give block anesthesia\nSource: WRGB\nshare.newsbreak.com/kjp20agv",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-29 audit FP: Source: WRGB under statewide dental hygienist / joins-other-states wire"
+  },
+  {
+    "id": "tp-wrgb-source-lark-street-fire",
+    "text": "Fire on Lark Street downtown. Source: WRGB",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-29 counterpart: Cap Region body still keeps with Source: WRGB"
+  },
+  {
+    "id": "tp-wrgb-source-troy-kitchen-fire",
+    "text": "Kitchen fire on 3rd Avenue in Troy, NY. Source: WRGB",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-29 counterpart: Troy NY body keeps with Source: WRGB"
+  },
+  {
+    "id": "fn-tomhannock-reservoir-melrose",
+    "text": "Moonlight over the Tomhannock Reservoir in Melrose, New York.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-29 audit FN: Tomhannock Reservoir / Melrose Rensselaer County photo card"
+  },
+  {
+    "id": "fn-old-saratoga-saratoga-county-hashtag",
+    "text": "Knox was 25. Winter artillery does not move itself. Old Saratoga, late 1775: #SaratogaCounty #RevolutionaryWarHistory",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-29 audit FN: Old Saratoga / #SaratogaCounty Knox campaign copy"
+  },
+  {
+    "id": "tn-bronx-melrose-new-york",
+    "text": "Walking through Melrose, New York near the elevated tracks.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-29 counterpart: Bronx Melrose must not keep via Melrose NY"
   }
 ]
