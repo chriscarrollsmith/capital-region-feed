@@ -594,6 +594,26 @@ _STRONG_POSITIVE = re.compile(
       | saratoga\s+town\s+hall\b
       # Fort Miller (Washington County / Knox expedition) often omits ", NY".
       | \bfort\s+miller\b
+      # Washington County (NWS Albany CWA) LSR brackets and civic cards.
+      | washington\s+county\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
+      | \[\s*washington\s+co,\s*ny\s*\]
+      | \#washingtoncountyny\b
+      # Fort Edward / Fort Ann (Washington County) scanner and history cards.
+      | \bfort\s+edward\b
+      | \bfort\s+ann\b
+      # Lake George NY / Fort William Henry / Great Escape — require NY or venue.
+      # Bare Lake George stays out (New Brunswick / Colorado / art titles).
+      | lake\s+george\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
+      | \#lakegeorgeny\b
+      | fort\s+william\s+henry\b
+      | great\s+escape[\s\S]{0,60}lake\s+george\b
+      | lake\s+george[\s\S]{0,60}great\s+escape\b
+      # IEMbot NWS Albany product line (CWA cancels, including VT fringe zones).
+      | \baly\s+cancels\b
+      # Greene County / Cairo (NWS Albany CWA) tourism and weather cards.
+      | greene\s+county\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
+      | \[\s*greene\s+co,\s*ny\s*\]
+      | cairo\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
       # Schoharie County / Schoharie Creek (NWS Albany CWA) trail and weather cards.
       | schoharie\s+county\b
       | schoharie\s+creek\b
@@ -4757,7 +4777,8 @@ def _queensbury_uk_conflict(haystack: str) -> bool:
     if not re.search(r'\bqueensbury\b', haystack, flags=re.IGNORECASE):
         return False
     if not re.search(
-        r'west\s+yorkshire|queensbury\s+tunnel|\bhalifax\b|\byorkshire\b',
+        r'west\s+yorkshire|queensbury\s+tunnel|\bhalifax\b|\byorkshire\b|'
+        r'black\s+dyke\s+band\b',
         haystack,
         flags=re.IGNORECASE,
     ):
@@ -4957,6 +4978,65 @@ def _burnt_hills_descriptive_conflict(haystack: str) -> bool:
     ):
         return False
     return not _ny_capital_region_context(haystack)
+
+
+def _burnt_hills_multi_school_roster_conflict(haystack: str) -> bool:
+    """True when Burnt Hills is only one school on a statewide sports gallery list.
+
+    SBLive-style photo galleries list Cap Region Burnt Hills-Ballston Lake beside
+    Brockport, Canandaigua, Cicero-North Syracuse, Fairport, and other Western /
+    Central NY schools under ``featuring schools:``. That is a statewide roster
+    dump, not Cap Region place news. Local host / win copy without the multi-school
+    roster still keeps.
+    """
+    if not re.search(r'burnt\s+hills', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(r'featuring\s+schools\s*:', haystack, flags=re.IGNORECASE):
+        return False
+    remote_metros = (
+        r'\bbrockport\b',
+        r'\bcanandaigua\b',
+        r'\bchautauqua\b',
+        r'\bcicero\b',
+        r'\bfairport\b',
+        r'\bfalconer\b',
+        r'\bdansville\b',
+        r'east\s+rochester\b',
+        r'\balexander\b',
+        r'\bgroton\b',
+        r'\bwebster\b',
+        r'\bpittsford\b',
+        r'\birondequoit\b',
+        r'\bgreece\b',
+        r'\bhilton\b',
+        r'\bspencerport\b',
+        r'\bauburn\b',
+        r'\bithaca\b',
+        r'\belmira\b',
+        r'\bjamestown\b',
+        r'\bbuffalo\b',
+        r'\bsyracuse\b',
+        r'\brochester\b',
+    )
+    remote_hits = sum(
+        1 for pattern in remote_metros if re.search(pattern, haystack, flags=re.IGNORECASE)
+    )
+    if remote_hits < 3:
+        return False
+    if re.search(
+        r"""
+        (?:
+            capital\s+(?:region|district)\b
+          | \#albanyny\b
+          | burnt\s+hills[\s\S]{0,80}\b(?:hosts?|hosting|welcomes?)\b
+          | \b(?:hosts?|hosting|welcomes?)\b[\s\S]{0,80}burnt\s+hills
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
 
 
 def _usps_multi_state_conflict(haystack: str) -> bool:
@@ -6372,6 +6452,54 @@ def _albany_nyc_search_foil_conflict(haystack: str) -> bool:
     if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
         return False
     if re.search(r'albany\s*,?\s*(?:ny|n\.y\.)\b', haystack, flags=re.IGNORECASE):
+        return False
+    return True
+
+
+def _albany_governors_mansion_vacate_conflict(haystack: str) -> bool:
+    """True when Albany + governor's mansion is only a statewide vacate metonym.
+
+    Cuomo / refuse-to-vacate the Executive Mansion analogies use Albany as the
+    statehouse residence without Cap Region place news. Local crime / downtown /
+    Eagle Street / near-the-mansion rescues still keep neighborhood copy.
+    """
+    if not re.search(r"governor['\u2019]?s\s+mansion", haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            refus(?:e|ed|ing|es)\b[\s\S]{0,80}vacat
+          | vacat(?:e|ed|ing|es)\b[\s\S]{0,80}governor
+          | wouldn['\u2019]?t\s+leave\b[\s\S]{0,60}governor
+          | \bcuomo\b[\s\S]{0,120}governor['\u2019]?s\s+mansion
+          | governor['\u2019]?s\s+mansion[\s\S]{0,120}\bcuomo\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack) or _ALBANY_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            \bshot\b
+          | shoot(?:ing|er)
+          | \bcrime\b
+          | \bpolice\b
+          | downtown
+          | eagle\s+st
+          | madison\s+ave
+          | \#albanyny\b
+          | near\s+the\s+governor
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
         return False
     return True
 
@@ -8593,6 +8721,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:japan_capital_district')
         if _burnt_hills_descriptive_conflict(haystack):
             return MatchResult(False, 'hard_negative:burnt_hills_descriptive')
+        if _burnt_hills_multi_school_roster_conflict(haystack):
+            return MatchResult(False, 'hard_negative:burnt_hills_multi_school_roster')
         if _usps_multi_state_conflict(haystack):
             return MatchResult(False, 'hard_negative:usps_multi_state')
         if _loudonville_oh_conflict(haystack, author_handle):
@@ -8725,6 +8855,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_usny_imprint')
         if _albany_statewide_multi_metro_hiring_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_statewide_multi_metro_hiring')
+        if _albany_governors_mansion_vacate_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_governors_mansion_vacate')
         if _columbia_county_albany_rensselaer_conflict(haystack):
             return MatchResult(False, 'hard_negative:columbia_county_albany_rensselaer')
         if _price_chopper_offregion_conflict(haystack):

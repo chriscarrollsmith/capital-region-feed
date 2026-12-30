@@ -6251,6 +6251,79 @@ def test_local_tv_wrgb_statewide_dental_and_tomhannock_1229() -> None:
     assert not bare.matched
 
 
+def test_burnt_hills_roster_mansion_vacate_washington_county_1230() -> None:
+    """2026-12-30 audit: statewide BH roster / mansion vacate drop; Wash. Co keep."""
+    roster = match_post(
+        'New Girls Wrestling photo gallery: Frosty Freestyle Tournament-Round 2 '
+        'by Michelle Gilbert featuring schools: Alexander, Brockport, '
+        'Burnt Hills-Ballston Lake, Canandaigua Academy, Chautauqua Lake, '
+        'Cicero-North Syracuse, Dansville, East Rochester, Fairport, Falconer, '
+        'Groton'
+    )
+    assert not roster.matched
+    assert roster.reason == 'hard_negative:burnt_hills_multi_school_roster'
+
+    local_host = match_post(
+        'Burnt Hills-Ballston Lake hosts Section II wrestling at the Rec Center.'
+    )
+    assert local_host.matched
+    assert local_host.reason == 'strong_positive'
+
+    vacate = match_post(
+        "This is like when Cuomo refused to vacate the Governor's mansion in Albany."
+    )
+    assert not vacate.matched
+    assert vacate.reason == 'hard_negative:albany_governors_mansion_vacate'
+
+    crime = match_post("Girl, 15, shot in Albany near governor's mansion…")
+    assert crime.matched
+    assert crime.reason == 'strong_positive'
+
+    wash = match_post(
+        '[Delayed Report] On Dec 28, at 3:55 PM EST, Greenwich '
+        '[Washington Co, NY] Emergency Mngr reports Non-Tstm Wnd Dmg.'
+    )
+    assert wash.matched
+    assert wash.reason == 'strong_positive'
+
+    fort_edward = match_post(
+        'Fort Edward [Washington Co, NY] Emergency Mngr reports Non-Tstm Wnd Dmg'
+    )
+    assert fort_edward.matched
+
+    great_escape = match_post('great escape fun park, lake george, new york, 1996')
+    assert great_escape.matched
+    assert great_escape.reason == 'strong_positive'
+
+    fort_henry = match_post(
+        'Replica Fort William Henry employed a scuba diver on the bottomlands of Lake George.'
+    )
+    assert fort_henry.matched
+
+    nb = match_post(
+        'Reading the Dennys Canada review for the one here in Lake George, New Brunswick.'
+    )
+    assert not nb.matched
+
+    aly = match_post(
+        'ALY cancels Winter Weather Advisory for Northern Herkimer [NY] and '
+        'Bennington, Western Windham [VT]'
+    )
+    assert aly.matched
+    assert aly.reason == 'strong_positive'
+
+    cairo = match_post('Dogs stay free at Bear House Catskills in Cairo, NY.')
+    assert cairo.matched
+
+    black_dyke = match_post(
+        'The Black Dyke Band was big in the 1880s…\n'
+        'Black Dyke Band: Queensbury - James Kaye\n'
+        'YouTube video by New York Staff Band'
+    )
+    assert not black_dyke.matched
+    assert black_dyke.reason == 'hard_negative:queensbury_uk'
+
+
 def test_albany_art_institute_new_netherland_ny21_queensbury_recall() -> None:
     """Albany art institute / New Netherland / bare NY21+Queensbury keep."""
     art = match_post(
