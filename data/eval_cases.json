@@ -17925,5 +17925,125 @@
     "split": "dev",
     "regression": true,
     "note": "2026-12-29 counterpart: Bronx Melrose must not keep via Melrose NY"
+  },
+  {
+    "id": "fp-burnt-hills-frosty-freestyle-roster-1230",
+    "text": "New Girls Wrestling photo gallery: Frosty Freestyle Tournament-Round 2 by Michelle Gilbert featuring schools: Alexander, Brockport, Burnt Hills-Ballston Lake, Canandaigua Academy, Chautauqua Lake, Cicero-North Syracuse, Dansville, East Rochester, Fairport, Falconer, Groton",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-30 audit: statewide SBLive Burnt Hills roster via featuring schools"
+  },
+  {
+    "id": "tp-burnt-hills-hosts-section-ii-1230",
+    "text": "Burnt Hills-Ballston Lake hosts Section II wrestling at the Rec Center.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-30 audit: Cap Region BH host counterpart"
+  },
+  {
+    "id": "fp-albany-governors-mansion-cuomo-vacate-1230",
+    "text": "This is like when Cuomo refused to vacate the Governor's mansion in Albany.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-30 audit: statewide Cuomo vacate mansion metonym"
+  },
+  {
+    "id": "tp-albany-governors-mansion-shooting-1230",
+    "text": "Girl, 15, shot in Albany near governor's mansion…",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-30 audit: local crime near mansion counterpart"
+  },
+  {
+    "id": "fn-washington-co-ny-greenwich-lsr-1230",
+    "text": "[Delayed Report] On Dec 28, at 3:55 PM EST, Greenwich [Washington Co, NY] Emergency Mngr reports Non-Tstm Wnd Dmg. Emergency management officials in Washington County reported multiple trees and wires down.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-30 audit FN: Washington Co NY LSR"
+  },
+  {
+    "id": "fn-fort-edward-washington-co-1230",
+    "text": "Fort Edward [Washington Co, NY] Emergency Mngr reports Non-Tstm Wnd Dmg",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-30 audit FN: Fort Edward Washington Co"
+  },
+  {
+    "id": "fn-lake-george-ny-great-escape-1230",
+    "text": "great escape fun park, lake george, new york, 1996",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-30 audit FN: Great Escape Lake George NY"
+  },
+  {
+    "id": "fn-fort-william-henry-lake-george-1230",
+    "text": "Replica Fort William Henry employed a scuba diver on the bottomlands of Lake George.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-30 audit FN: Fort William Henry"
+  },
+  {
+    "id": "tn-lake-george-new-brunswick-1230",
+    "text": "Reading the Dennys Canada review for the one here in Lake George, New Brunswick.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "skyfeed_fp",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-30 audit: Lake George NB must stay out"
+  },
+  {
+    "id": "fn-aly-cancels-windham-vt-1230",
+    "text": "ALY cancels Winter Weather Advisory for Northern Herkimer [NY] and Bennington, Western Windham [VT]",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-30 audit FN: NWS Albany CWA ALY cancels"
+  },
+  {
+    "id": "fn-cairo-ny-catskills-1230",
+    "text": "Dogs stay free at Bear House Catskills in Cairo, NY.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-30 audit FN: Cairo NY Greene County"
+  },
+  {
+    "id": "fp-queensbury-black-dyke-band-1230",
+    "text": "The Black Dyke Band was big in the 1880s…\nBlack Dyke Band: Queensbury - James Kaye\nYouTube video by New York Staff Band",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-30 audit: Yorkshire Black Dyke Band Queensbury via New York Staff Band"
   }
 ]

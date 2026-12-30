@@ -538,6 +538,32 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-198 — Daily feed audit: Burnt Hills multi-school / mansion vacate FPs; keep Washington Co / Lake George
+- **Status:** in progress
+- **Why:** 2026-12-30 audit of last-24h AppView feed (~67 posts) found matcher
+  FPs: SBLive statewide girls-wrestling gallery listing Burnt Hills-Ballston Lake
+  beside Brockport / Canandaigua / Cicero-North Syracuse / Fairport under
+  ``featuring schools:``; Cuomo refuse-to-vacate governor's mansion metonym kept
+  via Albany + mansion strong positive. Planned FN AppView slate (8) found 0 Cap
+  Region floor misses (three hashtag queries blocked; Price Chopper hits already
+  kept). Opportunistic ``Washington County NY`` / ``Fort Edward`` / ``Lake George``
+  / ``Cairo NY`` / ``Greenwich NY`` searches surfaced Cap Region floor misses
+  (Washington Co LSR cluster; Great Escape / Fort William Henry; Cairo tourism;
+  NWS Albany ``ALY cancels`` Windham VT CWA). Also gated Yorkshire Black Dyke Band
+  Queensbury unlocked by ``New York Staff Band``. Not counted: allowlisted Times
+  Union / NEWS10; intentional NWS Albany / Cap Region TPs (Northern Lights Clifton
+  Park, Yaddo, Siena, Schuylerville, UAlbany). Folds unmerged #180 onto tip.
+- **Work:**
+  - Add `_burnt_hills_multi_school_roster_conflict` and
+    `_albany_governors_mansion_vacate_conflict`.
+  - Strong positives: Washington Co NY / Fort Edward / Fort Ann; Lake George NY /
+    Fort William Henry / Great Escape; ``ALY cancels``; Greene County / Cairo NY.
+  - Extend `_queensbury_uk_conflict` for Black Dyke Band.
+  - Grow eval + fn_search log/strategies; fold #180.
+- **Done when:** Audited FPs drop; Washington Co / Lake George / Cairo / ALY
+  cancels FNs keep; BH host and mansion-crime counterparts keep; Lake George NB
+  stays out; eval P/R stay 1.000; unit tests cover the gates.
+
 ### B-197 — Daily feed audit: WRGB statewide dental FP; keep Tomhannock / Old Saratoga
 - **Status:** done ([#180](https://github.com/chriscarrollsmith/capital-region-feed/pull/180))
 - **Why:** 2026-12-29 audit of last-24h AppView feed (~63 posts) found matcher
