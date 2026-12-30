@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-198 — Daily feed audit: Burnt Hills multi-school / mansion vacate FPs; keep Washington Co / Lake George
-- **Status:** in progress
+- **Status:** done ([#181](https://github.com/chriscarrollsmith/capital-region-feed/pull/181))
 - **Why:** 2026-12-30 audit of last-24h AppView feed (~67 posts) found matcher
   FPs: SBLive statewide girls-wrestling gallery listing Burnt Hills-Ballston Lake
   beside Brockport / Canandaigua / Cicero-North Syracuse / Fairport under
