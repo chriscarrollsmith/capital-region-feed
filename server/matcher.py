@@ -608,8 +608,10 @@ _STRONG_POSITIVE = re.compile(
       | fort\s+william\s+henry\b
       | great\s+escape[\s\S]{0,60}lake\s+george\b
       | lake\s+george[\s\S]{0,60}great\s+escape\b
-      # IEMbot NWS Albany product line (CWA cancels, including VT fringe zones).
-      | \baly\s+cancels\b
+      # IEMbot NWS Albany product lines (CWA cancels/extends/issues, incl. VT fringe).
+      | \baly\s+(?:cancels|extends|issues|expires|continues|updates)\b
+      # Schroon River (Warren/Essex; NWS Albany CWA) flood/LSR cards.
+      | \bschroon\s+river\b
       # Greene County / Cairo (NWS Albany CWA) tourism and weather cards.
       | greene\s+county\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
       | \[\s*greene\s+co,\s*ny\s*\]
@@ -5669,8 +5671,13 @@ def _brunswick_far_rockaway_conflict(haystack: str) -> bool:
 
 
 def _rensselaer_troy_mo_conflict(haystack: str, author_handle: str | None = None) -> bool:
-    """True when Rensselaer County is glued onto Troy MO / Lincoln County MO."""
-    if not re.search(r'\brensselaer\b', haystack, flags=re.IGNORECASE):
+    """True when Cap Region county names are glued onto Troy MO / Lincoln County MO.
+
+    Citizen-portal cards for Troy / Lincoln County, Missouri sometimes paste
+    Rensselaer County or Saratoga County (NY) animal-shelter / budget copy onto
+    Missouri Troy. Require a Cap Region county token plus Troy MO cues.
+    """
+    if not re.search(r'\b(?:rensselaer|saratoga)\b', haystack, flags=re.IGNORECASE):
         return False
     handle = (author_handle or '').strip().lower()
     mo_text = _RENSSELAER_TROY_MO.search(haystack) is not None
@@ -5679,7 +5686,7 @@ def _rensselaer_troy_mo_conflict(haystack: str, author_handle: str | None = None
         return False
     if not re.search(r'\btroy\b', haystack, flags=re.IGNORECASE):
         return False
-    # Real Cap Region Troy / Rensselaer County NY.
+    # Real Cap Region Troy / Rensselaer or Saratoga County NY.
     if re.search(
         r"""
         (?:
@@ -5687,6 +5694,9 @@ def _rensselaer_troy_mo_conflict(haystack: str, author_handle: str | None = None
             city\s+of\s+troy|
             \#troyny\b|
             rensselaer\s+county\s*,?\s*(?:ny|n\.y\.|new\s+york)\b|
+            saratoga\s+county\s*,?\s*(?:ny|n\.y\.|new\s+york)\b|
+            \#saratogacounty\b|
+            ballston\s+spa\b|
             capital\s+(?:region|district)|
             \#albanyny\b
         )
@@ -8034,6 +8044,139 @@ def _albany_statewide_multi_metro_hiring_conflict(haystack: str) -> bool:
     return True
 
 
+def _albany_statewide_multi_metro_events_conflict(haystack: str) -> bool:
+    """True when Albany is only one stop on a statewide NYE / fireworks roundup.
+
+    Democrat and Chronicle-style ``events near you`` cards list NYC, Buffalo,
+    Rochester, Syracuse, and Albany fireworks / ball drops without Cap Region
+    place news. ``albany_with_ny_context`` otherwise keeps via New York + Albany.
+    First Night / Empire State Plaza / Capital Region rescues still keep.
+    """
+    if not re.search(r'\balbany\b', haystack, flags=re.IGNORECASE):
+        return False
+    remote_metros = (
+        r'syracuse',
+        r'rochester',
+        r'buffalo',
+        r'new\s+york\s+city',
+        r'\bnyc\b',
+        r'binghamton',
+        r'\butica\b',
+        r'watertown',
+        r'central\s+islip',
+        r'new\s+rochelle',
+    )
+    remote_hits = sum(
+        1 for pattern in remote_metros if re.search(pattern, haystack, flags=re.IGNORECASE)
+    )
+    if remote_hits < 2:
+        return False
+    if not re.search(
+        r"""
+        (?:
+            new\s+year['\u2019]?s?\s+eve\b
+          | \bnye\b
+          | fireworks?
+          | ball\s+drops?
+          | events\s+near\s+you\b
+          | celebrations?\s+in\b[\s\S]{0,120}\balbany\b
+          | where\s+to\s+celebrate\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    if _ALBANY_WIRE_LOCAL_RESCUE.search(haystack):
+        return False
+    if re.search(
+        r"""
+        (?:
+            albany\s+common\s+council\b
+          | albany['\u2019]?s\s+common\s+council\b
+          | albany\s+county\b
+          | city\s+of\s+albany\b
+          | \#albanyny\b
+          | empire\s+state\s+plaza
+          | first\s+night[\s\S]{0,40}\balbany\b
+          | albany[\s\S]{0,40}first\s+night\b
+          | capital\s+(?:region|district)\b
+          | \blark\s+street\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
+def _schenectady_nyc_borough_crime_conflict(haystack: str) -> bool:
+    """True when Schenectady is only the catch spot for NYC-borough crime copy.
+
+    National crime blogs lead on Queens / Brooklyn shootings and mention
+    Schenectady solely as where the suspect was later caught. Entity-local
+    Schenectady would otherwise keep. Real Schenectady PD / victim / Cap Region
+    crime copy still keeps.
+    """
+    if not re.search(r'\bschenectady\b', haystack, flags=re.IGNORECASE):
+        return False
+    if not re.search(
+        r'\b(?:queens|brooklyn|manhattan|bronx|staten\s+island)\b',
+        haystack,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(
+        r"""
+        (?:
+            shooting
+          | murder
+          | homicide
+          | stabbing
+          | fatal\s+(?:attack|shooting|stabbing)
+          | christmas\s+morning\s+(?:attack|shooting)
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    catch_frame = re.search(
+        r"""
+        (?:
+            (?:caught|arrest(?:ed)?|apprehended|captured)
+            [\s\S]{0,60}\bschenectady\b
+          | \bschenectady\b[\s\S]{0,60}
+            (?:caught|arrest(?:ed)?|apprehended|captured)
+          | arrest\s+in\s+fatal\s+queens
+          | new\s+york\s+city\s+police[\s\S]{0,120}\bschenectady\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    )
+    if catch_frame is None:
+        return False
+    if re.search(
+        r"""
+        (?:
+            schenectady\s*,?\s*(?:ny|n\.y\.|new\s+york)\b
+          | schenectady\s+county\b
+          | city\s+of\s+schenectady\b
+          | schenectady\s+(?:police|pd|detectives?)\b
+          | \#schenectadyny\b
+          | capital\s+(?:region|district)\b
+          | \#albanyny\b
+        )
+        """,
+        haystack,
+        flags=re.IGNORECASE | re.VERBOSE,
+    ):
+        return False
+    return True
+
+
 def _albany_hashtag_only(haystack: str) -> bool:
     """True when Albany appears only as ``#albany``, not as a word or ``#albanyny``."""
     if not re.search(r'\#albany\b', haystack, flags=re.IGNORECASE):
@@ -8619,6 +8762,10 @@ def _propose_candidate(
             haystack, author_handle
         ):
             return MatchResult(False, 'hard_negative:rensselaer_troy_mo')
+        if entity.entity_id == 'saratoga_county_ny' and _rensselaer_troy_mo_conflict(
+            haystack, author_handle
+        ):
+            return MatchResult(False, 'hard_negative:rensselaer_troy_mo')
         if entity.entity_id == 'rensselaer_county_ny' and _rensselaer_county_remote_conflict(
             haystack
         ):
@@ -8629,6 +8776,10 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:schenectady_hashtag_spam')
         if entity.entity_id == 'schenectady_ny' and _schenectady_avenue_conflict(haystack):
             return MatchResult(False, 'hard_negative:schenectady_avenue')
+        if entity.entity_id == 'schenectady_ny' and _schenectady_nyc_borough_crime_conflict(
+            haystack
+        ):
+            return MatchResult(False, 'hard_negative:schenectady_nyc_borough_crime')
         return MatchResult(True, f'entity_local:{entity.entity_id}')
 
     if _STRONG_POSITIVE.search(haystack):
@@ -8651,6 +8802,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:schenectady_hashtag_spam')
         if _schenectady_avenue_conflict(haystack):
             return MatchResult(False, 'hard_negative:schenectady_avenue')
+        if _schenectady_nyc_borough_crime_conflict(haystack):
+            return MatchResult(False, 'hard_negative:schenectady_nyc_borough_crime')
         if _canadian_capital_region_conflict(haystack, author_handle):
             return MatchResult(False, 'hard_negative:canadian_capital_region')
         if _md_dc_capital_region_conflict(haystack, author_handle, author_did):
@@ -8855,6 +9008,8 @@ def _propose_candidate(
             return MatchResult(False, 'hard_negative:albany_usny_imprint')
         if _albany_statewide_multi_metro_hiring_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_statewide_multi_metro_hiring')
+        if _albany_statewide_multi_metro_events_conflict(haystack):
+            return MatchResult(False, 'hard_negative:albany_statewide_multi_metro_events')
         if _albany_governors_mansion_vacate_conflict(haystack):
             return MatchResult(False, 'hard_negative:albany_governors_mansion_vacate')
         if _columbia_county_albany_rensselaer_conflict(haystack):
@@ -9040,6 +9195,8 @@ def _propose_candidate(
                 return MatchResult(False, 'hard_negative:albany_suny_roster')
             if _albany_statewide_multi_metro_hiring_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_statewide_multi_metro_hiring')
+            if _albany_statewide_multi_metro_events_conflict(haystack):
+                return MatchResult(False, 'hard_negative:albany_statewide_multi_metro_events')
             if _albany_hashtag_geotag_conflict(haystack):
                 return MatchResult(False, 'hard_negative:albany_hashtag_geotag')
             if _albany_international_equity_conflict(haystack):

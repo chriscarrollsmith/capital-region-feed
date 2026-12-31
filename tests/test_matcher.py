@@ -6324,6 +6324,75 @@ def test_burnt_hills_roster_mansion_vacate_washington_county_1230() -> None:
     assert black_dyke.reason == 'hard_negative:queensbury_uk'
 
 
+def test_troy_mo_saratoga_nye_schenectady_aly_extends_1231() -> None:
+    """2026-12-31 audit: Troy MO / statewide NYE / Queens catch drop; ALY extends keep."""
+    troy_mo = match_post(
+        "Troy City Council's unanimous vote to renew its agreement with the "
+        'Saratoga County Animal Shelter highlights a growing regional challenge '
+        'as the shelter nears capacity and turns away animals.\n\n'
+        '#TroyLincolnCounty #MO #AnimalWelfare #CitizenPortal #LocalGovernance',
+        alt_text=(
+            'Troy renews agreement with Saratoga County Animal Shelter Troy '
+            'approved a memorandum of agreement with the Saratoga County '
+            'Animal Shelter, voting 7-0.'
+        ),
+        author_handle='citizenptnewsmo.bsky.social',
+    )
+    assert not troy_mo.matched
+    assert troy_mo.reason == 'hard_negative:rensselaer_troy_mo'
+
+    shelter = match_post(
+        'Saratoga County Animal Shelter in Ballston Spa needs donations after '
+        'a busy holiday week #SaratogaCounty'
+    )
+    assert shelter.matched
+
+    nye = match_post(
+        'www.democratandchronicle.com/story/news/2...',
+        alt_text=(
+            "New Year's Eve in NY: Fireworks, ball drops and events near you "
+            "Where to celebrate New Year's Eve in New York? Find free "
+            'fireworks, ball drops, family-friendly activities and celebrations '
+            'in NYC, Buffalo, Rochester, Syracuse, Albany and the'
+        ),
+    )
+    assert not nye.matched
+    assert nye.reason == 'hard_negative:albany_statewide_multi_metro_events'
+
+    first_night = match_post(
+        "Albany's First Night fireworks return to the Empire State Plaza for New Year's Eve"
+    )
+    assert first_night.matched
+
+    queens = match_post(
+        'Arrest in fatal Queens shooting Suspect caught in Schenectady after '
+        'Christmas morning attack #USA #NewYork #Queens #Crime',
+        alt_text=(
+            'Arrest Made in Fatal Queens Christmas Morning Shooting Outside '
+            'Lounge New York City police have arrested 31-year-old Jason '
+            'Mohabir in connection with the fatal Christmas morning shooting'
+        ),
+    )
+    assert not queens.matched
+    assert queens.reason == 'hard_negative:schenectady_nyc_borough_crime'
+
+    local_pd = match_post(
+        'Schenectady police arrested a suspect in a downtown shooting near Proctors.'
+    )
+    assert local_pd.matched
+
+    aly = match_post(
+        'ALY extends time of Flood Warning for Schroon River at Riverbank [NY] '
+        'till Jan 1, 1:00 AM EST'
+    )
+    assert aly.matched
+    assert aly.reason == 'strong_positive'
+
+    schroon = match_post('Minor flooding continues along the Schroon River after overnight rain.')
+    assert schroon.matched
+    assert schroon.reason == 'strong_positive'
+
+
 def test_albany_art_institute_new_netherland_ny21_queensbury_recall() -> None:
     """Albany art institute / New Netherland / bare NY21+Queensbury keep."""
     art = match_post(
