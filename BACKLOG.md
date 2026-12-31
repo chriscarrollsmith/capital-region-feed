@@ -539,7 +539,7 @@ Status: `todo` · `in progress` · `done` · `blocked`
   unit tests cover the new gates.
 
 ### B-199 — Daily feed audit: Troy MO Saratoga / statewide NYE / Queens–Schenectady FPs; keep ALY extends
-- **Status:** in progress
+- **Status:** done ([#182](https://github.com/chriscarrollsmith/capital-region-feed/pull/182))
 - **Why:** 2026-12-31 audit of last-24h AppView feed (~65 posts) found matcher
   FPs: Troy MO / Lincoln County citizen-portal card glued onto Saratoga County
   Animal Shelter; Democrat and Chronicle statewide NYE fireworks roundup listing
