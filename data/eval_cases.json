@@ -18045,5 +18045,89 @@
     "split": "holdout",
     "regression": true,
     "note": "2026-12-30 audit: Yorkshire Black Dyke Band Queensbury via New York Staff Band"
+  },
+  {
+    "id": "fp-troy-mo-saratoga-county-shelter-1231",
+    "text": "Troy City Council's unanimous vote to renew its agreement with the Saratoga County Animal Shelter highlights a growing regional challenge as the shelter nears capacity and turns away animals.\n\n#TroyLincolnCounty #MO #AnimalWelfare #CitizenPortal #LocalGovernance",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "citizenptnewsmo.bsky.social",
+    "alt_text": "Troy renews agreement with Saratoga County Animal Shelter Troy approved a memorandum of agreement with the Saratoga County Animal Shelter, voting 7-0.",
+    "note": "2026-12-31 audit FP: Troy MO / Lincoln County citizen-portal glued onto Saratoga County Animal Shelter"
+  },
+  {
+    "id": "tp-saratoga-county-animal-shelter-ballston-1231",
+    "text": "Saratoga County Animal Shelter in Ballston Spa needs donations after a busy holiday week #SaratogaCounty",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-31 audit TP counterpart: real Saratoga County NY shelter"
+  },
+  {
+    "id": "fp-albany-statewide-nye-events-roundup-1231",
+    "text": "www.democratandchronicle.com/story/news/2...",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "holdout",
+    "regression": true,
+    "alt_text": "New Year's Eve in NY: Fireworks, ball drops and events near you Where to celebrate New Year's Eve in New York? Find free fireworks, ball drops, family-friendly activities and celebrations in NYC, Buffalo, Rochester, Syracuse, Albany and the",
+    "note": "2026-12-31 audit FP: statewide NYE fireworks list keeps Albany via albany_with_ny_context"
+  },
+  {
+    "id": "tp-albany-first-night-plaza-nye-1231",
+    "text": "Albany's First Night fireworks return to the Empire State Plaza for New Year's Eve",
+    "expected": true,
+    "signal": "event",
+    "bucket": "regional_event",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-31 audit TP counterpart: Cap Region First Night / Plaza"
+  },
+  {
+    "id": "fp-queens-shooting-schenectady-catch-1231",
+    "text": "Arrest in fatal Queens shooting Suspect caught in Schenectady after Christmas morning attack #USA #NewYork #Queens #Crime",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "regression": true,
+    "alt_text": "Arrest Made in Fatal Queens Christmas Morning Shooting Outside Lounge New York City police have arrested 31-year-old Jason Mohabir in connection with the fatal Christmas morning shooting",
+    "note": "2026-12-31 audit FP: Queens crime blog with Schenectady only as catch location"
+  },
+  {
+    "id": "tp-schenectady-pd-downtown-shooting-1231",
+    "text": "Schenectady police arrested a suspect in a downtown shooting near Proctors.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-31 audit TP counterpart: Schenectady PD local crime"
+  },
+  {
+    "id": "fn-aly-extends-schroon-river-1231",
+    "text": "ALY extends time of Flood Warning for Schroon River at Riverbank [NY] till Jan 1, 1:00 AM EST",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "dev",
+    "regression": true,
+    "note": "2026-12-31 audit FN: NWS Albany CWA ALY extends / Schroon River"
+  },
+  {
+    "id": "tp-schroon-river-flooding-1231",
+    "text": "Minor flooding continues along the Schroon River after overnight rain.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_local",
+    "split": "holdout",
+    "regression": true,
+    "note": "2026-12-31 audit TP: bare Schroon River CWA cue"
   }
 ]

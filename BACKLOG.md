@@ -538,6 +538,30 @@ Status: `todo` · `in progress` · `done` · `blocked`
 - **Done when:** Audited FPs drop; Cap Region counterparts keep; eval P/R stay 1.000;
   unit tests cover the new gates.
 
+### B-199 — Daily feed audit: Troy MO Saratoga / statewide NYE / Queens–Schenectady FPs; keep ALY extends
+- **Status:** in progress
+- **Why:** 2026-12-31 audit of last-24h AppView feed (~65 posts) found matcher
+  FPs: Troy MO / Lincoln County citizen-portal card glued onto Saratoga County
+  Animal Shelter; Democrat and Chronicle statewide NYE fireworks roundup listing
+  Albany among NYC / Buffalo / Rochester / Syracuse; Queens Christmas shooting
+  blog with Schenectady only as catch location. Planned FN AppView slate (8)
+  found 0 Cap Region floor misses (``#Saratoga`` blocked). Opportunistic
+  ``Schroon River`` search surfaced NWS Albany ``ALY extends`` IEMbot flood
+  lines the floor dropped. Not counted: allowlisted Times Union / NEWS10 / WNYT;
+  intentional NWS Albany CWA; Banner MoCo MD capital-region residual already
+  hard-negatived; Cap Region TPs (Mechanicville derailment, Yaddo, UAlbany,
+  East Greenbush Garelick, Collar City / Red Front). Folds unmerged #181 onto tip.
+- **Work:**
+  - Extend `_rensselaer_troy_mo_conflict` to Saratoga County glue; apply on
+    ``saratoga_county_ny`` entity path.
+  - Add `_albany_statewide_multi_metro_events_conflict` and
+    `_schenectady_nyc_borough_crime_conflict`.
+  - Strong positives: ``ALY extends|issues|expires|continues|updates``; Schroon River.
+  - Grow eval + fn_search log/strategies; fold #181.
+- **Done when:** Audited FPs drop; ALY extends / Schroon River FNs keep; Ballston
+  Spa shelter / First Night Plaza / Schenectady PD counterparts keep; eval P/R
+  stay 1.000; unit tests cover the gates.
+
 ### B-198 — Daily feed audit: Burnt Hills multi-school / mansion vacate FPs; keep Washington Co / Lake George
 - **Status:** done ([#181](https://github.com/chriscarrollsmith/capital-region-feed/pull/181))
 - **Why:** 2026-12-30 audit of last-24h AppView feed (~67 posts) found matcher
